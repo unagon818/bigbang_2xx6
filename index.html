@@ -3336,21 +3336,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const artX = W / 2 - (BARS.x0 + bw / 2) * artW;
     const artY = H * 0.38 - (BARS.y0 + bh / 2) * artH;       // above centre, leaves room for the logo + languages
     const mobile = Math.min(W, H) < 600;
-    const cell = Math.max(5.5, Math.min(9, Math.sqrt((W * H) / (mobile ? 5200 : 14000))));
+    const cell = Math.max(3.8, Math.min(6.5, Math.sqrt((W * H) / (mobile ? 9500 : 26000))));
     const noise = makeNoise(7), noise2 = makeNoise(31);
     const out = [];
     for (let y = cell / 2; y < H; y += cell) {
       for (let x = cell / 2; x < W; x += cell) {
         const jx = x + (Math.random() - 0.5) * cell * 0.7, jy = y + (Math.random() - 0.5) * cell * 0.7;
         const u = (jx - artX) / artW, v = (jy - artY) / artH;
-        const field = Math.min(1, 0.5 + 0.55 * noise(jx / 150, jy / 150) + 0.25 * (noise2(jx / 40, jy / 40) - 0.5));
+        const field = Math.min(1, 0.58 + 0.55 * noise(jx / 150, jy / 150) + 0.25 * (noise2(jx / 40, jy / 40) - 0.5));
         let d;
         if (u >= 0 && u <= 1 && v >= 0 && v <= 1) {
           const e = Math.min(u, 1 - u, v, 1 - v);
           const k = Math.min(1, e / 0.06);
           d = dAt(u, v) * k + field * (1 - k);
         } else d = field;
-        if (Math.random() < Math.pow(d, 1.25)) out.push({ x: jx, y: jy, d });
+        if (Math.random() < Math.pow(d, 0.75)) out.push({ x: jx, y: jy, d });
       }
     }
     return { list: out, cell };
