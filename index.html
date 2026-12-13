@@ -2145,6 +2145,160 @@ async function snapOffline(el, scale = 2) {
   } finally { URL.revokeObjectURL(url); }
 }
 // Native Canvas passport renderer. Avoids SVG foreignObject (unsupported by some iOS browsers).
+function drawStampOnCanvas(ctx, node, containerRect, scale = 1) {
+  const box = node.querySelector('.visa-stamp-box');
+  if (!box) return;
+
+  const tr = node.style.transform || "";
+  const rotDeg = parseFloat((tr.match(/rotate\(([-.0-9]+)/) || [])[1] || "0");
+  const sc = parseFloat((tr.match(/scale\(([-.0-9]+)/) || [])[1] || "1");
+
+  const prevTransform = node.style.transform;
+  node.style.transform = "translate(-50%, -50%) rotate(0deg) scale(1)";
+
+  const nb = node.getBoundingClientRect();
+  const bb = box.getBoundingClientRect();
+  const inner = node.querySelector('.visa-stamp-inner');
+  const ib = inner ? inner.getBoundingClientRect() : bb;
+
+  const getRelRect = (sel) => {
+    const el = node.querySelector(sel);
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    return {
+      cx: (r.left + r.width / 2) - (nb.left + nb.width / 2),
+      cy: (r.top + r.height / 2) - (nb.top + nb.height / 2),
+      w: r.width,
+      h: r.height,
+      el
+    };
+  };
+
+  const parts = {
+    country: getRelRect('.visa-country'),
+    city: getRelRect('.visa-city'),
+    tour: getRelRect('.visa-tour'),
+    date: getRelRect('.visa-date'),
+    dotted: getRelRect('.visa-dotted')
+  };
+
+  const bx = bb.left - (nb.left + nb.width / 2);
+  const by = bb.top - (nb.top + nb.height / 2);
+  const bw = bb.width;
+  const bh = bb.height;
+
+  const ix = ib.left - (nb.left + nb.width / 2);
+  const iy = ib.top - (nb.top + nb.height / 2);
+  const iw = ib.width;
+  const ih = ib.height;
+
+  node.style.transform = prevTransform;
+
+  const centerX = ((nb.left + nb.width / 2) - containerRect.left) * scale;
+  const centerY = ((nb.top + nb.height / 2) - containerRect.top) * scale;
+
+  const cs = getComputedStyle(box);
+  const color = cs.color || "#b91c1c";
+  const shape = [...box.classList].find(v => ["oval", "oct", "circle", "crown"].includes(v)) || "oval";
+
+  ctx.save();
+  ctx.translate(centerX, centerY);
+  ctx.scale(scale, scale);
+  ctx.rotate((rotDeg * Math.PI) / 180);
+  ctx.scale(sc, sc);
+
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+
+  if (shape === "crown") {
+    const crownImg = node.querySelector('.crown-frame');
+    const padX = bw * (10 / 200);
+    const padY = bh * (10 / 160);
+    if (crownImg && crownImg.complete && crownImg.naturalWidth) {
+      ctx.drawImage(crownImg, bx - padX, by - padY, bw + padX * 2, bh + padY * 2);
+    } else {
+      ctx.lineWidth = bw * (5 / 200);
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(bx + bw * 0.16, by + bh * 0.9375);
+      ctx.lineTo(bx + bw * 0.09, by + bh * 0.35);
+      ctx.lineTo(bx + bw * 0.34, by + bh * 0.5875);
+      ctx.lineTo(bx + bw * 0.50, by + bh * 0.1375);
+      ctx.lineTo(bx + bw * 0.66, by + bh * 0.5875);
+      ctx.lineTo(bx + bw * 0.91, by + bh * 0.35);
+      ctx.lineTo(bx + bw * 0.84, by + bh * 0.9375);
+      ctx.closePath();
+      ctx.stroke();
+    }
+  } else {
+    const grad = ctx.createRadialGradient(bx + bw / 2, by + bh / 2, 0, bx + bw / 2, by + bh / 2, Math.max(bw, bh) * 0.5);
+    grad.addColorStop(0, color);
+    grad.addColorStop(0.72, "transparent");
+    ctx.save();
+    ctx.globalAlpha = 0.08;
+    ctx.fillStyle = grad;
+
+    const drawShapePath = (x, y, w, h, rad) => {
+      ctx.beginPath();
+      if (shape === "circle") {
+        ctx.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, Math.PI * 2);
+      } else if (shape === "oct") {
+        ctx.roundRect(x, y, w, h, rad);
+      } else {
+        ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
+      }
+    };
+
+    drawShapePath(bx, by, bw, bh, 14);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.lineWidth = 2;
+    ctx.setLineDash([]);
+    drawShapePath(bx + 1, by + 1, bw - 2, bh - 2, 14);
+    ctx.stroke();
+
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    drawShapePath(ix + 0.5, iy + 0.5, iw - 1, ih - 1, 12);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  if (parts.dotted && parts.dotted.w > 0) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = 0.65;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([1.5, 2.5]);
+    ctx.beginPath();
+    ctx.moveTo(parts.dotted.cx - parts.dotted.w / 2, parts.dotted.cy);
+    ctx.lineTo(parts.dotted.cx + parts.dotted.w / 2, parts.dotted.cy);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  const drawPartText = (part) => {
+    if (!part || !part.el) return;
+    const f = getComputedStyle(part.el);
+    ctx.save();
+    ctx.fillStyle = f.color || color;
+    ctx.globalAlpha = parseFloat(f.opacity) || 1;
+    ctx.font = `${f.fontWeight || 600} ${parseFloat(f.fontSize) || 10}px ${f.fontFamily || "sans-serif"}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(part.el.textContent.trim(), part.cx, part.cy);
+    ctx.restore();
+  };
+
+  drawPartText(parts.country);
+  drawPartText(parts.city);
+  drawPartText(parts.tour);
+  drawPartText(parts.date);
+
+  ctx.restore();
+}
 async function snapPassportCanvas(pageEl, scale = 3) {
   const r = pageEl.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
   const c = document.createElement("canvas"); c.width = w * scale; c.height = h * scale;
@@ -2162,20 +2316,9 @@ async function snapPassportCanvas(pageEl, scale = 3) {
   txt(pageEl.querySelector('.pass-title')); const rule=pos(pageEl.querySelector('.pass-rule')); x.fillStyle="#9d9ca2";x.fillRect(rule.x,rule.y,rule.w,rule.h);
   pageEl.querySelectorAll('.pass-meta-bar span').forEach(el=>txt(el));
   const stage=pageEl.querySelector('.passport-stage'), wm=stage.querySelector('.passport-wm'); image(wm,pos(wm),.16);
-  // Stamps are drawn using their live DOM geometry, preserving exact width/height proportions.
+  // Stamps are drawn using their un-transformed DOM geometry, preserving exact width/height proportions and rotation.
   for(const node of pageEl.querySelectorAll('.visa-stamp-node')){
-    const b=pos(node), box=node.querySelector('.visa-stamp-box'), bb=pos(box), inner=node.querySelector('.visa-stamp-inner'), ib=inner?pos(inner):bb;
-    const cs=getComputedStyle(box), color=cs.color||"#b91c1c", shape=[...box.classList].find(v=>["oval","oct","circle","crown"].includes(v))||"oval";
-    x.save(); x.translate(b.x+b.w/2,b.y+b.h/2); const tr=node.style.transform||""; const rot=parseFloat((tr.match(/rotate\(([-.0-9]+)/)||[])[1]||"0")*Math.PI/180; const sc=parseFloat((tr.match(/scale\(([-.0-9]+)/)||[])[1]||"1"); x.rotate(rot); x.scale(sc,sc);
-    const bx=bb.x-b.x-b.w/2, by=bb.y-b.y-b.h/2, bw=bb.w,bh=bb.h;
-    x.strokeStyle=color;x.fillStyle=color;x.lineWidth=2;
-    if(shape==="crown"){
-      const crown=node.querySelector('.crown-frame'); if(crown&&crown.complete&&crown.naturalWidth){x.drawImage(crown,bx,by,bw,bh);} else {x.beginPath();x.moveTo(bx+bw*.16,by+bh*.9);x.lineTo(bx+bw*.09,by+bh*.35);x.lineTo(bx+bw*.34,by+bh*.57);x.lineTo(bx+bw*.5,by+bh*.12);x.lineTo(bx+bw*.66,by+bh*.57);x.lineTo(bx+bw*.91,by+bh*.35);x.lineTo(bx+bw*.84,by+bh*.9);x.stroke();}
-    } else { if(shape==="circle"){x.beginPath();x.ellipse(bx+bw/2,by+bh/2,Math.min(bw,bh)*.46,Math.min(bw,bh)*.46,0,0,Math.PI*2);} else if(shape==="oct"){x.beginPath();x.roundRect(bx+2,by+2,bw-4,bh-4,10);} else {x.beginPath();x.ellipse(bx+bw/2,by+bh/2,bw*.49,bh*.46,0,0,Math.PI*2);} x.stroke(); }
-    const localText=(sel)=>{const el=node.querySelector(sel);if(!el)return;const q=pos(el);const f=getComputedStyle(el);x.save();x.fillStyle=f.color||color;x.font=`${f.fontWeight||500} ${parseFloat(f.fontSize)||9}px ${f.fontFamily||"sans-serif"}`;x.textAlign="center";x.textBaseline="middle";x.fillText(el.textContent.trim(),q.x+q.w/2-b.x-b.w/2,q.y+q.h/2-b.y-b.h/2,q.w);x.restore();};
-    localText('.visa-country');localText('.visa-city');localText('.visa-tour');localText('.visa-date');
-    if(shape!=="crown"){x.save();x.setLineDash([2,3]);x.globalAlpha=.6;x.beginPath();x.moveTo(bx+bw*.15,by+bh*.34);x.lineTo(bx+bw*.85,by+bh*.34);x.moveTo(bx+bw*.15,by+bh*.68);x.lineTo(bx+bw*.85,by+bh*.68);x.stroke();x.restore();}
-    x.restore();
+    drawStampOnCanvas(x, node, r, 1);
   }
   txt(pageEl.querySelector('.pass-footer span'));
   const logo=pageEl.querySelector('.pass-logo'); image(logo,pos(logo),.9);
@@ -3156,100 +3299,10 @@ function drawPolaroidOffline() {
   drawText(labelEl,label); drawText(titleEl,title); drawText(subEl,sub);
   ctx.restore();
   // Draw the live stamp DOM geometry/styles to canvas so exported stamps match the on-screen artwork.
-  const posLocal = (el) => {
-    const r = el.getBoundingClientRect();
-    return {x:(r.left-rect.left)*scale,y:(r.top-rect.top)*scale,w:r.width*scale,h:r.height*scale};
-  };
-  const drawStampText = (el, centerX, centerY, maxWidth) => {
-    if (!el) return;
-    const cs = getComputedStyle(el);
-    const fs = (parseFloat(cs.fontSize)||10)*scale;
-    ctx.save();
-    ctx.fillStyle = cs.color || "rgba(185,28,28,.9)";
-    ctx.globalAlpha = Number(cs.opacity)||1;
-    ctx.font = `${cs.fontWeight||500} ${fs}px ${cs.fontFamily||"sans-serif"}`;
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText((el.textContent||"").trim(), centerX, centerY, maxWidth);
-    ctx.restore();
-  };
   poly.stamps.forEach((st) => {
     const node = $(`#polyStamps [data-stamp-id="${Number(st.id)}"]`);
     if (!node) return;
-    const box = node.querySelector(".visa-stamp-box");
-    const inner = node.querySelector(".visa-stamp-inner");
-    const date = node.querySelector(".visa-date");
-    if (!box) return;
-    const boxRect = box.getBoundingClientRect();
-    const nodeRect = node.getBoundingClientRect();
-    const cx = ((Number(st.x ?? 50) / 100) * rect.width) * scale;
-    const cy = ((Number(st.y ?? 50) / 100) * rect.height) * scale;
-    const bw = boxRect.width * scale, bh = boxRect.height * scale;
-    const localX = (boxRect.left - nodeRect.left) * scale + bw/2 - nodeRect.width*scale/2;
-    const localY = (boxRect.top - nodeRect.top) * scale + bh/2 - nodeRect.height*scale/2;
-    const cs = getComputedStyle(box);
-    const ink = cs.color || "rgba(185,28,28,.9)";
-    const shape = ["oval","oct","circle","crown"].find(v=>box.classList.contains(v)) || "oval";
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate((Number(st.rotate)||0)*Math.PI/180);
-    ctx.scale(Number(st.scale)||1, Number(st.scale)||1);
-    const bx = localX-bw/2, by = localY-bh/2;
-    ctx.strokeStyle = cs.borderTopColor || ink;
-    ctx.fillStyle = cs.backgroundColor || "rgba(185,28,28,.04)";
-    ctx.lineWidth = Math.max(1, (parseFloat(cs.borderTopWidth)||2)*scale);
-    if (shape === "crown") {
-      const crown = node.querySelector(".crown-frame");
-      if (crown && crown.complete && crown.naturalWidth) {
-        ctx.drawImage(crown, bx, by, bw, bh);
-      } else {
-        ctx.beginPath();
-        ctx.moveTo(bx+bw*.08,by+bh*.88); ctx.lineTo(bx+bw*.04,by+bh*.28);
-        ctx.lineTo(bx+bw*.31,by+bh*.55); ctx.lineTo(bx+bw*.5,by+bh*.04);
-        ctx.lineTo(bx+bw*.69,by+bh*.55); ctx.lineTo(bx+bw*.96,by+bh*.28);
-        ctx.lineTo(bx+bw*.92,by+bh*.88); ctx.closePath(); ctx.stroke();
-      }
-    } else {
-      ctx.beginPath();
-      if (shape === "circle") ctx.ellipse(bx+bw/2,by+bh/2,Math.min(bw,bh)*.46,Math.min(bw,bh)*.46,0,0,Math.PI*2);
-      else if (shape === "oct") {
-        const cut = Math.min(14*scale,bw*.12,bh*.2);
-        ctx.moveTo(bx+cut,by);ctx.lineTo(bx+bw-cut,by);ctx.lineTo(bx+bw,by+cut);
-        ctx.lineTo(bx+bw,by+bh-cut);ctx.lineTo(bx+bw-cut,by+bh);ctx.lineTo(bx+cut,by+bh);
-        ctx.lineTo(bx,by+bh-cut);ctx.lineTo(bx,by+cut);ctx.closePath();
-      } else ctx.ellipse(bx+bw/2,by+bh/2,bw*.49,bh*.46,0,0,Math.PI*2);
-      ctx.fill(); ctx.stroke();
-    }
-    if (inner) {
-      const ir = inner.getBoundingClientRect();
-      const ix = (ir.left-boxRect.left)*scale + bx;
-      const iy = (ir.top-boxRect.top)*scale + by;
-      const iw = ir.width*scale, ih = ir.height*scale;
-      if (shape !== "crown") {
-        ctx.save(); ctx.strokeStyle=ink; ctx.globalAlpha=.65; ctx.lineWidth=Math.max(1,scale*.65);
-        ctx.setLineDash([2*scale,3*scale]);
-        ctx.beginPath();ctx.roundRect(ix,iy,iw,ih,Math.min(iw,ih)*.35);ctx.stroke();ctx.restore();
-        const country=node.querySelector(".visa-country");
-        const city=node.querySelector(".visa-city");
-        const tour=node.querySelector(".visa-tour");
-        const cr=country?.getBoundingClientRect(), tr=tour?.getBoundingClientRect();
-        if(country) drawStampText(country, (cr.left-rect.left)*scale+cr.width*scale/2, (cr.top-rect.top)*scale+cr.height*scale/2, cr.width*scale);
-        if(city) {const rr=city.getBoundingClientRect();drawStampText(city,(rr.left-rect.left)*scale+rr.width*scale/2,(rr.top-rect.top)*scale+rr.height*scale/2,rr.width*scale);}
-        if(tour) drawStampText(tour,(tr.left-rect.left)*scale+tr.width*scale/2,(tr.top-rect.top)*scale+tr.height*scale/2,tr.width*scale);
-      }
-    }
-    if (shape === "crown") {
-      const city=node.querySelector(".visa-city"), tour=node.querySelector(".visa-tour");
-      [city,tour].forEach(el=>{if(!el)return;const rr=el.getBoundingClientRect();drawStampText(el,(rr.left-rect.left)*scale+rr.width*scale/2-cx,(rr.top-rect.top)*scale+rr.height*scale/2-cy,rr.width*scale);});
-    }
-    if (date) {
-      const dr=date.getBoundingClientRect();
-      const dcs=getComputedStyle(date);
-      ctx.save();ctx.fillStyle=dcs.color||"#2b2925";ctx.font=`${dcs.fontWeight||600} ${(parseFloat(dcs.fontSize)||10)*scale}px ${dcs.fontFamily||"monospace"}`;
-      ctx.textAlign="center";ctx.textBaseline="middle";
-      ctx.fillText(date.textContent.trim(),(dr.left-rect.left)*scale+dr.width*scale/2-cx,(dr.top-rect.top)*scale+dr.height*scale/2-cy,dr.width*scale);
-      ctx.restore();
-    }
-    ctx.restore();
+    drawStampOnCanvas(ctx, node, rect, scale);
   });
   return withPolaroidShadow(out,scale);
 }
