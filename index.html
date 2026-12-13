@@ -833,7 +833,6 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
                 <button type="button" data-export="page-png"><span data-i18n="exPagePng">本頁圖片</span><small>PNG</small></button>
                 <hr>
                 <button type="button" data-export="all-pdf"><span data-i18n="exAllPdf">全部頁面 · 多頁 PDF</span><small id="exCount1">PDF</small></button>
-                <button type="button" data-export="all-jpg"><span data-i18n="exAllJpg">全部頁面 · 多張 JPG</span><small id="exCount3">JPG</small></button>
                 <button type="button" data-export="all-zip"><span data-i18n="exAllZip">全部頁面 · PNG 打包</span><small id="exCount2">ZIP</small></button>
                 <hr>
                 <button type="button" data-export="page-print"><span data-i18n="exPrint">列印</span><small>⎙</small></button>
@@ -957,7 +956,6 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
               <summary class="btn primary" data-i18n="btnExport">下載 ▾</summary>
               <div class="menu-list">
                 <button type="button" data-export="poly-png"><span data-i18n="exPolyPng">拍立得圖片</span><small>PNG</small></button>
-                <button type="button" data-export="poly-jpg"><span data-i18n="exPolyJpg">拍立得圖片</span><small>JPG</small></button>
               </div>
             </details>
             <button class="btn ghost" type="button" id="polyClear" data-i18n="btnPolyClear">清除印章</button>
@@ -2287,13 +2285,6 @@ async function exportPassport(kind) {
         pdf.addImage(flatten(c, "#ffffff").toDataURL("image/jpeg", 0.92), "JPEG", (210 - w) / 2, (297 - h) / 2, w, h);
       });
       await deliverFiles([asFile(pdf.output("blob"), `${base}_ALL.pdf`)]);
-    } else if (kind === "all-jpg") {
-      const canvases = await capturePages(all);
-      const files = [];
-      for (let i = 0; i < canvases.length; i++) {
-        files.push(asFile(await canvasToBlob(flatten(canvases[i], "#050507"), "image/jpeg", 0.92), `${base}_P${i + 1}.jpg`));
-      }
-      await deliverFiles(files);
     } else if (kind === "all-zip") {
       await ensureLib("jszip");
       const canvases = await capturePages(all);
@@ -2443,7 +2434,7 @@ function renderPassportUI() {
   $("#delPageBtn").disabled = totalPages <= 1;
   $("#passHolderMeta").textContent = `HOLDER: ${holder.toUpperCase()} · PAGE ${pageNum}`;
   $("#passNo").textContent = `NO. ${passportNo}`;
-  ["#exCount1", "#exCount2", "#exCount3"].forEach((s, i) => { $(s).textContent = `${t("pagesN", { n: totalPages })} · ${["PDF", "ZIP", "JPG"][i]}`; });
+  ["#exCount1", "#exCount2"].forEach((s, i) => { $(s).textContent = `${t("pagesN", { n: totalPages })} · ${["PDF", "ZIP"][i]}`; });
 
   const canvas = $("#passportCanvas");
   if (!page.stamps.find((s) => s.id === selectedStampId)) selectedStampId = null;
@@ -3062,26 +3053,61 @@ function withPolaroidShadow(src, k) {
   ctx.drawImage(src, pad, pad);
   return out;
 }
-async function exportPolaroid(kind) {
-  const card = $("#polaroidCard");
-  const sel = polySel;
+function drawPolaroidOffline() {
+  const card = $("#polaroidCard"), rect = card.getBoundingClientRect();
+  const scale = 3, w = Math.round(rect.width * scale), h = Math.round(rect.height * scale);
+  const out = document.createElement("canvas"); out.width = w; out.height = h;
+  const ctx = out.getContext("2d");
+  const pos = (el) => { const r = el.getBoundingClientRect(); return { x:(r.left-rect.left)*scale, y:(r.top-rect.top)*scale, w:r.width*scale, h:r.height*scale }; };
+  // Paper base and the actual edited photo canvas (no external export library required).
+  ctx.fillStyle = "#e4e4dc"; ctx.fillRect(0,0,w,h);
+  const inner = $(".poly-inner"), innerBox = pos(inner);
+  ctx.save(); ctx.beginPath(); ctx.roundRect(innerBox.x,innerBox.y,innerBox.w,innerBox.h,Math.max(4,12*scale)); ctx.clip();
+  const photo = pos($("#polyPhoto"));
+  ctx.fillStyle="#17171b"; ctx.fillRect(photo.x,photo.y,photo.w,photo.h);
+  ctx.drawImage($("#polyPhoto"),photo.x,photo.y,photo.w,photo.h);
+  // Caption typography and paper label.
+  const labelEl=$("#polyLabelOut"), titleEl=$("#polyTitleOut"), subEl=$("#polySubOut"), panelEl=$(".poly-panel");
+  const label=pos(labelEl), panel=pos(panelEl), title=pos(titleEl), sub=pos(subEl);
+  ctx.fillStyle="#dbd6cb"; ctx.fillRect(panel.x,panel.y,panel.w,panel.h);
+  const drawText=(el,box)=>{ const cs=getComputedStyle(el); ctx.fillStyle=cs.color; ctx.font=`${cs.fontWeight} ${parseFloat(cs.fontSize)*scale}px ${cs.fontFamily}`; ctx.textAlign=cs.textAlign||"left"; ctx.textBaseline="middle"; const tx=cs.textAlign==="right"?box.x+box.w:cs.textAlign==="center"?box.x+box.w/2:box.x; ctx.fillText(el.textContent||"",tx,box.y+box.h/2,box.w); };
+  drawText(labelEl,label); drawText(titleEl,title); drawText(subEl,sub);
+  ctx.restore();
+  // Recreate each stamp from its saved data so export remains fully offline.
+  const inkMap={red:"rgba(185,28,28,.9)",black:"rgba(20,20,22,.9)",blue:"rgba(29,64,160,.92)",gold:"rgba(160,112,4,.95)",yellow:"#dfb915"};
+  poly.stamps.forEach(st=>{
+    const stop=findStop(st.city), country=stop?stop.country:"WORLD TOUR", city=stop?stop.label:String(st.city).toUpperCase();
+    const {ink,shape}=parseStyle(st.style), color=inkMap[ink]||inkMap.red;
+    const cx=(Number(st.x??50)/100)*w, cy=(Number(st.y??50)/100)*h;
+    const node=$( `#polyStamps [data-stamp-id="${Number(st.id)}"]` );
+    const box=node?pos(node):{w:120*scale,h:70*scale};
+    const sw=Math.max(70*scale,box.w), sh=Math.max(35*scale,box.h);
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate((Number(st.rotate)||0)*Math.PI/180); ctx.scale(Number(st.scale)||1,Number(st.scale)||1);
+    const bw=sw*.88,bh=sh*.68; ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=Math.max(1.2,2*scale/3);
+    if(shape==="crown"){
+      ctx.beginPath();ctx.moveTo(-bw*.48,bh*.05);ctx.lineTo(-bw*.55,-bh*.38);ctx.lineTo(-bw*.2,-bh*.12);ctx.lineTo(0,-bh*.62);ctx.lineTo(bw*.2,-bh*.12);ctx.lineTo(bw*.55,-bh*.38);ctx.lineTo(bw*.48,bh*.05);ctx.closePath();ctx.stroke();
+    } else {
+      if(shape==="oct"){ctx.beginPath();const cut=bw*.12;ctx.moveTo(-bw/2+cut,-bh/2);ctx.lineTo(bw/2-cut,-bh/2);ctx.lineTo(bw/2,-bh/2+cut);ctx.lineTo(bw/2,bh/2-cut);ctx.lineTo(bw/2-cut,bh/2);ctx.lineTo(-bw/2+cut,bh/2);ctx.lineTo(-bw/2,bh/2-cut);ctx.lineTo(-bw/2,-bh/2+cut);ctx.closePath();ctx.stroke();}
+      else {ctx.beginPath();ctx.ellipse(0,0,bw/2,bh/2,0,0,Math.PI*2);ctx.stroke();}
+      ctx.globalAlpha=.85;ctx.font=`600 ${Math.max(6,sh*.105)}px sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(country,0,-bh*.27,bw*.84);
+      ctx.font=`800 ${Math.max(8,sh*.17)}px sans-serif`;ctx.fillText(city,0,0,bw*.84);
+    }
+    ctx.font=`700 ${Math.max(6,sh*.09)}px sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(shape==="crown"?"XX : COSMOS":"✦ XX : COSMOS TOUR ✦",0,bh*.28,bw*.9);
+    ctx.font=`600 ${Math.max(7,sh*.1)}px monospace`;ctx.fillStyle="#2b2925";ctx.fillText(fmtStampDate(st.date),0,sh*.55,bw*1.2);
+    ctx.restore();
+  });
+  return withPolaroidShadow(out,scale);
+}
+async function exportPolaroid() {
+  const sel=polySel;
   setPolySelected(null);
   try {
-    showToast(t("toastRendering"), 60000);
-    const cardCanvas = await snap(card, 3);
-    const canvas = withPolaroidShadow(cardCanvas, cardCanvas.width / card.getBoundingClientRect().width);
-    const name = "BIGBANG_XX_COSMOS_POLAROID";
-    const file = kind === "poly-jpg"
-      ? asFile(await canvasToBlob(canvas, "image/jpeg", 0.92), name + ".jpg")
-      : asFile(await canvasToBlob(canvas), name + ".png");
-    if (kind === "poly-jpg") await deliverFiles([file]);
-    else await downloadImageDirect(file);
-  } catch (err) {
-    console.error(err);
-    showToast(t("toastLibFail"));
-  } finally {
-    setPolySelected(sel);
-  }
+    showToast(t("toastRendering"),60000);
+    const canvas=drawPolaroidOffline();
+    const file=asFile(await canvasToBlob(canvas),"BIGBANG_XX_COSMOS_POLAROID.png");
+    await deliverFiles([file]);
+  } catch(err) { console.error(err); showToast(t("toastLibFail")); }
+  finally { setPolySelected(sel); }
 }
 
 async function initPolaroid() {
