@@ -284,8 +284,9 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .visa-stamp-box.ink-yellow{border-color:#dfb915;color:#dfb915;background:radial-gradient(circle,rgba(223,185,21,.1) 0%,transparent 72%)}
   .visa-stamp-box.circle{width:150px;aspect-ratio:1;border-radius:50%;padding:9px;display:flex}
   .visa-stamp-box.circle .visa-stamp-inner{flex:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px}
-  .visa-stamp-box.crown{border:0;border-radius:0;background:none;padding:0;aspect-ratio:200/160}
-  .crown-frame{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+  .visa-stamp-box.crown{border:0;border-radius:0;background:none;padding:0;aspect-ratio:200/160;overflow:visible}
+  .crown-frame{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible}
+  #polyStamps,.visa-stamp-node,.visa-stamp-inner-rot{overflow:visible}
   .visa-stamp-box.crown .visa-stamp-inner{position:absolute;left:20%;right:20%;top:62%;bottom:9%;border:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
   .visa-stamp-box.crown .visa-city{font-size:15px;margin:0}
   .visa-stamp-box.crown .visa-tour{font-size:7.5px;margin-top:2px}
@@ -321,11 +322,11 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .poly-layout{display:grid;grid-template-columns:1fr .92fr;gap:26px;align-items:start}
   /* light backdrop like the reference photo, so the polaroid's soft shadow reads */
   .poly-stage{display:flex;justify-content:center;padding:44px 7% 52px;background:#e5e5e3;border:1px solid var(--line)}
-  .polaroid{position:relative;width:min(430px,100%);container-type:inline-size;user-select:none;-webkit-user-select:none;overflow:hidden;
+  .polaroid{position:relative;width:min(430px,100%);container-type:inline-size;user-select:none;-webkit-user-select:none;overflow:visible;
     background-color:#e4e4dc;background-image:url("data:image/jpeg;base64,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");background-size:300px 300px;
     border:1px solid rgba(0,0,0,.1);
     box-shadow:1px 1px 0 rgba(0,0,0,.04),5px 8px 14px rgba(0,0,0,.16),12px 18px 34px rgba(0,0,0,.13)}
-  .poly-inner{padding:3.6cqw 3.6cqw 3.4cqw}
+  .poly-inner{padding:3.6cqw 3.6cqw 3.4cqw;overflow:hidden;border-radius:inherit}
   .poly-photo-wrap{position:relative;aspect-ratio:9/8;background:#17171b;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
   .poly-photo{display:block;width:100%;height:100%;cursor:grab}
   .poly-photo.has-photo{touch-action:none}
@@ -832,7 +833,6 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
                 <button type="button" data-export="page-png"><span data-i18n="exPagePng">本頁圖片</span><small>PNG</small></button>
                 <hr>
                 <button type="button" data-export="all-pdf"><span data-i18n="exAllPdf">全部頁面 · 多頁 PDF</span><small id="exCount1">PDF</small></button>
-                <button type="button" data-export="all-jpg"><span data-i18n="exAllJpg">全部頁面 · 多張 JPG</span><small id="exCount3">JPG</small></button>
                 <button type="button" data-export="all-zip"><span data-i18n="exAllZip">全部頁面 · PNG 打包</span><small id="exCount2">ZIP</small></button>
                 <hr>
                 <button type="button" data-export="page-print"><span data-i18n="exPrint">列印</span><small>⎙</small></button>
@@ -956,7 +956,6 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
               <summary class="btn primary" data-i18n="btnExport">下載 ▾</summary>
               <div class="menu-list">
                 <button type="button" data-export="poly-png"><span data-i18n="exPolyPng">拍立得圖片</span><small>PNG</small></button>
-                <button type="button" data-export="poly-jpg"><span data-i18n="exPolyJpg">拍立得圖片</span><small>JPG</small></button>
               </div>
             </details>
             <button class="btn ghost" type="button" id="polyClear" data-i18n="btnPolyClear">清除印章</button>
@@ -2109,6 +2108,40 @@ async function snap(el, scale = 2) {
     el.classList.remove("exporting");
   }
 }
+// Offline DOM capture for the passport page: no html2canvas CDN/network dependency.
+async function snapOffline(el, scale = 2) {
+  if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
+  const rect = el.getBoundingClientRect();
+  const width = Math.max(1, Math.round(rect.width)), height = Math.max(1, Math.round(rect.height));
+  const clone = el.cloneNode(true);
+  clone.classList.remove("exporting");
+  clone.querySelectorAll(".selected,.stamp-resize-handle,.stamp-rotate-handle").forEach((n) => {
+    n.classList.remove("selected");
+    if (n.matches(".stamp-resize-handle,.stamp-rotate-handle")) n.remove();
+  });
+  const originals = [el, ...el.querySelectorAll("*")], copies = [clone, ...clone.querySelectorAll("*")];
+  originals.forEach((source, i) => {
+    const target = copies[i]; if (!target) return;
+    const cs = getComputedStyle(source); let css = "";
+    for (let j = 0; j < cs.length; j++) {
+      const prop = cs[j];
+      if (prop.startsWith("animation") || prop.startsWith("transition") || prop === "cursor") continue;
+      css += `${prop}:${cs.getPropertyValue(prop)};`;
+    }
+    target.setAttribute("style", css);
+  });
+  clone.style.position = "static"; clone.style.margin = "0";
+  clone.style.width = `${width}px`; clone.style.height = `${height}px`; clone.style.transform = "none";
+  const xhtml = new XMLSerializer().serializeToString(clone);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" width="${width*scale}" height="${height*scale}" viewBox="0 0 ${width} ${height}"><foreignObject x="0" y="0" width="${width}" height="${height}">${xhtml}</foreignObject></svg>`;
+  const url = URL.createObjectURL(new Blob([svg], {type:"image/svg+xml;charset=utf-8"}));
+  try {
+    const image = await loadImage(url), canvas = document.createElement("canvas");
+    canvas.width = width*scale; canvas.height = height*scale;
+    const ctx = canvas.getContext("2d"); ctx.scale(scale, scale); ctx.drawImage(image, 0, 0, width, height);
+    return canvas;
+  } finally { URL.revokeObjectURL(url); }
+}
 function canvasToBlob(canvas, type = "image/png", q) {
   return new Promise((res) => canvas.toBlob(res, type, q));
 }
@@ -2195,6 +2228,13 @@ async function deliverFiles(files) {
   await downloadAll(files);
   showToast(t("toastSaved"));
 }
+// Single-image PNG actions use the browser's native download/save-image handling directly.
+// They never route to window.print() or show the custom multi-file share dialog.
+async function downloadImageDirect(file) {
+  if (!file || !file.type.startsWith("image/")) throw new Error("Image export is empty");
+  saveBlob(file, file.name);
+  showToast(t("toastSaved"));
+}
 const asFile = (blob, name) => new File([blob], name, { type: blob.type });
 
 async function exportTicket(kind) {
@@ -2215,38 +2255,58 @@ async function exportTicket(kind) {
   } catch (err) {
     console.error(err);
     showToast(t("toastLibFail"));
-    triggerPrintMode("print-ticket");
   }
+}
+
+function keepScrollPosition(fn) {
+  const sx = window.scrollX, sy = window.scrollY;
+  const restore = () => {
+    window.scrollTo({ left: sx, top: sy, behavior: "instant" });
+  };
+  return Promise.resolve().then(fn).finally(() => {
+    restore();
+    requestAnimationFrame(() => {
+      restore();
+      setTimeout(restore, 60);
+    });
+  });
 }
 
 async function capturePages(indices) {
   const origIdx = currentPageIdx, origSel = selectedStampId;
+  const sx = window.scrollX, sy = window.scrollY;
   selectedStampId = null;
   const out = [];
+  const targetEl = $("#passportPreview") || $("#passportCanvas");
+  const prevShadow = targetEl ? targetEl.style.boxShadow : "";
   try {
+    if (targetEl) targetEl.style.boxShadow = "none";
     for (let n = 0; n < indices.length; n++) {
       currentPageIdx = indices[n];
       renderPassportUI();
       showToast(indices.length > 1 ? t("toastRenderingN", { a: n + 1, b: indices.length }) : t("toastRendering"), 60000);
       await nextFrame();
-      out.push(await snap($("#passportPreview")));
+      out.push(await snapOffline(targetEl));
     }
   } finally {
+    if (targetEl) targetEl.style.boxShadow = prevShadow;
     currentPageIdx = origIdx;
     selectedStampId = origSel;
     renderPassportUI();
+    window.scrollTo({ left: sx, top: sy, behavior: "instant" });
   }
   return out;
 }
 
 async function exportPassport(kind) {
   if (kind === "page-print") { triggerPrintMode("print-passport"); return; }
+  const sx = window.scrollX, sy = window.scrollY;
   const all = pages.map((_, i) => i);
   const base = "BIGBANG_XX_COSMOS_PASSPORT";
   try {
     if (kind === "page-png") {
       const [c] = await capturePages([currentPageIdx]);
-      await deliverFiles([asFile(await canvasToBlob(c), `${base}_P${currentPageIdx + 1}.png`)]);
+      await downloadImageDirect(asFile(await canvasToBlob(c), `${base}_P${currentPageIdx + 1}.png`));
     } else if (kind === "all-pdf") {
       await ensureLib("jspdf");
       const canvases = await capturePages(all);
@@ -2259,13 +2319,6 @@ async function exportPassport(kind) {
         pdf.addImage(flatten(c, "#ffffff").toDataURL("image/jpeg", 0.92), "JPEG", (210 - w) / 2, (297 - h) / 2, w, h);
       });
       await deliverFiles([asFile(pdf.output("blob"), `${base}_ALL.pdf`)]);
-    } else if (kind === "all-jpg") {
-      const canvases = await capturePages(all);
-      const files = [];
-      for (let i = 0; i < canvases.length; i++) {
-        files.push(asFile(await canvasToBlob(flatten(canvases[i], "#050507"), "image/jpeg", 0.92), `${base}_P${i + 1}.jpg`));
-      }
-      await deliverFiles(files);
     } else if (kind === "all-zip") {
       await ensureLib("jszip");
       const canvases = await capturePages(all);
@@ -2277,7 +2330,9 @@ async function exportPassport(kind) {
   } catch (err) {
     console.error(err);
     showToast(t("toastLibFail"));
-    triggerPrintMode("print-passport");
+  } finally {
+    window.scrollTo({ left: sx, top: sy, behavior: "instant" });
+    requestAnimationFrame(() => window.scrollTo({ left: sx, top: sy, behavior: "instant" }));
   }
 }
 
@@ -2291,10 +2346,19 @@ function bindMenus() {
     if (Math.abs(window.scrollY - lastY) > 60) { $$("details.menu[open]").forEach((d) => d.removeAttribute("open")); lastY = window.scrollY; }
   }, { passive: true });
   $$("details.menu").forEach((d) => d.addEventListener("toggle", () => { if (d.open) lastY = window.scrollY; }));
-  $$("[data-export]").forEach((b) => b.addEventListener("click", () => {
-    b.closest("details").removeAttribute("open");
+  $$("[data-export]").forEach((b) => b.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const sx = window.scrollX, sy = window.scrollY;
+    const det = b.closest("details");
+    if (det) det.removeAttribute("open");
     const k = b.dataset.export;
-    if (k.startsWith("ticket")) exportTicket(k); else if (k.startsWith("poly")) exportPolaroid(k); else exportPassport(k);
+    keepScrollPosition(() => {
+      if (k.startsWith("ticket")) return exportTicket(k);
+      if (k.startsWith("poly")) return exportPolaroid(k);
+      return exportPassport(k);
+    });
+    window.scrollTo({ left: sx, top: sy, behavior: "instant" });
   }));
 }
 
@@ -2339,7 +2403,7 @@ const crownCache = {};
 function crownSrc(ink) {
   if (crownCache[ink]) return crownCache[ink];
   const c = INKS[ink];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="0 0 200 160" fill="none" stroke="${c}" stroke-linejoin="round" stroke-linecap="round">` +
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="-10 -10 220 180" overflow="visible" fill="none" stroke="${c}" stroke-linejoin="round" stroke-linecap="round">` +
     `<path d="M32 150 L18 56 L68 94 L100 22 L132 94 L182 56 L168 150 Z" stroke-width="5"/></svg>`;
   crownCache[ink] = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   return crownCache[ink];
@@ -2404,7 +2468,7 @@ function renderPassportUI() {
   $("#delPageBtn").disabled = totalPages <= 1;
   $("#passHolderMeta").textContent = `HOLDER: ${holder.toUpperCase()} · PAGE ${pageNum}`;
   $("#passNo").textContent = `NO. ${passportNo}`;
-  ["#exCount1", "#exCount2", "#exCount3"].forEach((s, i) => { $(s).textContent = `${t("pagesN", { n: totalPages })} · ${["PDF", "ZIP", "JPG"][i]}`; });
+  ["#exCount1", "#exCount2"].forEach((s, i) => { $(s).textContent = `${t("pagesN", { n: totalPages })} · ${["PDF", "ZIP"][i]}`; });
 
   const canvas = $("#passportCanvas");
   if (!page.stamps.find((s) => s.id === selectedStampId)) selectedStampId = null;
@@ -2490,7 +2554,7 @@ function bindStampGestures(layer, api) {
       applyNode();
     } else if (g.mode === "drag") {
       g.st.x = clamp(g.ox + ((e.clientX - g.sx) / g.rect.width) * 100, 4, 96);
-      g.st.y = clamp(g.oy + ((e.clientY - g.sy) / g.rect.height) * 100, 4, 96);
+      g.st.y = clamp(g.oy + ((e.clientY - g.sy) / g.rect.height) * 100, api.bounds?.yMin ?? 4, api.bounds?.yMax ?? 96);
       g.node.style.left = g.st.x + "%";
       g.node.style.top = g.st.y + "%";
     } else if (g.mode === "tap" && Math.hypot(e.clientX - g.sx, e.clientY - g.sy) > 8) {
@@ -2945,6 +3009,10 @@ function setPolySelected(id) {
 }
 function renderPolyStamps() {
   if (!polyFind(polySel)) polySel = null;
+  poly.stamps.forEach((st) => {
+    st.x = clamp(Number(st.x ?? 50), 8, 92);
+    st.y = clamp(Number(st.y ?? 50), 8, 68);
+  });
   $("#polyStamps").innerHTML = poly.stamps.map((st) => stampNodeHtml(st, polySel)).join("");
   $("#polyStamps").classList.toggle("editing", polySel != null);
   $("#polyChips").innerHTML = poly.stamps.map((item) => {
@@ -3019,25 +3087,61 @@ function withPolaroidShadow(src, k) {
   ctx.drawImage(src, pad, pad);
   return out;
 }
-async function exportPolaroid(kind) {
-  const card = $("#polaroidCard");
-  const sel = polySel;
+function drawPolaroidOffline() {
+  const card = $("#polaroidCard"), rect = card.getBoundingClientRect();
+  const scale = 3, w = Math.round(rect.width * scale), h = Math.round(rect.height * scale);
+  const out = document.createElement("canvas"); out.width = w; out.height = h;
+  const ctx = out.getContext("2d");
+  const pos = (el) => { const r = el.getBoundingClientRect(); return { x:(r.left-rect.left)*scale, y:(r.top-rect.top)*scale, w:r.width*scale, h:r.height*scale }; };
+  // Paper base and the actual edited photo canvas (no external export library required).
+  ctx.fillStyle = "#e4e4dc"; ctx.fillRect(0,0,w,h);
+  const inner = $(".poly-inner"), innerBox = pos(inner);
+  ctx.save(); ctx.beginPath(); ctx.roundRect(innerBox.x,innerBox.y,innerBox.w,innerBox.h,Math.max(4,12*scale)); ctx.clip();
+  const photo = pos($("#polyPhoto"));
+  ctx.fillStyle="#17171b"; ctx.fillRect(photo.x,photo.y,photo.w,photo.h);
+  ctx.drawImage($("#polyPhoto"),photo.x,photo.y,photo.w,photo.h);
+  // Caption typography and paper label.
+  const labelEl=$("#polyLabelOut"), titleEl=$("#polyTitleOut"), subEl=$("#polySubOut"), panelEl=$(".poly-panel");
+  const label=pos(labelEl), panel=pos(panelEl), title=pos(titleEl), sub=pos(subEl);
+  ctx.fillStyle="#dbd6cb"; ctx.fillRect(panel.x,panel.y,panel.w,panel.h);
+  const drawText=(el,box)=>{ const cs=getComputedStyle(el); ctx.fillStyle=cs.color; ctx.font=`${cs.fontWeight} ${parseFloat(cs.fontSize)*scale}px ${cs.fontFamily}`; ctx.textAlign=cs.textAlign||"left"; ctx.textBaseline="middle"; const tx=cs.textAlign==="right"?box.x+box.w:cs.textAlign==="center"?box.x+box.w/2:box.x; ctx.fillText(el.textContent||"",tx,box.y+box.h/2,box.w); };
+  drawText(labelEl,label); drawText(titleEl,title); drawText(subEl,sub);
+  ctx.restore();
+  // Recreate each stamp from its saved data so export remains fully offline.
+  const inkMap={red:"rgba(185,28,28,.9)",black:"rgba(20,20,22,.9)",blue:"rgba(29,64,160,.92)",gold:"rgba(160,112,4,.95)",yellow:"#dfb915"};
+  poly.stamps.forEach(st=>{
+    const stop=findStop(st.city), country=stop?stop.country:"WORLD TOUR", city=stop?stop.label:String(st.city).toUpperCase();
+    const {ink,shape}=parseStyle(st.style), color=inkMap[ink]||inkMap.red;
+    const cx=(Number(st.x??50)/100)*w, cy=(Number(st.y??50)/100)*h;
+    const node=$( `#polyStamps [data-stamp-id="${Number(st.id)}"]` );
+    const box=node?pos(node):{w:120*scale,h:70*scale};
+    const sw=Math.max(70*scale,box.w), sh=Math.max(35*scale,box.h);
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate((Number(st.rotate)||0)*Math.PI/180); ctx.scale(Number(st.scale)||1,Number(st.scale)||1);
+    const bw=sw*.88,bh=sh*.68; ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=5*scale;
+    if(shape==="crown"){
+      ctx.beginPath();ctx.moveTo(-bw*.48,bh*.05);ctx.lineTo(-bw*.55,-bh*.38);ctx.lineTo(-bw*.2,-bh*.12);ctx.lineTo(0,-bh*.62);ctx.lineTo(bw*.2,-bh*.12);ctx.lineTo(bw*.55,-bh*.38);ctx.lineTo(bw*.48,bh*.05);ctx.closePath();ctx.stroke();
+    } else {
+      if(shape==="oct"){ctx.beginPath();const cut=bw*.12;ctx.moveTo(-bw/2+cut,-bh/2);ctx.lineTo(bw/2-cut,-bh/2);ctx.lineTo(bw/2,-bh/2+cut);ctx.lineTo(bw/2,bh/2-cut);ctx.lineTo(bw/2-cut,bh/2);ctx.lineTo(-bw/2+cut,bh/2);ctx.lineTo(-bw/2,bh/2-cut);ctx.lineTo(-bw/2,-bh/2+cut);ctx.closePath();ctx.stroke();}
+      else {ctx.beginPath();ctx.ellipse(0,0,bw/2,bh/2,0,0,Math.PI*2);ctx.stroke();}
+      ctx.globalAlpha=.85;ctx.font=`600 ${Math.max(6,sh*.105)}px sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(country,0,-bh*.27,bw*.84);
+      ctx.font=`800 ${Math.max(8,sh*.17)}px sans-serif`;ctx.fillText(city,0,0,bw*.84);
+    }
+    ctx.font=`700 ${Math.max(6,sh*.09)}px sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(shape==="crown"?"XX : COSMOS":"✦ XX : COSMOS TOUR ✦",0,bh*.28,bw*.9);
+    ctx.font=`600 ${Math.max(7,sh*.1)}px monospace`;ctx.fillStyle="#2b2925";ctx.fillText(fmtStampDate(st.date),0,sh*.55,bw*1.2);
+    ctx.restore();
+  });
+  return withPolaroidShadow(out,scale);
+}
+async function exportPolaroid() {
+  const sel=polySel;
   setPolySelected(null);
   try {
-    showToast(t("toastRendering"), 60000);
-    const cardCanvas = await snap(card, 3);
-    const canvas = withPolaroidShadow(cardCanvas, cardCanvas.width / card.getBoundingClientRect().width);
-    const name = "BIGBANG_XX_COSMOS_POLAROID";
-    const file = kind === "poly-jpg"
-      ? asFile(await canvasToBlob(canvas, "image/jpeg", 0.92), name + ".jpg")
-      : asFile(await canvasToBlob(canvas), name + ".png");
+    showToast(t("toastRendering"),60000);
+    const canvas=drawPolaroidOffline();
+    const file=asFile(await canvasToBlob(canvas),"BIGBANG_XX_COSMOS_POLAROID.png");
     await deliverFiles([file]);
-  } catch (err) {
-    console.error(err);
-    showToast(t("toastLibFail"));
-  } finally {
-    setPolySelected(sel);
-  }
+  } catch(err) { console.error(err); showToast(t("toastLibFail")); }
+  finally { setPolySelected(sel); }
 }
 
 async function initPolaroid() {
@@ -3049,7 +3153,7 @@ async function initPolaroid() {
   renderPhoto(); renderPolyControls(); renderPolyStamps();
 
   bindPolyPhoto();
-  bindStampGestures($("#polyStamps"), { find: polyFind, getSelected: () => polySel, setSelected: setPolySelected, save: savePoly });
+  bindStampGestures($("#polyStamps"), { find: polyFind, getSelected: () => polySel, setSelected: setPolySelected, save: savePoly, bounds: { yMin: 8, yMax: 68 } });
 
   $("#polyEmpty").addEventListener("click", () => $("#polyFile").click());
   $("#polyFile").addEventListener("change", async (e) => {
