@@ -274,6 +274,8 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
 
   .visa-stamp-node{position:absolute;width:185px;cursor:grab;touch-action:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;border:1.5px solid transparent;transition:border-color .15s}
   .visa-stamp-node.dragging{cursor:grabbing}
+  .stamp-node-delete{display:none;position:absolute;right:-9px;top:-9px;z-index:30;width:23px;height:23px;border:1px solid #fff;border-radius:50%;background:#b4232d;color:#fff;font:700 16px/20px Arial,sans-serif;padding:0;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.35)}
+  .visa-stamp-node.selected .stamp-node-delete{display:block}
   .visa-stamp-node.selected{border:1.5px dashed rgba(110,110,115,.85);background:transparent;z-index:20}
   .visa-stamp-inner-rot{width:100%;display:flex;flex-direction:column;align-items:center}
   .visa-stamp-box{position:relative;width:100%;padding:10px 12px;border:2px solid rgba(185,28,28,.82);border-radius:50%;color:rgba(185,28,28,.9);text-align:center;background:radial-gradient(circle,rgba(185,28,28,.06) 0%,transparent 72%)}
@@ -1081,7 +1083,7 @@ const i18n = {
     toastPageAdded: "已新增護照分頁！", toastPageDeleted: "已刪除該護照分頁。",
     toastRendering: "正在產生高畫質圖片…", toastRenderingN: "正在輸出第 {a} / {b} 頁…", toastPacking: "正在打包…",
     toastSaved: "已下載完成！", toastFallbackPrint: "請在列印視窗選擇「另存為 PDF」即可儲存！",
-    toastLibFail: "無法載入匯出元件（需連網），改用列印。", toastNoPreview: "這首歌暫時找不到試聽音源。",
+    toastLibFail: "匯出失敗，請再試一次。", toastNoPreview: "這首歌暫時找不到試聽音源。",
     toastAudioFail: "試聽載入失敗，請稍後再試。",
     tabTour: "巡演", tabTicket: "票券", tabPassport: "護照", tabSetlist: "歌單",
     lblStampInk: "印章墨色", lblStampShape: "印章造型",
@@ -1154,7 +1156,7 @@ const i18n = {
     toastPageAdded: "New passport page added!", toastPageDeleted: "Passport page deleted.",
     toastRendering: "Generating high-res image…", toastRenderingN: "Rendering page {a} / {b}…", toastPacking: "Packing files…",
     toastSaved: "Downloaded!", toastFallbackPrint: "Choose 'Save as PDF' in the print dialog!",
-    toastLibFail: "Couldn't load the export tools (needs internet). Opening print instead.", toastNoPreview: "No preview found for this song yet.",
+    toastLibFail: "Export failed. Please try again.", toastNoPreview: "No preview found for this song yet.",
     toastAudioFail: "Preview failed to load. Please try again.",
     tabTour: "TOUR", tabTicket: "TICKET", tabPassport: "PASSPORT", tabSetlist: "SETLIST",
     lblStampInk: "STAMP INK", lblStampShape: "STAMP SHAPE",
@@ -1224,7 +1226,7 @@ const i18n = {
     toastPageAdded: "여권 페이지를 추가했어요!", toastPageDeleted: "여권 페이지를 삭제했어요.",
     toastRendering: "고화질 이미지 만드는 중…", toastRenderingN: "{a} / {b} 페이지 출력 중…", toastPacking: "파일 압축 중…",
     toastSaved: "다운로드 완료!", toastFallbackPrint: "인쇄 창에서 'PDF로 저장'을 선택하면 저장할 수 있어요!",
-    toastLibFail: "내보내기 도구를 불러오지 못했어요(인터넷 연결 필요). 대신 인쇄 화면을 엽니다.", toastNoPreview: "이 곡의 미리듣기 음원을 찾지 못했어요.",
+    toastLibFail: "내보내기에 실패했어요. 다시 시도해 주세요.", toastNoPreview: "이 곡의 미리듣기 음원을 찾지 못했어요.",
     toastAudioFail: "미리듣기를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.",
     tabTour: "투어", tabTicket: "티켓", tabPassport: "여권", tabSetlist: "세트리스트",
     lblStampInk: "스탬프 색상", lblStampShape: "스탬프 모양",
@@ -1294,7 +1296,7 @@ const i18n = {
     toastPageAdded: "パスポートのページを追加しました！", toastPageDeleted: "パスポートのページを削除しました。",
     toastRendering: "高画質画像を作成中…", toastRenderingN: "{a} / {b} ページを出力中…", toastPacking: "ファイルをまとめています…",
     toastSaved: "ダウンロードしました！", toastFallbackPrint: "印刷画面で「PDF として保存」を選ぶと保存できます！",
-    toastLibFail: "書き出しツールを読み込めませんでした（インターネット接続が必要）。代わりに印刷画面を開きます。", toastNoPreview: "この曲の試聴音源が見つかりませんでした。",
+    toastLibFail: "書き出しに失敗しました。もう一度お試しください。", toastNoPreview: "この曲の試聴音源が見つかりませんでした。",
     toastAudioFail: "試聴を読み込めませんでした。しばらくしてからもう一度お試しください。",
     tabTour: "ツアー", tabTicket: "チケット", tabPassport: "パスポート", tabSetlist: "セトリ",
     lblStampInk: "スタンプの色", lblStampShape: "スタンプの形",
@@ -2142,6 +2144,43 @@ async function snapOffline(el, scale = 2) {
     return canvas;
   } finally { URL.revokeObjectURL(url); }
 }
+// Native Canvas passport renderer. Avoids SVG foreignObject (unsupported by some iOS browsers).
+async function snapPassportCanvas(pageEl, scale = 3) {
+  const r = pageEl.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
+  const c = document.createElement("canvas"); c.width = w * scale; c.height = h * scale;
+  const x = c.getContext("2d"); x.scale(scale, scale);
+  const roundRect = (ctx, xx, yy, ww, hh, rad) => { ctx.beginPath(); ctx.roundRect(xx, yy, ww, hh, rad); };
+  x.fillStyle = "#f5f4f0"; roundRect(x,0,0,w,h,Math.min(26,w*.025)); x.fill();
+  x.strokeStyle="#d8d6d0"; x.lineWidth=1; roundRect(x,.5,.5,w-1,h-1,Math.min(26,w*.025)); x.stroke();
+  // Subtle printed paper dots and binding marks.
+  x.fillStyle="rgba(90,88,82,.22)";
+  for(let yy=18; yy<h-12; yy+=Math.max(15,w*.022)) for(let xx=18; xx<w-12; xx+=Math.max(15,w*.022)){ x.beginPath(); x.arc(xx,yy,1.15,0,Math.PI*2); x.fill(); }
+  const pos=(el)=>{const b=el.getBoundingClientRect();return{x:b.left-r.left,y:b.top-r.top,w:b.width,h:b.height};};
+  const txt=(el, textOverride)=>{ if(!el)return; const b=pos(el), cs=getComputedStyle(el), text=textOverride??el.textContent??""; x.save(); x.fillStyle=cs.color||"#222"; const fs=parseFloat(cs.fontSize)||12; x.font=`${cs.fontWeight||400} ${fs}px ${cs.fontFamily||"sans-serif"}`; x.textAlign=cs.textAlign||"left"; x.textBaseline="middle"; x.globalAlpha=parseFloat(cs.opacity)||1; let xx=cs.textAlign==="center"?b.x+b.w/2:cs.textAlign==="right"?b.x+b.w:b.x; x.fillText(text.trim().replace(/\s+/g," "),xx,b.y+b.h/2,b.w); x.restore(); };
+  const image=(el,box,alpha=1)=>{if(!el||!el.complete||!el.naturalWidth)return; x.save();x.globalAlpha=alpha;x.drawImage(el,box.x,box.y,box.w,box.h);x.restore();};
+  // Header and footer
+  txt(pageEl.querySelector('.pass-title')); const rule=pos(pageEl.querySelector('.pass-rule')); x.fillStyle="#9d9ca2";x.fillRect(rule.x,rule.y,rule.w,rule.h);
+  pageEl.querySelectorAll('.pass-meta-bar span').forEach(el=>txt(el));
+  const stage=pageEl.querySelector('.passport-stage'), wm=stage.querySelector('.passport-wm'); image(wm,pos(wm),.16);
+  // Stamps are drawn using their live DOM geometry, preserving exact width/height proportions.
+  for(const node of pageEl.querySelectorAll('.visa-stamp-node')){
+    const b=pos(node), box=node.querySelector('.visa-stamp-box'), bb=pos(box), inner=node.querySelector('.visa-stamp-inner'), ib=inner?pos(inner):bb;
+    const cs=getComputedStyle(box), color=cs.color||"#b91c1c", shape=[...box.classList].find(v=>["oval","oct","circle","crown"].includes(v))||"oval";
+    x.save(); x.translate(b.x+b.w/2,b.y+b.h/2); const tr=node.style.transform||""; const rot=parseFloat((tr.match(/rotate\(([-.0-9]+)/)||[])[1]||"0")*Math.PI/180; const sc=parseFloat((tr.match(/scale\(([-.0-9]+)/)||[])[1]||"1"); x.rotate(rot); x.scale(sc,sc);
+    const bx=bb.x-b.x-b.w/2, by=bb.y-b.y-b.h/2, bw=bb.w,bh=bb.h;
+    x.strokeStyle=color;x.fillStyle=color;x.lineWidth=2;
+    if(shape==="crown"){
+      const crown=node.querySelector('.crown-frame'); if(crown&&crown.complete&&crown.naturalWidth){x.drawImage(crown,bx,by,bw,bh);} else {x.beginPath();x.moveTo(bx+bw*.16,by+bh*.9);x.lineTo(bx+bw*.09,by+bh*.35);x.lineTo(bx+bw*.34,by+bh*.57);x.lineTo(bx+bw*.5,by+bh*.12);x.lineTo(bx+bw*.66,by+bh*.57);x.lineTo(bx+bw*.91,by+bh*.35);x.lineTo(bx+bw*.84,by+bh*.9);x.stroke();}
+    } else { if(shape==="circle"){x.beginPath();x.ellipse(bx+bw/2,by+bh/2,Math.min(bw,bh)*.46,Math.min(bw,bh)*.46,0,0,Math.PI*2);} else if(shape==="oct"){x.beginPath();x.roundRect(bx+2,by+2,bw-4,bh-4,10);} else {x.beginPath();x.ellipse(bx+bw/2,by+bh/2,bw*.49,bh*.46,0,0,Math.PI*2);} x.stroke(); }
+    const localText=(sel)=>{const el=node.querySelector(sel);if(!el)return;const q=pos(el);const f=getComputedStyle(el);x.save();x.fillStyle=f.color||color;x.font=`${f.fontWeight||500} ${parseFloat(f.fontSize)||9}px ${f.fontFamily||"sans-serif"}`;x.textAlign="center";x.textBaseline="middle";x.fillText(el.textContent.trim(),q.x+q.w/2-b.x-b.w/2,q.y+q.h/2-b.y-b.h/2,q.w);x.restore();};
+    localText('.visa-country');localText('.visa-city');localText('.visa-tour');localText('.visa-date');
+    if(shape!=="crown"){x.save();x.setLineDash([2,3]);x.globalAlpha=.6;x.beginPath();x.moveTo(bx+bw*.15,by+bh*.34);x.lineTo(bx+bw*.85,by+bh*.34);x.moveTo(bx+bw*.15,by+bh*.68);x.lineTo(bx+bw*.85,by+bh*.68);x.stroke();x.restore();}
+    x.restore();
+  }
+  txt(pageEl.querySelector('.pass-footer span'));
+  const logo=pageEl.querySelector('.pass-logo'); image(logo,pos(logo),.9);
+  return c;
+}
 function canvasToBlob(canvas, type = "image/png", q) {
   return new Promise((res) => canvas.toBlob(res, type, q));
 }
@@ -2286,7 +2325,7 @@ async function capturePages(indices) {
       renderPassportUI();
       showToast(indices.length > 1 ? t("toastRenderingN", { a: n + 1, b: indices.length }) : t("toastRendering"), 60000);
       await nextFrame();
-      out.push(await snapOffline(targetEl));
+      out.push(await snapPassportCanvas(targetEl));
     }
   } finally {
     if (targetEl) targetEl.style.boxShadow = prevShadow;
@@ -2454,6 +2493,7 @@ function stampNodeHtml(item, selId = selectedStampId) {
         </div>
         <div class="visa-date">${escapeHtml(fmtStampDate(item.date))}</div>
       </div>
+      <button class="stamp-node-delete" type="button" data-del-id="${Number(item.id)}" aria-label="Delete stamp">×</button>
       <div class="stamp-rotate-handle" title="Drag to rotate"></div>
       <div class="stamp-resize-handle" title="Drag to resize"></div>
     </div>`;
@@ -2509,7 +2549,15 @@ function bindStampGestures(layer, api) {
     g = { mode: "pinch", node, st, d0: Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)), a0: Math.atan2(b.y - a.y, b.x - a.x), s0: st.scale || 1, r0: st.rotate ?? 0 };
   }
 
+  layer.addEventListener("click", (e) => {
+    const del = e.target.closest(".stamp-node-delete");
+    if (!del) return;
+    e.preventDefault(); e.stopPropagation();
+    const id = Number(del.dataset.delId);
+    if (typeof api.remove === "function") api.remove(id);
+  });
   layer.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".stamp-node-delete")) return;
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     try { layer.setPointerCapture(e.pointerId); } catch (_) {}
     if (ptrs.size === 2 && api.getSelected() != null) { e.preventDefault(); startPinch(); return; }
@@ -2580,7 +2628,7 @@ function bindStampGestures(layer, api) {
 
 function bindPassportCanvas() {
   bindStampGestures($("#passportCanvas"), {
-    find: findStamp, getSelected: () => selectedStampId, setSelected: setSelectedStamp, save: saveState, onChange: updateInspectorUI
+    find: findStamp, getSelected: () => selectedStampId, setSelected: setSelectedStamp, save: saveState, onChange: updateInspectorUI, remove: (id) => { const pg=getCurrentPage(); pg.stamps=pg.stamps.filter(v=>v.id!==id); if(selectedStampId===id)selectedStampId=null; saveState(); renderPassportUI(); showToast(t("toastStampRemoved")); }
   });
 
   $("#stamps").addEventListener("click", (e) => {
@@ -3115,9 +3163,9 @@ function drawPolaroidOffline() {
     const cx=(Number(st.x??50)/100)*w, cy=(Number(st.y??50)/100)*h;
     const node=$( `#polyStamps [data-stamp-id="${Number(st.id)}"]` );
     const box=node?pos(node):{w:120*scale,h:70*scale};
-    const sw=Math.max(70*scale,box.w), sh=Math.max(35*scale,box.h);
+    const sw=Math.max(70*scale,box.w), sh=sw*0.8;
     ctx.save(); ctx.translate(cx,cy); ctx.rotate((Number(st.rotate)||0)*Math.PI/180); ctx.scale(Number(st.scale)||1,Number(st.scale)||1);
-    const bw=sw*.88,bh=sh*.68; ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=5*scale;
+    const bw=sw*.88,bh=shape==="crown"?bw*.8:sh*.68; ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=5*scale;
     if(shape==="crown"){
       ctx.beginPath();ctx.moveTo(-bw*.48,bh*.05);ctx.lineTo(-bw*.55,-bh*.38);ctx.lineTo(-bw*.2,-bh*.12);ctx.lineTo(0,-bh*.62);ctx.lineTo(bw*.2,-bh*.12);ctx.lineTo(bw*.55,-bh*.38);ctx.lineTo(bw*.48,bh*.05);ctx.closePath();ctx.stroke();
     } else {
@@ -3153,7 +3201,7 @@ async function initPolaroid() {
   renderPhoto(); renderPolyControls(); renderPolyStamps();
 
   bindPolyPhoto();
-  bindStampGestures($("#polyStamps"), { find: polyFind, getSelected: () => polySel, setSelected: setPolySelected, save: savePoly, bounds: { yMin: 8, yMax: 68 } });
+  bindStampGestures($("#polyStamps"), { find: polyFind, getSelected: () => polySel, setSelected: setPolySelected, save: savePoly, bounds: { yMin: 8, yMax: 68 }, remove: (id) => { poly.stamps=poly.stamps.filter(v=>v.id!==id); if(polySel===id)polySel=null; renderPolyStamps(); savePoly(); showToast(t("toastStampRemoved")); } });
 
   $("#polyEmpty").addEventListener("click", () => $("#polyFile").click());
   $("#polyFile").addEventListener("change", async (e) => {
