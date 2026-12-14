@@ -2426,12 +2426,12 @@ async function deliverFiles(files) {
   await downloadAll(files);
   showToast(t("toastSaved"));
 }
-// Single-image PNG actions use the browser's native download/save-image handling directly.
-// They never route to window.print() or show the custom multi-file share dialog.
+// Single-image PNG exports use the same share/download chooser as other exports.
+// On supported phones, the native share sheet lets fans send the actual image to social apps.
+// If file sharing is unavailable, the image is downloaded normally.
 async function downloadImageDirect(file) {
   if (!file || !file.type.startsWith("image/")) throw new Error("Image export is empty");
-  saveBlob(file, file.name);
-  showToast(t("toastSaved"));
+  await deliverFiles([file]);
 }
 const asFile = (blob, name) => new File([blob], name, { type: blob.type });
 
