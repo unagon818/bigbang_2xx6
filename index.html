@@ -1093,8 +1093,8 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   <a href="#ticket" data-tab="ticket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg><span data-i18n="tabTicket">票券</span></a>
   <a href="#passport" data-tab="passport"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg><span data-i18n="tabPassport">護照</span></a>
   <a href="#polaroid" data-tab="polaroid"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><rect x="6.5" y="5.5" width="11" height="10"/></svg><span data-i18n="tabPolaroid">拍立得</span></a>
-  <a href="#setlist" data-tab="setlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span data-i18n="tabSetlist">歌單</span></a>
   <a href="#vip-identity" data-tab="vip-identity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4 3 5-6 5 6 4-3-2 11H5L3 8z"/><path d="M5 21h14"/></svg><span>V.I.P</span></a>
+  <a href="#setlist" data-tab="setlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span data-i18n="tabSetlist">歌單</span></a>
 </nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -3505,22 +3505,31 @@ const VIP_QUESTIONS = [
  {c:"MUSIC",q:"以下哪首是 BIGBANG 的歌曲？",o:["Fantastic Baby","Gee","Sorry Sorry","Growl"],a:0,e:"Fantastic Baby 是 BIGBANG 的代表歌曲之一。"},
  {c:"MUSIC",q:"《Haru Haru》是哪個團體的歌曲？",o:["2NE1","BIGBANG","SHINee","WINNER"],a:1,e:"《Haru Haru》是 BIGBANG 的經典抒情歌曲。"},
  {c:"MEMBERS",q:"G-DRAGON 在團體中主要擔任哪個角色？",o:["隊長、Rapper","主舞者","鼓手","貝斯手"],a:0,e:"G-DRAGON 是 BIGBANG 隊長，也以創作與饒舌聞名。"},
- {c:"MEMBERS",q:"哪位成員以太陽（SOL）作為個人活動名稱？",o:["DAESUNG","T.O.P","TAEYANG","G-DRAGON"],a:2,e:"TAEYANG 的個人活動名稱為 SOL。"},
- {c:"MEMBERS",q:"DAESUNG 的韓文藝名是？",o:["대성","태양","지용","승현"],a:0,e:"DAESUNG 的韓文藝名是 대성。"},
+ {c:"MEMBERS",q:"哪位成員以太陽（SOL）作為個人活動名稱？",o:["DAESUNG","G-DRAGON","TAEYANG","以上皆非"],a:2,e:"TAEYANG 的個人活動名稱為 SOL。"},
+ {c:"MEMBERS",q:"《LOOK AT ME, GWISUN》是哪位成員的個人歌曲？",o:["G-DRAGON","TAEYANG","DAESUNG","以上皆非"],a:2,e:"《LOOK AT ME, GWISUN》是 DAESUNG 的個人歌曲。"},
  {c:"MUSIC",q:"《BANG BANG BANG》收錄於哪張專輯？",o:["MADE","ALIVE","Remember","BIGBANG 2"],a:0,e:"《BANG BANG BANG》收錄於《MADE》專輯。"},
  {c:"MUSIC",q:"BIGBANG 的《MADE》系列主要以哪種形式推出？",o:["每月推出單曲專輯","一次推出十張專輯","只發行黑膠","全部為現場專輯"],a:0,e:"《MADE》系列以 M、A、D、E 分階段推出。"},
- {c:"MEMBERS",q:"哪位成員以 T.O.P 作為藝名？",o:["崔勝鉉","東永裴","姜大聲","權志龍"],a:0,e:"T.O.P 的本名是崔勝鉉。"},
+ {c:"MUSIC",q:"BIGBANG 的《TONIGHT》是哪一年發行？",o:["2009","2010","2011","2012"],a:2,e:"BIGBANG 的迷你專輯《TONIGHT》於 2011 年發行。"},
  {c:"MUSIC",q:"以下哪首是 BIGBANG 的抒情代表作？",o:["Lies","Fantastic Baby","Sober","Bang Bang Bang"],a:0,e:"《Lies》（謊言）是 BIGBANG 早期的重要代表作。"},
- {c:"MEMBERS",q:"BIGBANG 的隊長是誰？",o:["TAEYANG","G-DRAGON","DAESUNG","T.O.P"],a:1,e:"BIGBANG 的隊長是 G-DRAGON。"},
+ {c:"MEMBERS",q:"BIGBANG 的隊長是誰？",o:["TAEYANG","G-DRAGON","DAESUNG","以上皆非"],a:1,e:"BIGBANG 的隊長是 G-DRAGON。"},
  {c:"MUSIC",q:"《LAST DANCE》是哪個團體的歌曲？",o:["BIGBANG","2NE1","iKON","WINNER"],a:0,e:"《LAST DANCE》是 BIGBANG 的歌曲。"},
  {c:"MUSIC",q:"BIGBANG 於 2012 年推出的迷你專輯名稱是？",o:["ALIVE","MADE","Still Alive (2016)","Tonight"],a:0,e:"《ALIVE》於 2012 年推出。"},
- {c:"MEMBERS",q:"哪位成員以強勁的舞蹈與 R&B 唱功著稱，並推出《RINGA LINGA》？",o:["TAEYANG","DAESUNG","T.O.P","G-DRAGON"],a:0,e:"《RINGA LINGA》是 TAEYANG 的個人歌曲。"},
+ {c:"MEMBERS",q:"哪位成員以強勁的舞蹈與 R&B 唱功著稱，並推出《RINGA LINGA》？",o:["TAEYANG","DAESUNG","G-DRAGON","以上皆非"],a:0,e:"《RINGA LINGA》是 TAEYANG 的個人歌曲。"},
  {c:"MUSIC",q:"BIGBANG 的歌曲《LOSER》收錄於哪個企劃？",o:["MADE 系列","ALIVE 系列","四季系列","Still Life 專輯"],a:0,e:"《LOSER》是《MADE》系列 A（M／A／D／E）階段歌曲。"},
- {c:"MEMBERS",q:"BIGBANG 成員中，哪位以音樂劇與綜藝活動展現多元才華？",o:["DAESUNG","T.O.P","G-DRAGON","TAEYANG"],a:0,e:"DAESUNG 曾參與音樂劇，也活躍於綜藝與個人音樂活動。"},
+ {c:"MEMBERS",q:"BIGBANG 成員中，哪位以音樂劇與綜藝活動展現多元才華？",o:["DAESUNG","G-DRAGON","TAEYANG","以上皆非"],a:0,e:"DAESUNG 曾參與音樂劇，也活躍於綜藝與個人音樂活動。"},
  {c:"MUSIC",q:"《Still Life》（봄여름가을겨울）於哪一年發行？",o:["2018","2020","2022","2024"],a:2,e:"BIGBANG 於 2022 年發行《Still Life》。"},
  {c:"BIGBANG LEGACY",q:"BIGBANG 以哪個年份作為出道年份紀念 20 週年？",o:["2024","2025","2026","2027"],a:2,e:"以 2006 年出道計算，2026 年是 BIGBANG 出道 20 週年。"}
 ];
 let vipQuizIndex=0, vipQuizScore=0, vipQuizAnswered=false;
+let vipQuizRoundQuestions=[];
+let vipQuizPreviousOrder="";
+function vipShuffleQuestions(){
+ const shuffled=VIP_QUESTIONS.slice();
+ for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+ let order=shuffled.map(q=>VIP_QUESTIONS.indexOf(q)).join(",");
+ if(order===vipQuizPreviousOrder){shuffled.push(shuffled.shift());order=shuffled.map(q=>VIP_QUESTIONS.indexOf(q)).join(",");}
+ vipQuizPreviousOrder=order;vipQuizRoundQuestions=shuffled;
+}
 const VIP_RANKS=[
  {min:20,name:"BIGBANG MASTER",desc:"THE ULTIMATE V.I.P",zh:"BIGBANG 專家級"},
  {min:15,name:"V.I.P LEGEND",desc:"A LEGENDARY FAN",zh:"傳奇級 V.I.P"},
@@ -3529,7 +3538,7 @@ const VIP_RANKS=[
  {min:0,name:"V.I.P ROOKIE",desc:"YOUR JOURNEY STARTS HERE",zh:"V.I.P 新手級"}
 ];
 function vipShowQuestion(){
- const q=VIP_QUESTIONS[vipQuizIndex];
+ const q=vipQuizRoundQuestions[vipQuizIndex];
  $("#vipQuizIntro").hidden=true;$("#vipQuizResult").hidden=true;$("#vipQuizQuestion").hidden=false;
  $("#vipQuizState").textContent="V.I.P KNOWLEDGE CHECK";$("#vipQuizCount").textContent=`QUESTION ${vipQuizIndex+1} / ${VIP_QUESTIONS.length}`;
  $("#vipQuizProgress").style.width=`${vipQuizIndex/VIP_QUESTIONS.length*100}%`;
@@ -3537,7 +3546,7 @@ function vipShowQuestion(){
  const box=$("#vipQuizOptions");box.innerHTML="";
  q.o.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="vip-option";b.textContent=`${String.fromCharCode(65+i)}. ${v}`;b.addEventListener("click",()=>vipAnswer(i));box.appendChild(b);});
 }
-function vipAnswer(choice){if(vipQuizAnswered)return;vipQuizAnswered=true;const q=VIP_QUESTIONS[vipQuizIndex],buttons=$$("#vipQuizOptions .vip-option");buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");else if(i===choice)b.classList.add("wrong");});
+function vipAnswer(choice){if(vipQuizAnswered)return;vipQuizAnswered=true;const q=vipQuizRoundQuestions[vipQuizIndex],buttons=$$("#vipQuizOptions .vip-option");buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");else if(i===choice)b.classList.add("wrong");});
  if(choice===q.a){vipQuizScore++;$("#vipQuizFeedback").textContent="✓ 答對了！ "+q.e;}else{$("#vipQuizFeedback").textContent="✕ 正確答案："+q.o[q.a]+"。"+q.e;}
  $("#vipQuizNext").disabled=false;$("#vipQuizNext").textContent=vipQuizIndex===VIP_QUESTIONS.length-1?"VIEW MY V.I.P RANK ↗":"NEXT QUESTION →";
 }
@@ -3549,7 +3558,7 @@ function vipFinish(){
 }
 function vipReset(){vipQuizIndex=0;vipQuizScore=0;vipQuizAnswered=false;$("#vipQuizQuestion").hidden=true;$("#vipQuizResult").hidden=true;$("#vipQuizIntro").hidden=false;$("#vipQuizState").textContent="READY · V.I.P KNOWLEDGE CHECK";$("#vipQuizCount").textContent="20 QUESTIONS";$("#vipQuizProgress").style.width="0%";}
 function bindVipQuiz(){
- $("#vipQuizStart").addEventListener("click",()=>{vipQuizIndex=0;vipQuizScore=0;vipShowQuestion();});
+ $("#vipQuizStart").addEventListener("click",()=>{vipQuizIndex=0;vipQuizScore=0;vipShuffleQuestions();vipShowQuestion();});
  $("#vipQuizNext").addEventListener("click",()=>{if(!vipQuizAnswered)return;if(vipQuizIndex<VIP_QUESTIONS.length-1){vipQuizIndex++;vipShowQuestion();}else vipFinish();});
  $("#vipQuizAgain").addEventListener("click",vipReset);
  $("#vipBadgeDownload").addEventListener("click",async()=>{const b=$("#vipBadgeDownload");b.disabled=true;try{const canvas=await snap($("#vipBadgeArt"),3);const a=document.createElement("a");a.download="BIGBANG-VIP-Identity-Badge.png";a.href=canvas.toDataURL("image/png");a.click();}catch(e){alert("徽章匯出失敗，請稍後再試。");}finally{b.disabled=false;}});
