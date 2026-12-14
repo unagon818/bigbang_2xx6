@@ -615,10 +615,10 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="kicker">01 / WORLD TOUR MAP &amp; SCHEDULE</div>
-          <h2>THE WORLD IS OUR STAGE</h2>
+          <div class="kicker" data-i18n="secTourKicker">01 / WORLD TOUR MAP &amp; SCHEDULE</div>
+          <h2 data-i18n="secTourTitle">THE WORLD IS OUR STAGE</h2>
         </div>
-        <div class="hint">2026–2027 WORLD TOUR &lt; XX : COSMOS &gt;</div>
+        <div class="hint" data-i18n="secTourHint">2026–2027 WORLD TOUR &lt; XX : COSMOS &gt;</div>
       </div>
 
       <!-- Split-flap departures board -->
@@ -696,8 +696,8 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="kicker">02 / YOUR EXCLUSIVE ENTRY</div>
-          <h2>V.I.P COMMEMORATIVE TICKET</h2>
+          <div class="kicker" data-i18n="secTicketKicker">02 / YOUR EXCLUSIVE ENTRY</div>
+          <h2 data-i18n="secTicketTitle">V.I.P COMMEMORATIVE TICKET</h2>
         </div>
         <div class="hint" data-i18n="secTicketHint">選擇城市與對應場次日期 · 匯出 PNG 或 PDF</div>
       </div>
@@ -769,8 +769,8 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="kicker">03 / YOUR CONCERT JOURNAL</div>
-          <h2 class="h-heavy">PASSPORT</h2>
+          <div class="kicker" data-i18n="secPassKicker">03 / YOUR CONCERT JOURNAL</div>
+          <h2 class="h-heavy" data-i18n="secPassTitle">PASSPORT</h2>
         </div>
         <div class="hint lg" data-i18n="secPassHint">收集巡演印章，匯出你的護照</div>
       </div>
@@ -894,8 +894,8 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="kicker">04 / POLAROID MAKER</div>
-          <h2 class="h-heavy">POLAROID</h2>
+          <div class="kicker" data-i18n="secPolyKicker">04 / POLAROID MAKER</div>
+          <h2 class="h-heavy" data-i18n="secPolyTitle">POLAROID</h2>
         </div>
         <div class="hint lg" data-i18n="secPolyHint">上傳照片，做成你的巡演拍立得</div>
       </div>
@@ -995,7 +995,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   <section id="vip-identity">
     <div class="wrap">
       <div class="section-head">
-        <div><div class="kicker" id="vipSectionKicker">06 / KNOW YOUR LEGACY</div><h2 id="vipSectionTitle">V.I.P IDENTITY TEST</h2></div>
+        <div><div class="kicker" id="vipSectionKicker">05 / KNOW YOUR LEGACY</div><h2 id="vipSectionTitle">V.I.P IDENTITY TEST</h2></div>
         <div class="hint" id="vipSectionHint">20 QUESTIONS · ONE V.I.P TITLE</div>
       </div>
       <p class="intro" id="vipSectionIntro" style="text-align:left;margin:0 0 24px;max-width:760px">測試你對 BIGBANG 的了解程度，完成 20 道粉絲知識題，解鎖專屬 V.I.P 身份徽章。答對越多，等級越高。</p>
@@ -1035,8 +1035,8 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="kicker">05 / XX : COSMOS SETLIST</div>
-          <h2>2026 WORLD TOUR PLAYLIST</h2>
+          <div class="kicker" data-i18n="secSetlistKicker">06 / XX : COSMOS SETLIST</div>
+          <h2 data-i18n="secSetlistTitle">2026 WORLD TOUR PLAYLIST</h2>
         </div>
         <div class="hint" data-i18n="secSetlistHint">點 ▶ 試聽 30 秒 · ↗ 開啟完整版</div>
       </div>
@@ -1117,6 +1117,11 @@ const i18n = {
     stDone: "已完成", stLive: "今日演出", stUpcoming: "待演出", stSoldOut: "SOLD OUT",
     showsUnit: "場", showsN: "{n} 場",
     tourNotice: "城市、場館與日期整理自 YG Entertainment 公布行程及媒體報導（資料更新至 2026-12-13，共 {c} 城 {s} 場）。完成狀態依你裝置的今天日期自動計算；購票與後續加場以官方公告為準。",
+    secTourKicker: "01 / 世界巡演地圖與行程", secTourTitle: "世界就是我們的舞台", secTourHint: "2026–2027 世界巡迴演唱會 · XX : COSMOS",
+    secTicketKicker: "02 / 專屬入場紀念", secTicketTitle: "V.I.P 紀念票券",
+    secPassKicker: "03 / 你的演唱會紀錄", secPassTitle: "巡演護照",
+    secPolyKicker: "04 / 拍立得製作區", secPolyTitle: "巡演拍立得",
+    secSetlistKicker: "06 / XX : COSMOS 歌曲清單", secSetlistTitle: "2026 世界巡演歌單",
     secTicketHint: "選擇城市與對應場次日期 · 匯出 PNG 或 PDF",
     ticketFormTitle: "設計你的專屬票券", ticketFormDesc: "選擇演唱會城市與對應場次日期，生成黑白紀念票並匯出圖片或 PDF。",
     lblGuestName: "V.I.P 名稱", phGuestName: "你的 V.I.P 名稱", lblGuestCity: "演唱會城市", lblGuestDate: "演唱會日期", lblGuestSeat: "座位 / 紀念編號",
@@ -1190,6 +1195,11 @@ const i18n = {
     stDone: "COMPLETED", stLive: "TODAY", stUpcoming: "UPCOMING", stSoldOut: "SOLD OUT",
     showsUnit: "SHOWS", showsN: "{n} SHOWS",
     tourNotice: "Cities, venues and dates compiled from YG Entertainment's announced routing and press reports (updated 2026-12-13: {c} cities, {s} shows). Completion status is calculated from your device's date; check official channels for tickets and added dates.",
+    secTourKicker: "01 / WORLD TOUR MAP & SCHEDULE", secTourTitle: "THE WORLD IS OUR STAGE", secTourHint: "2026–2027 WORLD TOUR · XX : COSMOS",
+    secTicketKicker: "02 / YOUR EXCLUSIVE ENTRY", secTicketTitle: "V.I.P COMMEMORATIVE TICKET",
+    secPassKicker: "03 / YOUR CONCERT JOURNAL", secPassTitle: "TOUR PASSPORT",
+    secPolyKicker: "04 / POLAROID MAKER", secPolyTitle: "TOUR POLAROID",
+    secSetlistKicker: "06 / XX : COSMOS SETLIST", secSetlistTitle: "2026 WORLD TOUR PLAYLIST",
     secTicketHint: "Select city & show date · Export PNG or PDF",
     ticketFormTitle: "DESIGN YOUR TICKET", ticketFormDesc: "Choose a tour city and show date to generate and export your monochrome keepsake ticket.",
     lblGuestName: "V.I.P NAME", phGuestName: "Your V.I.P name", lblGuestCity: "CONCERT CITY", lblGuestDate: "SHOW DATE", lblGuestSeat: "SEAT / NO.",
@@ -1262,6 +1272,11 @@ const i18n = {
     stDone: "공연 완료", stLive: "오늘 공연", stUpcoming: "공연 예정", stSoldOut: "SOLD OUT",
     showsUnit: "회", showsN: "{n}회",
     tourNotice: "도시·공연장·날짜는 YG엔터테인먼트가 발표한 일정과 언론 보도를 바탕으로 정리했습니다(2026-12-13 기준, 총 {c}개 도시 {s}회 공연). 완료 여부는 기기의 오늘 날짜로 자동 계산되며, 예매 및 추가 공연은 공식 공지를 확인해 주세요.",
+    secTourKicker: "01 / 월드 투어 지도 및 일정", secTourTitle: "세상은 우리의 무대", secTourHint: "2026–2027 월드 투어 · XX : COSMOS",
+    secTicketKicker: "02 / 나만의 입장 기념품", secTicketTitle: "V.I.P 기념 티켓",
+    secPassKicker: "03 / 나의 콘서트 기록", secPassTitle: "투어 여권",
+    secPolyKicker: "04 / 폴라로이드 만들기", secPolyTitle: "투어 폴라로이드",
+    secSetlistKicker: "06 / XX : COSMOS 세트리스트", secSetlistTitle: "2026 월드 투어 플레이리스트",
     secTicketHint: "도시와 공연 날짜 선택 · PNG 또는 PDF로 저장",
     ticketFormTitle: "나만의 티켓 만들기", ticketFormDesc: "공연 도시와 날짜를 고르면 흑백 기념 티켓이 만들어지고, 이미지나 PDF로 저장할 수 있어요.",
     lblGuestName: "V.I.P 이름", phGuestName: "V.I.P 이름을 입력하세요", lblGuestCity: "공연 도시", lblGuestDate: "공연 날짜", lblGuestSeat: "좌석 / 기념 번호",
@@ -1332,6 +1347,11 @@ const i18n = {
     stDone: "公演終了", stLive: "本日公演", stUpcoming: "公演予定", stSoldOut: "SOLD OUT",
     showsUnit: "公演", showsN: "{n}公演",
     tourNotice: "都市・会場・日程は YG Entertainment の発表およびメディア報道をもとにまとめています（2026-12-13 時点、全{c}都市{s}公演）。終了状況はお使いの端末の日付から自動で判定します。チケットや追加公演は公式発表をご確認ください。",
+    secTourKicker: "01 / ワールドツアーマップ・日程", secTourTitle: "世界は僕たちのステージ", secTourHint: "2026–2027 ワールドツアー · XX : COSMOS",
+    secTicketKicker: "02 / あなただけの入場記念", secTicketTitle: "V.I.P 記念チケット",
+    secPassKicker: "03 / コンサートの記録", secPassTitle: "ツアーパスポート",
+    secPolyKicker: "04 / ポラロイドメーカー", secPolyTitle: "ツアーポラロイド",
+    secSetlistKicker: "06 / XX : COSMOS セットリスト", secSetlistTitle: "2026 ワールドツアープレイリスト",
     secTicketHint: "都市と公演日を選択 · PNG または PDF で保存",
     ticketFormTitle: "あなただけのチケットを作る", ticketFormDesc: "公演都市と日程を選ぶとモノクロの記念チケットができ、画像または PDF で保存できます。",
     lblGuestName: "V.I.P ネーム", phGuestName: "V.I.P ネームを入力", lblGuestCity: "公演都市", lblGuestDate: "公演日", lblGuestSeat: "座席 / 記念番号",
@@ -3495,10 +3515,10 @@ function bindTabbar() {
    V.I.P IDENTITY QUIZ — local-only fan feature
    ========================================================= */
 const VIP_TEXT = {
- zh:{kicker:"06 / 認識 BIGBANG",title:"V.I.P 身份測驗",hint:"20 道題目 · 解鎖你的 V.I.P 稱號",intro:"測試你對 BIGBANG 的了解程度，完成 20 道粉絲知識題，解鎖專屬 V.I.P 身份徽章。答對越多，等級越高。",ready:"準備好了嗎？V.I.P 知識測驗",count:"20 道題目",introTitle:"你是真正的 V.I.P 嗎？",introDesc:"每題只有一個正確答案。完成測驗後，系統會依答對題數頒發你的粉絲等級徽章。",start:"開始測驗 ↗",next:"下一題 →",view:"查看我的 V.I.P 等級 ↗",check:"V.I.P 知識測驗",unlocked:"已解鎖身份",completed:"測驗完成",score:"答對 {n} / 20 題",perfect:"滿分！你是真正的 BIGBANG 知識專家！",encourage:"這是你的 V.I.P 身份徽章，繼續累積 BIGBANG 回憶吧！",correct:"✓ 答對了！",wrong:"✕ 正確答案：",download:"下載徽章 · PNG",again:"重新測驗 ↻",failed:"徽章匯出失敗，請稍後再試。",badge:"粉絲自創 V.I.P 身份",foot:"BIGBANG · XX : COSMOS · 粉絲自創",rank:["BIGBANG 專家級","傳奇級 V.I.P","資深 V.I.P","正式 V.I.P","V.I.P 新手級"],rankDesc:["終極 V.I.P","傳奇粉絲","忠實資深粉絲","以 V.I.P 為榮","你的旅程現在開始"],cat:{"BIGBANG HISTORY":"BIGBANG 歷史","FANDOM CULTURE":"粉絲文化","MUSIC":"音樂","MEMBERS":"成員","BIGBANG LEGACY":"BIGBANG 傳承"}},
- en:{kicker:"06 / KNOW YOUR LEGACY",title:"V.I.P IDENTITY TEST",hint:"20 QUESTIONS · ONE V.I.P TITLE",intro:"Test how well you know BIGBANG. Answer 20 fan-knowledge questions to unlock your own V.I.P identity badge. The more correct answers, the higher your rank.",ready:"READY · V.I.P KNOWLEDGE CHECK",count:"20 QUESTIONS",introTitle:"ARE YOU A TRUE V.I.P?",introDesc:"There is only one correct answer per question. Complete the test to earn your fan-rank badge based on your score.",start:"START THE TEST ↗",next:"NEXT QUESTION →",view:"VIEW MY V.I.P RANK ↗",check:"V.I.P KNOWLEDGE CHECK",unlocked:"IDENTITY UNLOCKED",completed:"TEST COMPLETED",score:"{n} / 20 CORRECT",perfect:"Perfect score! You are a true BIGBANG expert!",encourage:"This is your V.I.P identity badge. Keep making BIGBANG memories!",correct:"✓ CORRECT! ",wrong:"✕ CORRECT ANSWER: ",download:"DOWNLOAD BADGE · PNG",again:"TRY AGAIN ↻",failed:"Badge export failed. Please try again.",badge:"FAN-MADE V.I.P IDENTITY",foot:"BIGBANG · XX : COSMOS · FAN-MADE",rank:["BIGBANG MASTER","V.I.P LEGEND","V.I.P ELITE","V.I.P MEMBER","V.I.P ROOKIE"],rankDesc:["THE ULTIMATE V.I.P","A LEGENDARY FAN","A TRUE DEDICATED FAN","PROUD TO BE V.I.P","YOUR JOURNEY STARTS HERE"],cat:{"BIGBANG HISTORY":"BIGBANG HISTORY","FANDOM CULTURE":"FANDOM CULTURE","MUSIC":"MUSIC","MEMBERS":"MEMBERS","BIGBANG LEGACY":"BIGBANG LEGACY"}},
- ko:{kicker:"06 / BIGBANG의 발자취",title:"V.I.P 아이덴티티 테스트",hint:"20문제 · 나만의 V.I.P 타이틀",intro:"BIGBANG에 대해 얼마나 잘 알고 있는지 확인해 보세요. 20개의 팬 지식 퀴즈를 풀고 나만의 V.I.P 배지를 획득하세요. 정답이 많을수록 높은 등급을 받을 수 있어요.",ready:"준비 완료 · V.I.P 지식 테스트",count:"20문제",introTitle:"당신은 진정한 V.I.P인가요?",introDesc:"각 문제에는 정답이 하나뿐입니다. 테스트를 완료하면 정답 수에 따라 팬 등급 배지를 받을 수 있어요.",start:"테스트 시작 ↗",next:"다음 문제 →",view:"내 V.I.P 등급 보기 ↗",check:"V.I.P 지식 테스트",unlocked:"아이덴티티 잠금 해제",completed:"테스트 완료",score:"정답 {n} / 20",perfect:"만점! 당신은 진정한 BIGBANG 지식 전문가예요!",encourage:"나만의 V.I.P 배지입니다. BIGBANG과의 추억을 계속 쌓아 보세요!",correct:"✓ 정답입니다! ",wrong:"✕ 정답: ",download:"배지 다운로드 · PNG",again:"다시 도전 ↻",failed:"배지 내보내기에 실패했습니다. 다시 시도해 주세요.",badge:"팬 메이드 V.I.P 아이덴티티",foot:"BIGBANG · XX : COSMOS · 팬 메이드",rank:["BIGBANG 마스터","V.I.P 레전드","V.I.P 엘리트","V.I.P 멤버","V.I.P 루키"],rankDesc:["최고의 V.I.P","전설적인 팬","열정적인 팬","자랑스러운 V.I.P","여정은 지금부터"],cat:{"BIGBANG HISTORY":"BIGBANG 역사","FANDOM CULTURE":"팬덤 문화","MUSIC":"음악","MEMBERS":"멤버","BIGBANG LEGACY":"BIGBANG의 유산"}},
- ja:{kicker:"06 / BIGBANGの軌跡",title:"V.I.P アイデンティティテスト",hint:"全20問 · あなたのV.I.P称号",intro:"BIGBANGについてどれくらい知っているか試してみましょう。ファン知識クイズ全20問に答えて、あなただけのV.I.Pバッジを手に入れましょう。正解数が多いほどランクが上がります。",ready:"準備完了 · V.I.P知識テスト",count:"全20問",introTitle:"あなたは本物のV.I.P？",introDesc:"各問題の正解は一つ בלבדです。テストを完了すると、正解数に応じたファンランクのバッジを獲得できます。",start:"テストを始める ↗",next:"次の問題 →",view:"V.I.Pランクを見る ↗",check:"V.I.P知識テスト",unlocked:"アイデンティティ解放",completed:"テスト完了",score:"正解 {n} / 20",perfect:"満点！あなたは本物のBIGBANG知識マスターです！",encourage:"あなただけのV.I.Pバッジです。BIGBANGとの思い出を重ねていきましょう！",correct:"✓ 正解！ ",wrong:"✕ 正解：",download:"バッジをダウンロード · PNG",again:"もう一度挑戦 ↻",failed:"バッジの書き出しに失敗しました。もう一度お試しください。",badge:"ファンメイド V.I.P アイデンティティ",foot:"BIGBANG · XX : COSMOS · ファンメイド",rank:["BIGBANGマスター","V.I.Pレジェンド","V.I.Pエリート","V.I.Pメンバー","V.I.Pルーキー"],rankDesc:["究極のV.I.P","伝説のファン","熱心なファン","誇り高きV.I.P","ここから始まる物語"],cat:{"BIGBANG HISTORY":"BIGBANGの歴史","FANDOM CULTURE":"ファン文化","MUSIC":"音楽","MEMBERS":"メンバー","BIGBANG LEGACY":"BIGBANGのレガシー"}}
+ zh:{kicker:"05 / 認識 BIGBANG",title:"V.I.P 身份測驗",hint:"20 道題目 · 解鎖你的 V.I.P 稱號",intro:"測試你對 BIGBANG 的了解程度，完成 20 道粉絲知識題，解鎖專屬 V.I.P 身份徽章。答對越多，等級越高。",ready:"準備好了嗎？V.I.P 知識測驗",count:"20 道題目",introTitle:"你是真正的 V.I.P 嗎？",introDesc:"每題只有一個正確答案。完成測驗後，系統會依答對題數頒發你的粉絲等級徽章。",start:"開始測驗 ↗",next:"下一題 →",view:"查看我的 V.I.P 等級 ↗",check:"V.I.P 知識測驗",unlocked:"已解鎖身份",completed:"測驗完成",score:"答對 {n} / 20 題",perfect:"滿分！你是真正的 BIGBANG 知識專家！",encourage:"這是你的 V.I.P 身份徽章，繼續累積 BIGBANG 回憶吧！",correct:"✓ 答對了！",wrong:"✕ 正確答案：",download:"下載徽章 · PNG",again:"重新測驗 ↻",failed:"徽章匯出失敗，請稍後再試。",badge:"粉絲自創 V.I.P 身份",foot:"BIGBANG · XX : COSMOS · 粉絲自創",rank:["BIGBANG 專家級","傳奇級 V.I.P","資深 V.I.P","正式 V.I.P","V.I.P 新手級"],rankDesc:["終極 V.I.P","傳奇粉絲","忠實資深粉絲","以 V.I.P 為榮","你的旅程現在開始"],cat:{"BIGBANG HISTORY":"BIGBANG 歷史","FANDOM CULTURE":"粉絲文化","MUSIC":"音樂","MEMBERS":"成員","BIGBANG LEGACY":"BIGBANG 傳承"}},
+ en:{kicker:"05 / KNOW YOUR LEGACY",title:"V.I.P IDENTITY TEST",hint:"20 QUESTIONS · ONE V.I.P TITLE",intro:"Test how well you know BIGBANG. Answer 20 fan-knowledge questions to unlock your own V.I.P identity badge. The more correct answers, the higher your rank.",ready:"READY · V.I.P KNOWLEDGE CHECK",count:"20 QUESTIONS",introTitle:"ARE YOU A TRUE V.I.P?",introDesc:"There is only one correct answer per question. Complete the test to earn your fan-rank badge based on your score.",start:"START THE TEST ↗",next:"NEXT QUESTION →",view:"VIEW MY V.I.P RANK ↗",check:"V.I.P KNOWLEDGE CHECK",unlocked:"IDENTITY UNLOCKED",completed:"TEST COMPLETED",score:"{n} / 20 CORRECT",perfect:"Perfect score! You are a true BIGBANG expert!",encourage:"This is your V.I.P identity badge. Keep making BIGBANG memories!",correct:"✓ CORRECT! ",wrong:"✕ CORRECT ANSWER: ",download:"DOWNLOAD BADGE · PNG",again:"TRY AGAIN ↻",failed:"Badge export failed. Please try again.",badge:"FAN-MADE V.I.P IDENTITY",foot:"BIGBANG · XX : COSMOS · FAN-MADE",rank:["BIGBANG MASTER","V.I.P LEGEND","V.I.P ELITE","V.I.P MEMBER","V.I.P ROOKIE"],rankDesc:["THE ULTIMATE V.I.P","A LEGENDARY FAN","A TRUE DEDICATED FAN","PROUD TO BE V.I.P","YOUR JOURNEY STARTS HERE"],cat:{"BIGBANG HISTORY":"BIGBANG HISTORY","FANDOM CULTURE":"FANDOM CULTURE","MUSIC":"MUSIC","MEMBERS":"MEMBERS","BIGBANG LEGACY":"BIGBANG LEGACY"}},
+ ko:{kicker:"05 / BIGBANG의 발자취",title:"V.I.P 아이덴티티 테스트",hint:"20문제 · 나만의 V.I.P 타이틀",intro:"BIGBANG에 대해 얼마나 잘 알고 있는지 확인해 보세요. 20개의 팬 지식 퀴즈를 풀고 나만의 V.I.P 배지를 획득하세요. 정답이 많을수록 높은 등급을 받을 수 있어요.",ready:"준비 완료 · V.I.P 지식 테스트",count:"20문제",introTitle:"당신은 진정한 V.I.P인가요?",introDesc:"각 문제에는 정답이 하나뿐입니다. 테스트를 완료하면 정답 수에 따라 팬 등급 배지를 받을 수 있어요.",start:"테스트 시작 ↗",next:"다음 문제 →",view:"내 V.I.P 등급 보기 ↗",check:"V.I.P 지식 테스트",unlocked:"아이덴티티 잠금 해제",completed:"테스트 완료",score:"정답 {n} / 20",perfect:"만점! 당신은 진정한 BIGBANG 지식 전문가예요!",encourage:"나만의 V.I.P 배지입니다. BIGBANG과의 추억을 계속 쌓아 보세요!",correct:"✓ 정답입니다! ",wrong:"✕ 정답: ",download:"배지 다운로드 · PNG",again:"다시 도전 ↻",failed:"배지 내보내기에 실패했습니다. 다시 시도해 주세요.",badge:"팬 메이드 V.I.P 아이덴티티",foot:"BIGBANG · XX : COSMOS · 팬 메이드",rank:["BIGBANG 마스터","V.I.P 레전드","V.I.P 엘리트","V.I.P 멤버","V.I.P 루키"],rankDesc:["최고의 V.I.P","전설적인 팬","열정적인 팬","자랑스러운 V.I.P","여정은 지금부터"],cat:{"BIGBANG HISTORY":"BIGBANG 역사","FANDOM CULTURE":"팬덤 문화","MUSIC":"음악","MEMBERS":"멤버","BIGBANG LEGACY":"BIGBANG의 유산"}},
+ ja:{kicker:"05 / BIGBANGの軌跡",title:"V.I.P アイデンティティテスト",hint:"全20問 · あなたのV.I.P称号",intro:"BIGBANGについてどれくらい知っているか試してみましょう。ファン知識クイズ全20問に答えて、あなただけのV.I.Pバッジを手に入れましょう。正解数が多いほどランクが上がります。",ready:"準備完了 · V.I.P知識テスト",count:"全20問",introTitle:"あなたは本物のV.I.P？",introDesc:"各問題の正解は一つ בלבדです。テストを完了すると、正解数に応じたファンランクのバッジを獲得できます。",start:"テストを始める ↗",next:"次の問題 →",view:"V.I.Pランクを見る ↗",check:"V.I.P知識テスト",unlocked:"アイデンティティ解放",completed:"テスト完了",score:"正解 {n} / 20",perfect:"満点！あなたは本物のBIGBANG知識マスターです！",encourage:"あなただけのV.I.Pバッジです。BIGBANGとの思い出を重ねていきましょう！",correct:"✓ 正解！ ",wrong:"✕ 正解：",download:"バッジをダウンロード · PNG",again:"もう一度挑戦 ↻",failed:"バッジの書き出しに失敗しました。もう一度お試しください。",badge:"ファンメイド V.I.P アイデンティティ",foot:"BIGBANG · XX : COSMOS · ファンメイド",rank:["BIGBANGマスター","V.I.Pレジェンド","V.I.Pエリート","V.I.Pメンバー","V.I.Pルーキー"],rankDesc:["究極のV.I.P","伝説のファン","熱心なファン","誇り高きV.I.P","ここから始まる物語"],cat:{"BIGBANG HISTORY":"BIGBANGの歴史","FANDOM CULTURE":"ファン文化","MUSIC":"音楽","MEMBERS":"メンバー","BIGBANG LEGACY":"BIGBANGのレガシー"}}
 };
 const VIP_Q_LOCAL = {
  en:[
