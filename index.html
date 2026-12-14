@@ -995,17 +995,17 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   <section id="vip-identity">
     <div class="wrap">
       <div class="section-head">
-        <div><div class="kicker">06 / KNOW YOUR LEGACY</div><h2>V.I.P IDENTITY TEST</h2></div>
-        <div class="hint">20 QUESTIONS · ONE V.I.P TITLE</div>
+        <div><div class="kicker" id="vipSectionKicker">06 / KNOW YOUR LEGACY</div><h2 id="vipSectionTitle">V.I.P IDENTITY TEST</h2></div>
+        <div class="hint" id="vipSectionHint">20 QUESTIONS · ONE V.I.P TITLE</div>
       </div>
-      <p class="intro" style="text-align:left;margin:0 0 24px;max-width:760px">測試你對 BIGBANG 的了解程度，完成 20 道粉絲知識題，解鎖專屬 V.I.P 身份徽章。答對越多，等級越高。</p>
+      <p class="intro" id="vipSectionIntro" style="text-align:left;margin:0 0 24px;max-width:760px">測試你對 BIGBANG 的了解程度，完成 20 道粉絲知識題，解鎖專屬 V.I.P 身份徽章。答對越多，等級越高。</p>
       <div class="vip-quiz-shell">
         <div class="vip-quiz-card">
           <div class="vip-quiz-top"><span id="vipQuizState">READY · V.I.P KNOWLEDGE CHECK</span><span id="vipQuizCount">20 QUESTIONS</span></div>
           <div class="vip-progress"><i id="vipQuizProgress"></i></div>
           <div id="vipQuizIntro">
-            <h3 style="font:800 24px var(--display);letter-spacing:.05em;margin:0 0 10px">ARE YOU A TRUE V.I.P?</h3>
-            <p style="color:var(--muted);font-size:13px;margin:0 0 18px">每題只有一個正確答案。完成測驗後，系統會依答對題數頒發你的粉絲等級徽章。</p>
+            <h3 id="vipIntroTitle" style="font:800 24px var(--display);letter-spacing:.05em;margin:0 0 10px">ARE YOU A TRUE V.I.P?</h3>
+            <p id="vipIntroDesc" style="color:var(--muted);font-size:13px;margin:0 0 18px">每題只有一個正確答案。完成測驗後，系統會依答對題數頒發你的粉絲等級徽章。</p>
             <button class="btn primary" id="vipQuizStart" type="button">START THE TEST ↗</button>
           </div>
           <div id="vipQuizQuestion" hidden>
@@ -1017,11 +1017,11 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
           </div>
           <div id="vipQuizResult" class="vip-result" hidden>
             <div class="vip-badge-art" id="vipBadgeArt">
-              <div class="vip-badge-crown">♛</div><div class="vip-badge-kicker">FAN-MADE V.I.P IDENTITY</div>
+              <div class="vip-badge-crown">♛</div><div class="vip-badge-kicker" id="vipBadgeKicker">FAN-MADE V.I.P IDENTITY</div>
               <div class="vip-badge-name" id="vipBadgeName">V.I.P ROOKIE</div>
               <div id="vipBadgeDesc" style="font-size:12px;letter-spacing:.12em;color:#d8d2c1">YOUR BIGBANG JOURNEY</div>
               <div class="vip-badge-score" id="vipBadgeScore">SCORE 00 / 20</div>
-              <div class="vip-badge-foot">BIGBANG · XX : COSMOS · FAN-MADE</div>
+              <div class="vip-badge-foot" id="vipBadgeFoot">BIGBANG · XX : COSMOS · FAN-MADE</div>
             </div>
             <p class="vip-result-note" id="vipResultNote"></p>
             <div class="vip-actions" style="justify-content:center"><button class="btn primary" id="vipBadgeDownload" type="button">DOWNLOAD BADGE · PNG</button><button class="btn" id="vipQuizAgain" type="button">TRY AGAIN ↻</button></div>
@@ -1681,6 +1681,7 @@ function applyLang() {
   renderSetlist();
   updateNowPlayingBar();
   if ($("#polySong").options.length) { populatePolySongs(); renderPolyControls(); }
+  vipApplyLanguage();
 }
 
 /* =========================================================
@@ -3493,6 +3494,38 @@ function bindTabbar() {
 /* =========================================================
    V.I.P IDENTITY QUIZ — local-only fan feature
    ========================================================= */
+const VIP_TEXT = {
+ zh:{kicker:"06 / 認識 BIGBANG",title:"V.I.P 身份測驗",hint:"20 道題目 · 解鎖你的 V.I.P 稱號",intro:"測試你對 BIGBANG 的了解程度，完成 20 道粉絲知識題，解鎖專屬 V.I.P 身份徽章。答對越多，等級越高。",ready:"準備好了嗎？V.I.P 知識測驗",count:"20 道題目",introTitle:"你是真正的 V.I.P 嗎？",introDesc:"每題只有一個正確答案。完成測驗後，系統會依答對題數頒發你的粉絲等級徽章。",start:"開始測驗 ↗",next:"下一題 →",view:"查看我的 V.I.P 等級 ↗",check:"V.I.P 知識測驗",unlocked:"已解鎖身份",completed:"測驗完成",score:"答對 {n} / 20 題",perfect:"滿分！你是真正的 BIGBANG 知識專家！",encourage:"這是你的 V.I.P 身份徽章，繼續累積 BIGBANG 回憶吧！",correct:"✓ 答對了！",wrong:"✕ 正確答案：",download:"下載徽章 · PNG",again:"重新測驗 ↻",failed:"徽章匯出失敗，請稍後再試。",badge:"粉絲自創 V.I.P 身份",foot:"BIGBANG · XX : COSMOS · 粉絲自創",rank:["BIGBANG 專家級","傳奇級 V.I.P","資深 V.I.P","正式 V.I.P","V.I.P 新手級"],rankDesc:["終極 V.I.P","傳奇粉絲","忠實資深粉絲","以 V.I.P 為榮","你的旅程現在開始"],cat:{"BIGBANG HISTORY":"BIGBANG 歷史","FANDOM CULTURE":"粉絲文化","MUSIC":"音樂","MEMBERS":"成員","BIGBANG LEGACY":"BIGBANG 傳承"}},
+ en:{kicker:"06 / KNOW YOUR LEGACY",title:"V.I.P IDENTITY TEST",hint:"20 QUESTIONS · ONE V.I.P TITLE",intro:"Test how well you know BIGBANG. Answer 20 fan-knowledge questions to unlock your own V.I.P identity badge. The more correct answers, the higher your rank.",ready:"READY · V.I.P KNOWLEDGE CHECK",count:"20 QUESTIONS",introTitle:"ARE YOU A TRUE V.I.P?",introDesc:"There is only one correct answer per question. Complete the test to earn your fan-rank badge based on your score.",start:"START THE TEST ↗",next:"NEXT QUESTION →",view:"VIEW MY V.I.P RANK ↗",check:"V.I.P KNOWLEDGE CHECK",unlocked:"IDENTITY UNLOCKED",completed:"TEST COMPLETED",score:"{n} / 20 CORRECT",perfect:"Perfect score! You are a true BIGBANG expert!",encourage:"This is your V.I.P identity badge. Keep making BIGBANG memories!",correct:"✓ CORRECT! ",wrong:"✕ CORRECT ANSWER: ",download:"DOWNLOAD BADGE · PNG",again:"TRY AGAIN ↻",failed:"Badge export failed. Please try again.",badge:"FAN-MADE V.I.P IDENTITY",foot:"BIGBANG · XX : COSMOS · FAN-MADE",rank:["BIGBANG MASTER","V.I.P LEGEND","V.I.P ELITE","V.I.P MEMBER","V.I.P ROOKIE"],rankDesc:["THE ULTIMATE V.I.P","A LEGENDARY FAN","A TRUE DEDICATED FAN","PROUD TO BE V.I.P","YOUR JOURNEY STARTS HERE"],cat:{"BIGBANG HISTORY":"BIGBANG HISTORY","FANDOM CULTURE":"FANDOM CULTURE","MUSIC":"MUSIC","MEMBERS":"MEMBERS","BIGBANG LEGACY":"BIGBANG LEGACY"}},
+ ko:{kicker:"06 / BIGBANG의 발자취",title:"V.I.P 아이덴티티 테스트",hint:"20문제 · 나만의 V.I.P 타이틀",intro:"BIGBANG에 대해 얼마나 잘 알고 있는지 확인해 보세요. 20개의 팬 지식 퀴즈를 풀고 나만의 V.I.P 배지를 획득하세요. 정답이 많을수록 높은 등급을 받을 수 있어요.",ready:"준비 완료 · V.I.P 지식 테스트",count:"20문제",introTitle:"당신은 진정한 V.I.P인가요?",introDesc:"각 문제에는 정답이 하나뿐입니다. 테스트를 완료하면 정답 수에 따라 팬 등급 배지를 받을 수 있어요.",start:"테스트 시작 ↗",next:"다음 문제 →",view:"내 V.I.P 등급 보기 ↗",check:"V.I.P 지식 테스트",unlocked:"아이덴티티 잠금 해제",completed:"테스트 완료",score:"정답 {n} / 20",perfect:"만점! 당신은 진정한 BIGBANG 지식 전문가예요!",encourage:"나만의 V.I.P 배지입니다. BIGBANG과의 추억을 계속 쌓아 보세요!",correct:"✓ 정답입니다! ",wrong:"✕ 정답: ",download:"배지 다운로드 · PNG",again:"다시 도전 ↻",failed:"배지 내보내기에 실패했습니다. 다시 시도해 주세요.",badge:"팬 메이드 V.I.P 아이덴티티",foot:"BIGBANG · XX : COSMOS · 팬 메이드",rank:["BIGBANG 마스터","V.I.P 레전드","V.I.P 엘리트","V.I.P 멤버","V.I.P 루키"],rankDesc:["최고의 V.I.P","전설적인 팬","열정적인 팬","자랑스러운 V.I.P","여정은 지금부터"],cat:{"BIGBANG HISTORY":"BIGBANG 역사","FANDOM CULTURE":"팬덤 문화","MUSIC":"음악","MEMBERS":"멤버","BIGBANG LEGACY":"BIGBANG의 유산"}},
+ ja:{kicker:"06 / BIGBANGの軌跡",title:"V.I.P アイデンティティテスト",hint:"全20問 · あなたのV.I.P称号",intro:"BIGBANGについてどれくらい知っているか試してみましょう。ファン知識クイズ全20問に答えて、あなただけのV.I.Pバッジを手に入れましょう。正解数が多いほどランクが上がります。",ready:"準備完了 · V.I.P知識テスト",count:"全20問",introTitle:"あなたは本物のV.I.P？",introDesc:"各問題の正解は一つ בלבדです。テストを完了すると、正解数に応じたファンランクのバッジを獲得できます。",start:"テストを始める ↗",next:"次の問題 →",view:"V.I.Pランクを見る ↗",check:"V.I.P知識テスト",unlocked:"アイデンティティ解放",completed:"テスト完了",score:"正解 {n} / 20",perfect:"満点！あなたは本物のBIGBANG知識マスターです！",encourage:"あなただけのV.I.Pバッジです。BIGBANGとの思い出を重ねていきましょう！",correct:"✓ 正解！ ",wrong:"✕ 正解：",download:"バッジをダウンロード · PNG",again:"もう一度挑戦 ↻",failed:"バッジの書き出しに失敗しました。もう一度お試しください。",badge:"ファンメイド V.I.P アイデンティティ",foot:"BIGBANG · XX : COSMOS · ファンメイド",rank:["BIGBANGマスター","V.I.Pレジェンド","V.I.Pエリート","V.I.Pメンバー","V.I.Pルーキー"],rankDesc:["究極のV.I.P","伝説のファン","熱心なファン","誇り高きV.I.P","ここから始まる物語"],cat:{"BIGBANG HISTORY":"BIGBANGの歴史","FANDOM CULTURE":"ファン文化","MUSIC":"音楽","MEMBERS":"メンバー","BIGBANG LEGACY":"BIGBANGのレガシー"}}
+};
+const VIP_Q_LOCAL = {
+ en:[
+ ["In which year did BIGBANG officially debut?","2006 was the year BIGBANG officially debuted."], ["What is the official name of BIGBANG's fandom?","BIGBANG's fandom is called V.I.P."], ["What is the signature shape of BIGBANG's iconic light stick?","The crown-shaped light stick is an iconic symbol of BIGBANG's fan culture."], ["Which of these songs is by BIGBANG?","Fantastic Baby is one of BIGBANG's signature songs."], ["Which group released 'Haru Haru'?","'Haru Haru' is a classic BIGBANG ballad."], ["What is G-DRAGON's main role in the group?","G-DRAGON is BIGBANG's leader and is known for songwriting and rap."], ["Which member uses SOL as his solo activity name?","TAEYANG uses SOL for his solo activities."], ["Which member released the solo song 'LOOK AT ME, GWISUN'?","'LOOK AT ME, GWISUN' is DAESUNG's solo song."], ["Which album features 'BANG BANG BANG'?","'BANG BANG BANG' is included in the MADE album."], ["How was BIGBANG's MADE series mainly released?","The MADE series was released in stages: M, A, D and E."], ["In which year was BIGBANG's 'TONIGHT' released?","BIGBANG's mini-album TONIGHT was released in 2011."], ["Which of these is a representative BIGBANG ballad?","'Lies' was an important early hit for BIGBANG."], ["Who is BIGBANG's leader?","G-DRAGON is BIGBANG's leader."], ["Which group released 'LAST DANCE'?","'LAST DANCE' is a BIGBANG song."], ["What is the title of BIGBANG's 2012 mini-album?","ALIVE was released in 2012."], ["Which member is known for powerful dance and R&B vocals and released 'RINGA LINGA'?","'RINGA LINGA' is TAEYANG's solo song."], ["Which project does BIGBANG's song 'LOSER' belong to?","'LOSER' is part of the A stage of the MADE series."], ["Which BIGBANG member has showcased his versatility in musicals and variety shows?","DAESUNG has appeared in musicals and variety shows, as well as releasing solo music."], ["In which year was 'Still Life' released?","BIGBANG released 'Still Life' in 2022."], ["Which year marks BIGBANG's 20th debut anniversary, based on its debut year?","Since BIGBANG debuted in 2006, its 20th anniversary falls in 2026."]],
+ ko:[
+ ["BIGBANG은 몇 년도에 정식 데뷔했나요?","BIGBANG은 2006년에 정식 데뷔했습니다."],["BIGBANG 팬덤의 공식 명칭은 무엇인가요?","BIGBANG의 팬덤 이름은 V.I.P입니다."],["BIGBANG의 대표 응원봉은 어떤 모양인가요?","왕관 모양 응원봉은 BIGBANG 팬 문화의 상징입니다."],["다음 중 BIGBANG의 노래는 무엇인가요?","Fantastic Baby는 BIGBANG의 대표곡 중 하나입니다."],["'Haru Haru'는 어느 그룹의 노래인가요?","'Haru Haru'는 BIGBANG의 대표 발라드곡입니다."],["G-DRAGON이 그룹에서 맡은 주요 역할은 무엇인가요?","G-DRAGON은 BIGBANG의 리더이며 작사·작곡과 랩으로도 잘 알려져 있습니다."],["솔로 활동명 SOL을 사용하는 멤버는 누구인가요?","TAEYANG은 솔로 활동명으로 SOL을 사용합니다."],["솔로곡 'LOOK AT ME, GWISUN'을 발표한 멤버는 누구인가요?","'LOOK AT ME, GWISUN'은 DAESUNG의 솔로곡입니다."],["'BANG BANG BANG'이 수록된 앨범은 무엇인가요?","'BANG BANG BANG'은 MADE 앨범에 수록되어 있습니다."],["BIGBANG의 MADE 시리즈는 주로 어떤 방식으로 공개되었나요?","MADE 시리즈는 M, A, D, E 단계로 나누어 공개되었습니다."],["BIGBANG의 'TONIGHT'은 몇 년도에 발매되었나요?","BIGBANG의 미니앨범 TONIGHT은 2011년에 발매되었습니다."],["다음 중 BIGBANG의 대표 발라드는 무엇인가요?","'Lies'는 BIGBANG 초기의 중요한 대표곡입니다."],["BIGBANG의 리더는 누구인가요?","BIGBANG의 리더는 G-DRAGON입니다."],["'LAST DANCE'는 어느 그룹의 노래인가요?","'LAST DANCE'는 BIGBANG의 노래입니다."],["BIGBANG이 2012년에 발표한 미니앨범의 제목은 무엇인가요?","ALIVE는 2012년에 발매되었습니다."],["강렬한 춤과 R&B 보컬로 알려져 있으며 'RINGA LINGA'를 발표한 멤버는 누구인가요?","'RINGA LINGA'는 TAEYANG의 솔로곡입니다."],["BIGBANG의 'LOSER'는 어떤 프로젝트에 포함되나요?","'LOSER'는 MADE 시리즈의 A 단계 수록곡입니다."],["뮤지컬과 예능 활동으로 다양한 재능을 보여준 BIGBANG 멤버는 누구인가요?","DAESUNG은 뮤지컬과 예능에 출연했으며 솔로 음악 활동도 했습니다."],["'Still Life'는 몇 년도에 발매되었나요?","BIGBANG은 2022년에 'Still Life'를 발매했습니다."],["BIGBANG의 데뷔 연도를 기준으로 20주년은 몇 년도인가요?","2006년에 데뷔했으므로 20주년은 2026년입니다."]],
+ ja:[
+ ["BIGBANGが正式デビューしたのは何年ですか？","BIGBANGは2006年に正式デビューしました。"],["BIGBANGの公式ファンダム名は何ですか？","BIGBANGのファンダム名はV.I.Pです。"],["BIGBANGの代表的なペンライトの形は何ですか？","王冠型のペンライトはBIGBANGのファン文化を象徴しています。"],["次のうち、BIGBANGの楽曲はどれですか？","Fantastic BabyはBIGBANGを代表する楽曲の一つです。"],["『Haru Haru』はどのグループの楽曲ですか？","『Haru Haru』はBIGBANGの代表的なバラードです。"],["G-DRAGONがグループで主に担当している役割は何ですか？","G-DRAGONはBIGBANGのリーダーで、作詞・作曲やラップでも知られています。"],["ソロ活動名SOLを使用しているメンバーは誰ですか？","TAEYANGはソロ活動名としてSOLを使用しています。"],["ソロ曲『LOOK AT ME, GWISUN』をリリースしたメンバーは誰ですか？","『LOOK AT ME, GWISUN』はDAESUNGのソロ曲です。"],["『BANG BANG BANG』が収録されているアルバムはどれですか？","『BANG BANG BANG』はアルバム『MADE』に収録されています。"],["BIGBANGの『MADE』シリーズは主にどのような形でリリースされましたか？","『MADE』シリーズはM、A、D、Eの各段階に分けてリリースされました。"],["BIGBANGの『TONIGHT』は何年にリリースされましたか？","ミニアルバム『TONIGHT』は2011年にリリースされました。"],["次のうち、BIGBANGを代表するバラード曲はどれですか？","『Lies』はBIGBANG初期の重要な代表曲です。"],["BIGBANGのリーダーは誰ですか？","BIGBANGのリーダーはG-DRAGONです。"],["『LAST DANCE』はどのグループの楽曲ですか？","『LAST DANCE』はBIGBANGの楽曲です。"],["BIGBANGが2012年に発表したミニアルバムのタイトルは何ですか？","『ALIVE』は2012年にリリースされました。"],["力強いダンスとR&Bボーカルで知られ、『RINGA LINGA』をリリースしたメンバーは誰ですか？","『RINGA LINGA』はTAEYANGのソロ曲です。"],["BIGBANGの『LOSER』はどのプロジェクトに含まれていますか？","『LOSER』は『MADE』シリーズのA段階の楽曲です。"],["ミュージカルやバラエティ活動で多才さを見せているメンバーは誰ですか？","DAESUNGはミュージカルやバラエティに出演し、ソロ音楽活動も行っています。"],["『Still Life』は何年にリリースされましたか？","BIGBANGは2022年に『Still Life』をリリースしました。"],["BIGBANGのデビュー年を基準に、デビュー20周年は何年ですか？","2006年デビューのため、20周年は2026年です。"]]
+};
+function vipLocalQuestion(q,index){
+ if(currentLang==="zh") return q;
+ const pair=VIP_Q_LOCAL[currentLang][index];
+ const optionSets={
+ en:[["2004","2006","2008","2010"],["BLACKJACK","V.I.P","BUNNY","EXO-L"],["Crown","Heart","Star","Moon"],["Fantastic Baby","Gee","Sorry Sorry","Growl"],["2NE1","BIGBANG","SHINee","WINNER"],["Leader & rapper","Main dancer","Drummer","Bassist"],["DAESUNG","G-DRAGON","TAEYANG","None of the above"],["G-DRAGON","TAEYANG","DAESUNG","None of the above"],["MADE","ALIVE","Remember","BIGBANG 2"],["A single album released each month","Ten albums at once","Vinyl only","Live albums only"],["2009","2010","2011","2012"],["Lies","Fantastic Baby","Sober","Bang Bang Bang"],["TAEYANG","G-DRAGON","DAESUNG","None of the above"],["BIGBANG","2NE1","iKON","WINNER"],["ALIVE","MADE","Still Alive (2016)","Tonight"],["TAEYANG","DAESUNG","G-DRAGON","None of the above"],["MADE series","ALIVE series","Four Seasons series","Still Life album"],["DAESUNG","G-DRAGON","TAEYANG","None of the above"],["2018","2020","2022","2024"],["2024","2025","2026","2027"]],
+ ko:[["2004년","2006년","2008년","2010년"],["BLACKJACK","V.I.P","BUNNY","EXO-L"],["왕관","하트","별","달"],["Fantastic Baby","Gee","Sorry Sorry","Growl"],["2NE1","BIGBANG","SHINee","WINNER"],["리더, 래퍼","메인 댄서","드러머","베이시스트"],["DAESUNG","G-DRAGON","TAEYANG","해당 없음"],["G-DRAGON","TAEYANG","DAESUNG","해당 없음"],["MADE","ALIVE","Remember","BIGBANG 2"],["매달 싱글 앨범 발매","앨범 10장 동시 발매","LP만 발매","라이브 앨범만 발매"],["2009년","2010년","2011년","2012년"],["Lies","Fantastic Baby","Sober","Bang Bang Bang"],["TAEYANG","G-DRAGON","DAESUNG","해당 없음"],["BIGBANG","2NE1","iKON","WINNER"],["ALIVE","MADE","Still Alive (2016)","Tonight"],["TAEYANG","DAESUNG","G-DRAGON","해당 없음"],["MADE 시리즈","ALIVE 시리즈","사계절 시리즈","Still Life 앨범"],["DAESUNG","G-DRAGON","TAEYANG","해당 없음"],["2018년","2020년","2022년","2024년"],["2024년","2025년","2026년","2027년"]],
+ ja:[["2004年","2006年","2008年","2010年"],["BLACKJACK","V.I.P","BUNNY","EXO-L"],["王冠","ハート","星","月"],["Fantastic Baby","Gee","Sorry Sorry","Growl"],["2NE1","BIGBANG","SHINee","WINNER"],["リーダー・ラッパー","メインダンサー","ドラマー","ベーシスト"],["DAESUNG","G-DRAGON","TAEYANG","該当なし"],["G-DRAGON","TAEYANG","DAESUNG","該当なし"],["MADE","ALIVE","Remember","BIGBANG 2"],["毎月シングルアルバムをリリース","10枚を同時リリース","レコードのみ","ライブアルバムのみ"],["2009年","2010年","2011年","2012年"],["Lies","Fantastic Baby","Sober","Bang Bang Bang"],["TAEYANG","G-DRAGON","DAESUNG","該当なし"],["BIGBANG","2NE1","iKON","WINNER"],["ALIVE","MADE","Still Alive (2016)","Tonight"],["TAEYANG","DAESUNG","G-DRAGON","該当なし"],["MADEシリーズ","ALIVEシリーズ","四季シリーズ","Still Lifeアルバム"],["DAESUNG","G-DRAGON","TAEYANG","該当なし"],["2018年","2020年","2022年","2024年"],["2024年","2025年","2026年","2027年"]]};
+ return {...q,q:pair[0],e:pair[1],o:optionSets[currentLang][index]};
+}
+function vipApplyLanguage(){
+ const d=VIP_TEXT[currentLang]||VIP_TEXT.en;
+ const put=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+ put("vipSectionKicker",d.kicker);put("vipSectionTitle",d.title);put("vipSectionHint",d.hint);put("vipSectionIntro",d.intro);put("vipIntroTitle",d.introTitle);put("vipIntroDesc",d.introDesc);put("vipQuizStart",d.start);put("vipBadgeKicker",d.badge);put("vipBadgeFoot",d.foot);put("vipBadgeDownload",d.download);put("vipQuizAgain",d.again);
+ if(vipQuizQuestionVisible()) vipShowQuestion();
+ else if(!document.getElementById("vipQuizResult").hidden) vipFinish();
+ else {put("vipQuizState",d.ready);put("vipQuizCount",d.count);}
+}
+function vipQuizQuestionVisible(){const el=document.getElementById("vipQuizQuestion");return !!el&&!el.hidden;}
 const VIP_QUESTIONS = [
  {c:"BIGBANG HISTORY",q:"BIGBANG 正式出道於哪一年？",o:["2004","2006","2008","2010"],a:1,e:"BIGBANG 於 2006 年正式出道。"},
  {c:"FANDOM CULTURE",q:"BIGBANG 粉絲的官方名稱是？",o:["BLACKJACK","V.I.P","BUNNY","EXO-L"],a:1,e:"BIGBANG 的粉絲名稱是 V.I.P。"},
@@ -3533,30 +3566,31 @@ const VIP_RANKS=[
  {min:0,name:"V.I.P ROOKIE",desc:"YOUR JOURNEY STARTS HERE",zh:"V.I.P 新手級"}
 ];
 function vipShowQuestion(){
- const q=vipQuizRoundQuestions[vipQuizIndex];
+ const raw=vipQuizRoundQuestions[vipQuizIndex],q=vipLocalQuestion(raw,VIP_QUESTIONS.indexOf(raw)),d=VIP_TEXT[currentLang]||VIP_TEXT.en;
  $("#vipQuizIntro").hidden=true;$("#vipQuizResult").hidden=true;$("#vipQuizQuestion").hidden=false;
- $("#vipQuizState").textContent="V.I.P KNOWLEDGE CHECK";$("#vipQuizCount").textContent=`QUESTION ${vipQuizIndex+1} / ${VIP_QUESTIONS.length}`;
+ $("#vipQuizState").textContent=d.check;$("#vipQuizCount").textContent=currentLang==="zh"?`第 ${vipQuizIndex+1} / ${VIP_QUESTIONS.length} 題`:currentLang==="ko"?`${vipQuizIndex+1} / ${VIP_QUESTIONS.length}번 문제`:currentLang==="ja"?`問題 ${vipQuizIndex+1} / ${VIP_QUESTIONS.length}`:`QUESTION ${vipQuizIndex+1} / ${VIP_QUESTIONS.length}`;
  $("#vipQuizProgress").style.width=`${vipQuizIndex/VIP_QUESTIONS.length*100}%`;
- $("#vipQuizCategory").textContent=q.c;$("#vipQuizPrompt").textContent=q.q;$("#vipQuizFeedback").textContent="";$("#vipQuizNext").disabled=true;vipQuizAnswered=false;
+ $ ("#vipQuizCategory").textContent=d.cat[q.c]||q.c;$("#vipQuizPrompt").textContent=q.q;$("#vipQuizFeedback").textContent="";$("#vipQuizNext").disabled=true;vipQuizAnswered=false;
  const box=$("#vipQuizOptions");box.innerHTML="";
  q.o.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="vip-option";b.textContent=`${String.fromCharCode(65+i)}. ${v}`;b.addEventListener("click",()=>vipAnswer(i));box.appendChild(b);});
 }
 function vipAnswer(choice){if(vipQuizAnswered)return;vipQuizAnswered=true;const q=vipQuizRoundQuestions[vipQuizIndex],buttons=$$("#vipQuizOptions .vip-option");buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");else if(i===choice)b.classList.add("wrong");});
- if(choice===q.a){vipQuizScore++;$("#vipQuizFeedback").textContent="✓ 答對了！ "+q.e;}else{$("#vipQuizFeedback").textContent="✕ 正確答案："+q.o[q.a]+"。"+q.e;}
- $("#vipQuizNext").disabled=false;$("#vipQuizNext").textContent=vipQuizIndex===VIP_QUESTIONS.length-1?"VIEW MY V.I.P RANK ↗":"NEXT QUESTION →";
+ const d=VIP_TEXT[currentLang]||VIP_TEXT.en;if(choice===q.a){vipQuizScore++;$("#vipQuizFeedback").textContent=d.correct+q.e;}else{$("#vipQuizFeedback").textContent=d.wrong+q.o[q.a]+"。"+q.e;}
+ $("#vipQuizNext").disabled=false;$("#vipQuizNext").textContent=vipQuizIndex===VIP_QUESTIONS.length-1?d.view:d.next;
 }
 function vipFinish(){
- $("#vipQuizQuestion").hidden=true;$("#vipQuizResult").hidden=false;$("#vipQuizProgress").style.width="100%";$("#vipQuizState").textContent="IDENTITY UNLOCKED";$("#vipQuizCount").textContent="TEST COMPLETED";
- const rank=VIP_RANKS.find(r=>vipQuizScore>=r.min);$("#vipBadgeName").textContent=rank.name;$("#vipBadgeDesc").textContent=rank.desc;$("#vipBadgeScore").textContent=`SCORE ${String(vipQuizScore).padStart(2,"0")} / 20`;
- $("#vipResultNote").textContent=`${rank.zh} · 你答對 ${vipQuizScore} / 20 題。${vipQuizScore===20?"完美滿分！你是真正的 BIGBANG 知識專家！":"這是你的 V.I.P 身份徽章，繼續累積 BIGBANG 回憶吧！"}`;
+ const d=VIP_TEXT[currentLang]||VIP_TEXT.en;
+ $("#vipQuizQuestion").hidden=true;$("#vipQuizResult").hidden=false;$("#vipQuizProgress").style.width="100%";$("#vipQuizState").textContent=d.unlocked;$("#vipQuizCount").textContent=d.completed;
+ const rankIndex=VIP_RANKS.findIndex(r=>vipQuizScore>=r.min),rank=VIP_RANKS[rankIndex];$("#vipBadgeName").textContent=d.rank[rankIndex];$("#vipBadgeDesc").textContent=d.rankDesc[rankIndex];$("#vipBadgeScore").textContent=d.score.replace("{n}",String(vipQuizScore).padStart(2,"0"));
+ $("#vipResultNote").textContent=`${d.rank[rankIndex]} · ${d.score.replace("{n}",vipQuizScore)}. ${vipQuizScore===20?d.perfect:d.encourage}`;
  try{const old=JSON.parse(localStorage.getItem("cosmos_vip_identity")||"null");if(!old||vipQuizScore>old.best)localStorage.setItem("cosmos_vip_identity",JSON.stringify({best:vipQuizScore,rank:rank.name,date:new Date().toISOString()}));}catch(e){}
 }
-function vipReset(){vipQuizIndex=0;vipQuizScore=0;vipQuizAnswered=false;$("#vipQuizQuestion").hidden=true;$("#vipQuizResult").hidden=true;$("#vipQuizIntro").hidden=false;$("#vipQuizState").textContent="READY · V.I.P KNOWLEDGE CHECK";$("#vipQuizCount").textContent="20 QUESTIONS";$("#vipQuizProgress").style.width="0%";}
+function vipReset(){vipQuizIndex=0;vipQuizScore=0;vipQuizAnswered=false;$("#vipQuizQuestion").hidden=true;$("#vipQuizResult").hidden=true;$("#vipQuizIntro").hidden=false;$("#vipQuizState").textContent=(VIP_TEXT[currentLang]||VIP_TEXT.en).ready;$("#vipQuizCount").textContent=(VIP_TEXT[currentLang]||VIP_TEXT.en).count;$("#vipQuizProgress").style.width="0%";}
 function bindVipQuiz(){
  $("#vipQuizStart").addEventListener("click",()=>{vipQuizIndex=0;vipQuizScore=0;vipShuffleQuestions();vipShowQuestion();});
  $("#vipQuizNext").addEventListener("click",()=>{if(!vipQuizAnswered)return;if(vipQuizIndex<VIP_QUESTIONS.length-1){vipQuizIndex++;vipShowQuestion();}else vipFinish();});
  $("#vipQuizAgain").addEventListener("click",vipReset);
- $("#vipBadgeDownload").addEventListener("click",async()=>{const b=$("#vipBadgeDownload");b.disabled=true;try{const canvas=await snap($("#vipBadgeArt"),3);const a=document.createElement("a");a.download="BIGBANG-VIP-Identity-Badge.png";a.href=canvas.toDataURL("image/png");a.click();}catch(e){alert("徽章匯出失敗，請稍後再試。");}finally{b.disabled=false;}});
+ $("#vipBadgeDownload").addEventListener("click",async()=>{const b=$("#vipBadgeDownload");b.disabled=true;try{const canvas=await snap($("#vipBadgeArt"),3);const a=document.createElement("a");a.download="BIGBANG-VIP-Identity-Badge.png";a.href=canvas.toDataURL("image/png");a.click();}catch(e){alert((VIP_TEXT[currentLang]||VIP_TEXT.en).failed);}finally{b.disabled=false;}});
 }
 
 /* =========================================================
