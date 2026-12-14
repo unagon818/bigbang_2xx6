@@ -478,7 +478,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
 
 
   /* V.I.P IDENTITY QUIZ */
-  .vip-quiz-shell{display:grid;grid-template-columns:1fr .82fr;gap:24px;align-items:start}
+  .vip-quiz-shell{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
   .vip-quiz-card{background:linear-gradient(145deg,#111116,#08080b);border:1px solid var(--line-strong);padding:24px;min-width:0}
   .vip-quiz-top{display:flex;justify-content:space-between;gap:12px;align-items:center;font:10px var(--mono);letter-spacing:.16em;color:var(--muted);margin-bottom:18px}
   .vip-progress{height:3px;background:#25252d;margin:0 0 22px;overflow:hidden}.vip-progress i{display:block;height:100%;width:0;background:#fff;transition:width .25s}
@@ -1027,13 +1027,6 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
             <div class="vip-actions" style="justify-content:center"><button class="btn primary" id="vipBadgeDownload" type="button">DOWNLOAD BADGE · PNG</button><button class="btn" id="vipQuizAgain" type="button">TRY AGAIN ↻</button></div>
           </div>
         </div>
-        <aside class="vip-side"><h3>V.I.P RANKING SYSTEM</h3><div class="vip-rank-list">
-          <div class="vip-rank"><span>V.I.P Rookie</span><small>00–04 / 20</small></div>
-          <div class="vip-rank"><span>V.I.P Member</span><small>05–09 / 20</small></div>
-          <div class="vip-rank"><span>V.I.P Elite</span><small>10–14 / 20</small></div>
-          <div class="vip-rank"><span>V.I.P Legend</span><small>15–19 / 20</small></div>
-          <div class="vip-rank"><span style="color:#e4d5a4;font-weight:800">BIGBANG Master</span><small>20 / 20</small></div>
-        </div><p style="margin:18px 0 0;color:var(--muted);font-size:11px;line-height:1.7">測驗成績與最高等級只儲存在目前裝置的瀏覽器中。徽章為粉絲自創紀念用途，並非官方認證。</p></aside>
       </div>
     </div>
   </section>
@@ -1142,7 +1135,7 @@ const i18n = {
     inspectorTip: "拖曳 ↻ 旋轉（Shift 以 15° 吸附）· 拖曳右下角縮放 · 手機：雙指縮放＋旋轉",
     btnResetTransform: "重設", lblStampScale: "縮放比例", lblStampRotate: "旋轉角度",
     secSetlistHint: "點 ▶ 試聽 30 秒 · YouTube / Spotify 聽完整版",
-    btnPlayAll: "▶ 依序試聽", setAll: "全部曲目", setGroup: "團體舞台", setSolo: "SOLO / 小分隊", setEncore: "安可曲目", setJapanEncore: "日本安可",
+    btnPlayAll: "▶ 依序試聽", setAll: "全部曲目", setGroup: "團體舞台", setSolo: "SOLO / 小分隊", setEncore: "安可曲目", setJapanEncore: "日本場",
     phSearch: "搜尋歌曲或歌手…",
     setlistNotice: "曲目整理自 2026.08.21 高陽首場歌單；安可分段與各城市曲目可能依現場調整。試聽音源為 Apple Music / Deezer 提供的 30 秒片段（需連網）；完整版請點 YouTube 或 Spotify。",
     npPreview: "30 秒試聽 · Apple Music ↗", npMode: "依序", npLoading: "載入試聽中…",
@@ -1215,7 +1208,7 @@ const i18n = {
     inspectorTip: "Drag ↻ to rotate (Shift snaps 15°) · drag the corner to resize · phone: pinch to scale + rotate",
     btnResetTransform: "RESET", lblStampScale: "SCALE", lblStampRotate: "ROTATE",
     secSetlistHint: "Tap ▶ for a 30-sec preview · YouTube / Spotify for the full song",
-    btnPlayAll: "▶ PLAY ALL", setAll: "ALL", setGroup: "GROUP", setSolo: "SOLO / UNIT", setEncore: "ENCORE", setJapanEncore: "JAPAN ENCORE",
+    btnPlayAll: "▶ PLAY ALL", setAll: "ALL", setGroup: "GROUP", setSolo: "SOLO / UNIT", setEncore: "ENCORE", setJapanEncore: "JAPAN SHOWS",
     phSearch: "Search song or artist…",
     setlistNotice: "Setlist from the opening night in Goyang (2026.08.21); encore grouping and songs may vary by city. Previews are 30-second clips from Apple Music / Deezer (internet required); use YouTube or Spotify for the full song.",
     npPreview: "30-sec preview · Apple Music ↗", npMode: "PLAY ALL", npLoading: "Loading preview…",
@@ -1286,7 +1279,7 @@ const i18n = {
     inspectorTip: "↻ 드래그로 회전(Shift: 15° 단위) · 오른쪽 아래 모서리 드래그로 크기 조절 · 휴대폰: 두 손가락으로 확대+회전",
     btnResetTransform: "초기화", lblStampScale: "크기", lblStampRotate: "회전 각도",
     secSetlistHint: "▶ 눌러 30초 미리듣기 · 전곡은 YouTube / Spotify에서",
-    btnPlayAll: "▶ 전체 미리듣기", setAll: "전체 곡", setGroup: "그룹 무대", setSolo: "솔로 / 유닛", setEncore: "앙코르", setJapanEncore: "일본 앙코르",
+    btnPlayAll: "▶ 전체 미리듣기", setAll: "전체 곡", setGroup: "그룹 무대", setSolo: "솔로 / 유닛", setEncore: "앙코르", setJapanEncore: "일본 공연",
     phSearch: "곡명 또는 아티스트 검색…",
     setlistNotice: "세트리스트는 2026.08.21 고양 첫 공연 기준입니다. 앙코르 구성과 도시별 곡은 현장에 따라 달라질 수 있어요. 미리듣기는 Apple Music / Deezer의 30초 음원이며(인터넷 연결 필요), 전곡은 YouTube 또는 Spotify에서 들어 주세요.",
     npMode: "전체 재생", npLoading: "미리듣기 불러오는 중…",
@@ -1356,7 +1349,7 @@ const i18n = {
     inspectorTip: "↻ をドラッグで回転（Shift で 15° 単位）· 右下をドラッグでサイズ変更 · スマホ：2本指で拡大＋回転",
     btnResetTransform: "リセット", lblStampScale: "サイズ", lblStampRotate: "回転角度",
     secSetlistHint: "▶ で30秒試聴 · フル再生は YouTube / Spotify で",
-    btnPlayAll: "▶ 順番に試聴", setAll: "全曲", setGroup: "グループステージ", setSolo: "ソロ / ユニット", setEncore: "アンコール", setJapanEncore: "日本アンコール",
+    btnPlayAll: "▶ 順番に試聴", setAll: "全曲", setGroup: "グループステージ", setSolo: "ソロ / ユニット", setEncore: "アンコール", setJapanEncore: "日本公演",
     phSearch: "曲名・アーティストで検索…",
     setlistNotice: "セットリストは 2026.08.21 高陽（コヤン）初日公演のものです。アンコール構成や都市ごとの曲目は変わる場合があります。試聴は Apple Music / Deezer の30秒音源です（インターネット接続が必要）。フル再生は YouTube または Spotify をご利用ください。",
     npMode: "連続再生", npLoading: "試聴を読み込み中…",
@@ -1465,7 +1458,8 @@ const setlist2026 = [
   { no: 31, title: "FEELING", artist: "BIGBANG", category: "ENCORE", tag: "ENCORE" },
   { no: 32, title: "STILL LIFE (봄여름가을겨울)", artist: "BIGBANG", category: "ENCORE", tag: "FINALE" },
   { no: 33, title: "声をきかせて", artist: "BIGBANG", category: "JP_ENCORE", tag: "JAPAN ENCORE" },
-  { no: 34, title: "GARAGARA GO!!", artist: "BIGBANG", category: "JP_ENCORE", tag: "JAPAN ENCORE" }
+  { no: 34, title: "GARAGARA GO!!", artist: "BIGBANG", category: "JP_ENCORE", tag: "JAPAN ENCORE" },
+  { no: 35, title: "GiiiRIP", artist: "BIGBANG", category: "GROUP", tag: "NEW SINGLE · 2026" }
 ];
 
 /* Preview lookup: [artist group, search query, accepted title spellings]. Titles are compared without
@@ -1509,7 +1503,8 @@ const MATCH = {
   29: ["BB", "BIGBANG Sunset Glow", ["sunset glow", "붉은 노을"]],
   30: ["BB", "BIGBANG Last Farewell", ["last farewell", "마지막 인사"]],
   31: ["BB", "BIGBANG Feeling", ["feeling"]],
-  32: ["BB", "BIGBANG Still Life", ["still life", "봄여름가을겨울"]]
+  32: ["BB", "BIGBANG Still Life", ["still life", "봄여름가을겨울"]],
+  35: ["BB", "BIGBANG GiiiRIP", ["giiirip"]]
 };
 
 const STORAGE_KEY = "bigbang_2026_vip_cosmos_v6";
