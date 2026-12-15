@@ -668,6 +668,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
         <div id="countdownContent" aria-live="polite"></div>
         <div class="countdown-city-label">MY CITIES</div>
         <div class="countdown-tabs" id="countdownTabs" aria-label="My selected cities"></div>
+        <button type="button" class="countdown-add-city" id="countdownAddShowBtn" data-i18n="countdownChoose">＋ 新增場次</button>
         <div class="countdown-desc" style="margin:12px 0 0">SELECT A CITY TO SWITCH COUNTDOWN · ∞</div>
       </div>
     </div>
@@ -1619,7 +1620,7 @@ function detectLang() {
     if (l.startsWith("ja")) return "ja";
     if (l.startsWith("en")) return "en";
   }
-  return "en";
+  return "zh";
 }
 let currentLang = detectLang();
 let statusFocus = null;          // null | "done" | "live" | "upcoming" (set to "upcoming" at start)
@@ -1767,8 +1768,9 @@ function applyLang() {
   renderSpotlight();
   renderPassportUI();
   renderSetlist();
+  if (countdownEditingShows || !myCountdownShows.length) renderCountdownSetupRows();
+  else renderCountdown();
   updateNowPlayingBar();
-  renderCountdown();
   if ($("#polySong").options.length) { populatePolySongs(); renderPolyControls(); }
   vipApplyLanguage();
 }
@@ -3692,6 +3694,7 @@ let myCountdownShows = [];
 let activeCountdownKey = null;
 let countdownTimer = null;
 let countdownSetupRows = [{ city: "", date: "" }];
+let countdownEditingShows = false;
 function countdownShowKey(city, date) { return `${city}|${date}`; }
 function getUpcomingCities() {
   const today = todayISO();
@@ -3707,15 +3710,65 @@ function getCountdownShow(key) {
 function saveCountdownShows() {
   try { localStorage.setItem(COUNTDOWN_KEY, JSON.stringify(myCountdownShows)); } catch (e) {}
 }
+
+const COUNTDOWN_CITY_NAMES = {
+  zh: {
+    Goyang:"高陽", Oakland:"奧克蘭", "East Rutherford":"東盧瑟福", Paris:"巴黎",
+    London:"倫敦", Taipei:"台北", Singapore:"新加坡", Hanoi:"河內", Sydney:"雪梨",
+    Bangkok:"曼谷", "Hong Kong":"香港", Osaka:"大阪", Nagoya:"名古屋", Tokyo:"東京",
+    Fukuoka:"福岡", "Kuala Lumpur":"吉隆坡", Jakarta:"雅加達", Manila:"馬尼拉", Kaohsiung:"高雄"
+  },
+  en: {}, ko: {
+    Goyang:"고양", Oakland:"오클랜드", "East Rutherford":"이스트 러더퍼드", Paris:"파리",
+    London:"런던", Taipei:"타이베이", Singapore:"싱가포르", Hanoi:"하노이", Sydney:"시드니",
+    Bangkok:"방콕", "Hong Kong":"홍콩", Osaka:"오사카", Nagoya:"나고야", Tokyo:"도쿄",
+    Fukuoka:"후쿠오카", "Kuala Lumpur":"쿠알라룸푸르", Jakarta:"자카르타", Manila:"마닐라", Kaohsiung:"가오슝"
+  },
+  ja: {
+    Goyang:"高陽", Oakland:"オークランド", "East Rutherford":"イーストラザフォード", Paris:"パリ",
+    London:"ロンドン", Taipei:"台北", Singapore:"シンガポール", Hanoi:"ハノイ", Sydney:"シドニー",
+    Bangkok:"バンコク", "Hong Kong":"香港", Osaka:"大阪", Nagoya:"名古屋", Tokyo:"東京",
+    Fukuoka:"福岡", "Kuala Lumpur":"クアラルンプール", Jakarta:"ジャカルタ", Manila:"マニラ", Kaohsiung:"高雄"
+  }
+};
+function countdownCityLabel(stop) {
+  return (COUNTDOWN_CITY_NAMES[currentLang] && COUNTDOWN_CITY_NAMES[currentLang][stop.city]) || stop.label || stop.city;
+}
+function countdownDateLabel(date) {
+  const [y, m, d] = date.split("-").map(Number);
+  return new Intl.DateTimeFormat(HTML_LANG[currentLang] || "zh-Hant", {
+    year:"numeric", month:"long", day:"numeric", weekday:"short"
+  }).format(new Date(y, m - 1, d));
+}
+function countdownUiText(key) {
+  const copy = {
+    zh:{chooseCity:"選擇城市", chooseDate:"選擇演唱會日期", cityFirst:"請先選擇城市", addCity:"＋ 新增另一場", confirm:"確認我的場次", addShow:"＋ 新增場次", selectAtLeast:"請至少選擇一個城市及演唱會日期。", cityAria:"選擇城市", dateAria:"選擇演唱會日期"},
+    en:{chooseCity:"SELECT CITY", chooseDate:"SELECT CONCERT DATE", cityFirst:"SELECT CITY FIRST", addCity:"＋ ADD ANOTHER CITY", confirm:"CONFIRM MY SHOWS", addShow:"＋ ADD ANOTHER SHOW", selectAtLeast:"Please select at least one city and concert date.", cityAria:"Select city", dateAria:"Select concert date"},
+    ko:{chooseCity:"도시 선택", chooseDate:"공연 날짜 선택", cityFirst:"먼저 도시를 선택하세요", addCity:"＋ 다른 공연 추가", confirm:"선택한 공연 확인", addShow:"＋ 공연 추가", selectAtLeast:"도시와 공연 날짜를 하나 이상 선택하세요.", cityAria:"도시 선택", dateAria:"공연 날짜 선택"},
+    ja:{chooseCity:"都市を選択", chooseDate:"公演日を選択", cityFirst:"先に都市を選択", addCity:"＋ 別の公演を追加", confirm:"選択した公演を確定", addShow:"＋ 公演を追加", selectAtLeast:"都市と公演日を1つ以上選択してください。", cityAria:"都市を選択", dateAria:"公演日を選択"}
+  };
+  return (copy[currentLang] || copy.en)[key];
+}
+
 function renderCountdownSetupRows() {
   const host = $("#countdownSetupRows");
   if (!host) return;
   const cities = getUpcomingCities();
+  const setupTitle = {zh:"選擇你的演唱會場次",en:"CHOOSE YOUR SHOWS",ko:"참석할 공연을 선택하세요",ja:"参加する公演を選択"};
+  const setupNote = {zh:"選擇城市與演唱會日期，也可以新增多個場次。",en:"Select a city and concert date. You can add multiple shows.",ko:"도시와 공연 날짜를 선택하고 여러 공연을 추가할 수 있습니다.",ja:"都市と公演日を選択して、複数の公演を追加できます。"};
+  const titleEl = document.querySelector(".countdown-setup-title");
+  const noteEl = document.querySelector(".countdown-setup-note");
+  if (titleEl) titleEl.textContent = setupTitle[currentLang] || setupTitle.en;
+  if (noteEl) noteEl.textContent = setupNote[currentLang] || setupNote.en;
+  const addBtn = $("#countdownAddCityBtn");
+  const confirmBtn = $("#countdownConfirmBtn");
+  if (addBtn) addBtn.textContent = countdownUiText("addCity");
+  if (confirmBtn) confirmBtn.textContent = countdownUiText("confirm");
   host.innerHTML = countdownSetupRows.map((row, index) => {
-    const cityOptions = cities.map(stop => `<option value="${escapeHtml(stop.city)}" ${row.city === stop.city ? "selected" : ""}>${escapeHtml(stop.label)}</option>`).join("");
+    const cityOptions = cities.map(stop => `<option value="${escapeHtml(stop.city)}" ${row.city === stop.city ? "selected" : ""}>${escapeHtml(countdownCityLabel(stop))}</option>`).join("");
     const stop = cities.find(item => item.city === row.city);
-    const dateOptions = stop ? stop.dates.map(date => `<option value="${date}" ${row.date === date ? "selected" : ""}>${escapeHtml(fmtShowDate(date).split(" (")[0])}</option>`).join("") : "";
-    return `<div class="countdown-setup-row" data-setup-row="${index}"><select class="countdown-field" data-setup-city="${index}" aria-label="Select city"><option value="">SELECT CITY</option>${cityOptions}</select><select class="countdown-field" data-setup-date="${index}" aria-label="Select concert date" ${stop ? "" : "disabled"}><option value="">${stop ? "SELECT CONCERT DATE" : "SELECT CITY FIRST"}</option>${dateOptions}</select></div>`;
+    const dateOptions = stop ? stop.dates.map(date => `<option value="${date}" ${row.date === date ? "selected" : ""}>${escapeHtml(countdownDateLabel(date))}</option>`).join("") : "";
+    return `<div class="countdown-setup-row" data-setup-row="${index}"><select class="countdown-field" data-setup-city="${index}" aria-label="${countdownUiText("cityAria")}"><option value="">${countdownUiText("chooseCity")}</option>${cityOptions}</select><select class="countdown-field" data-setup-date="${index}" aria-label="${countdownUiText("dateAria")}" ${stop ? "" : "disabled"}><option value="">${stop ? countdownUiText("chooseDate") : countdownUiText("cityFirst")}</option>${dateOptions}</select></div>`;
   }).join("");
   const used = countdownSetupRows.map(row => row.city).filter(Boolean);
   host.querySelectorAll("[data-setup-city]").forEach(select => {
@@ -3732,14 +3785,16 @@ function showCountdownSetup() {
 }
 function renderCountdown() {
   const tabs = $("#countdownTabs"), content = $("#countdownContent");
-  if (!tabs || !content) return;
+  if (!tabs || !content || countdownEditingShows) return;
+  const addShowBtn = $("#countdownAddShowBtn");
+  if (addShowBtn) addShowBtn.textContent = countdownUiText("addShow");
   myCountdownShows = myCountdownShows.filter(key => {
     const show = getCountdownShow(key);
     return show && show.date >= todayISO();
   });
   if (!myCountdownShows.length) {
     saveCountdownShows();
-    showCountdownSetup();
+    if ($("#countdownSetup").hidden) showCountdownSetup();
     return;
   }
   if (!myCountdownShows.includes(activeCountdownKey)) activeCountdownKey = myCountdownShows[0];
@@ -3753,13 +3808,14 @@ function renderCountdown() {
   const minutes = Math.floor((diff % 3600000) / 60000);
   const seconds = Math.floor((diff % 60000) / 1000);
   const dateLabel = new Intl.DateTimeFormat(HTML_LANG[currentLang] || "en", { year: "numeric", month: "long", day: "numeric" }).format(target);
-  content.innerHTML = `<div class="countdown-show-meta"><div class="countdown-show-city">${escapeHtml(active.label)}</div><div class="countdown-date-line">${escapeHtml(dateLabel)}</div></div><div class="countdown-days-left"><span>${t("countdownDaysBefore")}</span><strong>${days}</strong><span>${t("countdownDaysAfter")}</span></div><div class="countdown-numbers"><div class="countdown-unit"><b>${pad2(hours)}</b><span>HOURS</span></div><div class="countdown-unit"><b>${pad2(minutes)}</b><span>MINS</span></div><div class="countdown-unit"><b>${pad2(seconds)}</b><span>SECS</span></div></div>`;
+  const units = {zh:["時","分","秒"],en:["HOURS","MINS","SECS"],ko:["시간","분","초"],ja:["時間","分","秒"]}[currentLang] || ["HOURS","MINS","SECS"];
+  content.innerHTML = `<div class="countdown-show-meta"><div class="countdown-show-city">${escapeHtml(countdownCityLabel(active))}</div><div class="countdown-date-line">${escapeHtml(dateLabel)}</div></div><div class="countdown-days-left"><span>${t("countdownDaysBefore")}</span><strong>${days}</strong><span>${t("countdownDaysAfter")}</span></div><div class="countdown-numbers"><div class="countdown-unit"><b>${pad2(hours)}</b><span>${units[0]}</span></div><div class="countdown-unit"><b>${pad2(minutes)}</b><span>${units[1]}</span></div><div class="countdown-unit"><b>${pad2(seconds)}</b><span>${units[2]}</span></div></div>`;
   const seenCities = new Set();
   const cityShows = myCountdownShows.map(getCountdownShow).filter(show => {
     if (!show || seenCities.has(show.city)) return false;
     seenCities.add(show.city); return true;
   });
-  tabs.innerHTML = cityShows.map(show => `<button type="button" class="countdown-tab ${show.key === activeCountdownKey ? "active" : ""}" data-countdown-key="${escapeHtml(show.key)}" aria-pressed="${show.key === activeCountdownKey}">${escapeHtml(show.label)}</button>`).join("");
+  tabs.innerHTML = cityShows.map(show => `<button type="button" class="countdown-tab ${show.key === activeCountdownKey ? "active" : ""}" data-countdown-key="${escapeHtml(show.key)}" aria-pressed="${show.key === activeCountdownKey}">${escapeHtml(countdownCityLabel(show))}</button>`).join("");
   $("#countdownSetup").hidden = true;
   $("#countdownLive").hidden = false;
   saveCountdownShows();
@@ -3788,11 +3844,34 @@ function initCountdown() {
     const dateIndex = event.target.dataset.setupDate;
     if (cityIndex !== undefined) {
       const index = Number(cityIndex), city = event.target.value;
-      countdownSetupRows[index] = { city, date: getUpcomingCities().find(stop => stop.city === city)?.dates[0] || "" };
-      renderCountdownSetupRows();
+      const firstDate = getUpcomingCities().find(stop => stop.city === city)?.dates[0] || "";
+      countdownSetupRows[index] = { city, date: firstDate };
+      // Update only the date selector; rebuilding the whole row here closes the native city menu abruptly.
+      const row = event.target.closest(".countdown-setup-row");
+      const dateSelect = row && row.querySelector("[data-setup-date]");
+      const stop = getUpcomingCities().find(item => item.city === city);
+      if (dateSelect) {
+        dateSelect.innerHTML = `<option value="">${stop ? countdownUiText("chooseDate") : countdownUiText("cityFirst")}</option>` +
+          (stop ? stop.dates.map(date => `<option value="${date}" ${date === firstDate ? "selected" : ""}>${escapeHtml(countdownDateLabel(date))}</option>`).join("") : "");
+        dateSelect.disabled = !stop;
+      }
+      $("#countdownSetupRows").querySelectorAll("[data-setup-city]").forEach(select => {
+        const selected = select.value;
+        [...select.options].forEach(option => {
+          if (option.value) option.disabled = option.value !== selected && countdownSetupRows.some((r, i) => i !== Number(select.dataset.setupCity) && r.city === option.value);
+        });
+      });
     } else if (dateIndex !== undefined) {
       countdownSetupRows[Number(dateIndex)].date = event.target.value;
     }
+  });
+  $("#countdownAddShowBtn")?.addEventListener("click", () => {
+    countdownEditingShows = true;
+    countdownSetupRows = myCountdownShows.map(key => getCountdownShow(key)).filter(Boolean).map(show => ({ city: show.city, date: show.date }));
+    countdownSetupRows.push({ city: "", date: "" });
+    $("#countdownSetup").hidden = false;
+    $("#countdownLive").hidden = true;
+    renderCountdownSetupRows();
   });
   $("#countdownAddCityBtn")?.addEventListener("click", () => {
     countdownSetupRows.push({ city: "", date: "" });
@@ -3800,10 +3879,11 @@ function initCountdown() {
   });
   $("#countdownConfirmBtn")?.addEventListener("click", () => {
     const selections = countdownSetupRows.filter(row => row.city && row.date && TOUR.some(stop => stop.city === row.city && stop.dates.includes(row.date)));
-    const unique = [...new Map(selections.map(row => [row.city, row])).values()];
-    if (!unique.length) { showToast("Please select at least one city and concert date."); return; }
+    const unique = [...new Map([...myCountdownShows.map(getCountdownShow).filter(Boolean), ...selections].map(row => [row.city, row])).values()];
+    if (!unique.length) { showToast(countdownUiText("selectAtLeast")); return; }
     myCountdownShows = unique.map(row => countdownShowKey(row.city, row.date));
-    activeCountdownKey = myCountdownShows[0];
+    countdownEditingShows = false;
+    activeCountdownKey = myCountdownShows[myCountdownShows.length - 1];
     saveCountdownShows();
     renderCountdown();
   });
@@ -4328,7 +4408,7 @@ void main(){
   /* start after the page underneath has initialised, so its setup work doesn't stall the first frames */
   document.addEventListener("DOMContentLoaded", async () => {
     setInert(true);
-    highlight(currentLang);
+    highlight("zh");
     try {
       await setup();
       if (FREEZE !== null) { draw(FREEZE, 0); if (FREEZE >= DURATION - 0.6) showUI(); return; }
