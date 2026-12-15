@@ -559,7 +559,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
 .countdown-setup{position:relative;max-width:620px;margin:24px auto 0;padding:clamp(16px,3vw,26px);border:1px solid #343434;background:rgba(255,255,255,.025)}
 .countdown-setup-title{font-family:var(--serif,Georgia,serif);font-size:20px;letter-spacing:.12em;text-align:center;color:#fff;margin:0 0 7px}
 .countdown-setup-note{font-size:11px;color:#888;text-align:center;margin:0 0 20px}
-.countdown-setup-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.countdown-setup-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin:12px 0;align-items:center}.countdown-remove-row{height:44px;min-width:44px;padding:0 10px;border:1px solid #555;background:transparent;color:#aaa;font-size:16px;cursor:pointer}.countdown-remove-row:hover{border-color:#aaa;color:#fff}@media(max-width:520px){.countdown-setup-row{grid-template-columns:1fr 1fr auto;gap:6px}.countdown-remove-row{min-width:36px;padding:0 8px}}
 .countdown-field{width:100%;height:44px;border:1px solid #454545;background:#151515;color:#fff;padding:0 12px;font:inherit;font-size:11px;letter-spacing:.06em;min-width:0}
 .countdown-field:focus{outline:1px solid #aaa;outline-offset:1px}
 .countdown-add-city{display:inline-flex;align-items:center;gap:8px;margin:8px 0 18px;padding:8px 0;border:0;background:transparent;color:#ddd;font-size:10px;letter-spacing:.12em;cursor:pointer}
@@ -3742,10 +3742,10 @@ function countdownDateLabel(date) {
 }
 function countdownUiText(key) {
   const copy = {
-    zh:{chooseCity:"選擇城市", chooseDate:"選擇演唱會日期", cityFirst:"請先選擇城市", addCity:"＋ 新增另一場", confirm:"確認我的場次", addShow:"＋ 新增場次", selectAtLeast:"請至少選擇一個城市及演唱會日期。", cityAria:"選擇城市", dateAria:"選擇演唱會日期"},
-    en:{chooseCity:"SELECT CITY", chooseDate:"SELECT CONCERT DATE", cityFirst:"SELECT CITY FIRST", addCity:"＋ ADD ANOTHER CITY", confirm:"CONFIRM MY SHOWS", addShow:"＋ ADD ANOTHER SHOW", selectAtLeast:"Please select at least one city and concert date.", cityAria:"Select city", dateAria:"Select concert date"},
-    ko:{chooseCity:"도시 선택", chooseDate:"공연 날짜 선택", cityFirst:"먼저 도시를 선택하세요", addCity:"＋ 다른 공연 추가", confirm:"선택한 공연 확인", addShow:"＋ 공연 추가", selectAtLeast:"도시와 공연 날짜를 하나 이상 선택하세요.", cityAria:"도시 선택", dateAria:"공연 날짜 선택"},
-    ja:{chooseCity:"都市を選択", chooseDate:"公演日を選択", cityFirst:"先に都市を選択", addCity:"＋ 別の公演を追加", confirm:"選択した公演を確定", addShow:"＋ 公演を追加", selectAtLeast:"都市と公演日を1つ以上選択してください。", cityAria:"都市を選択", dateAria:"公演日を選択"}
+    zh:{chooseCity:"選擇城市", chooseDate:"選擇演唱會日期", cityFirst:"請先選擇城市", addCity:"＋ 新增另一場", confirm:"確認我的場次", addShow:"＋ 新增場次", removeRow:"刪除", selectAtLeast:"請至少選擇一個城市及演唱會日期。", cityAria:"選擇城市", dateAria:"選擇演唱會日期"},
+    en:{chooseCity:"SELECT CITY", chooseDate:"SELECT CONCERT DATE", cityFirst:"SELECT CITY FIRST", addCity:"＋ ADD ANOTHER CITY", confirm:"CONFIRM MY SHOWS", addShow:"＋ ADD ANOTHER SHOW", removeRow:"REMOVE", selectAtLeast:"Please select at least one city and concert date.", cityAria:"Select city", dateAria:"Select concert date"},
+    ko:{chooseCity:"도시 선택", chooseDate:"공연 날짜 선택", cityFirst:"먼저 도시를 선택하세요", addCity:"＋ 다른 공연 추가", confirm:"선택한 공연 확인", addShow:"＋ 공연 추가", removeRow:"삭제", selectAtLeast:"도시와 공연 날짜를 하나 이상 선택하세요.", cityAria:"도시 선택", dateAria:"공연 날짜 선택"},
+    ja:{chooseCity:"都市を選択", chooseDate:"公演日を選択", cityFirst:"先に都市を選択", addCity:"＋ 別の公演を追加", confirm:"選択した公演を確定", addShow:"＋ 公演を追加", removeRow:"削除", selectAtLeast:"都市と公演日を1つ以上選択してください。", cityAria:"都市を選択", dateAria:"公演日を選択"}
   };
   return (copy[currentLang] || copy.en)[key];
 }
@@ -3755,7 +3755,7 @@ function renderCountdownSetupRows() {
   if (!host) return;
   const cities = getUpcomingCities();
   const setupTitle = {zh:"選擇你的演唱會場次",en:"CHOOSE YOUR SHOWS",ko:"참석할 공연을 선택하세요",ja:"参加する公演を選択"};
-  const setupNote = {zh:"選擇城市與演唱會日期，也可以新增多個場次。",en:"Select a city and concert date. You can add multiple shows.",ko:"도시와 공연 날짜를 선택하고 여러 공연을 추가할 수 있습니다.",ja:"都市と公演日を選択して、複数の公演を追加できます。"};
+  const setupNote = {zh:"選擇城市與演唱會日期；可新增多個場次，也能刪除多餘欄位。",en:"Select a city and concert date. Add or remove show fields as needed.",ko:"도시와 공연 날짜를 선택하세요. 필요에 따라 공연 항목을 추가하거나 삭제할 수 있습니다.",ja:"都市と公演日を選択してください。必要に応じて公演欄を追加・削除できます。"};
   const titleEl = document.querySelector(".countdown-setup-title");
   const noteEl = document.querySelector(".countdown-setup-note");
   if (titleEl) titleEl.textContent = setupTitle[currentLang] || setupTitle.en;
@@ -3768,7 +3768,8 @@ function renderCountdownSetupRows() {
     const cityOptions = cities.map(stop => `<option value="${escapeHtml(stop.city)}" ${row.city === stop.city ? "selected" : ""}>${escapeHtml(countdownCityLabel(stop))}</option>`).join("");
     const stop = cities.find(item => item.city === row.city);
     const dateOptions = stop ? stop.dates.map(date => `<option value="${date}" ${row.date === date ? "selected" : ""}>${escapeHtml(countdownDateLabel(date))}</option>`).join("") : "";
-    return `<div class="countdown-setup-row" data-setup-row="${index}"><select class="countdown-field" data-setup-city="${index}" aria-label="${countdownUiText("cityAria")}"><option value="">${countdownUiText("chooseCity")}</option>${cityOptions}</select><select class="countdown-field" data-setup-date="${index}" aria-label="${countdownUiText("dateAria")}" ${stop ? "" : "disabled"}><option value="">${stop ? countdownUiText("chooseDate") : countdownUiText("cityFirst")}</option>${dateOptions}</select></div>`;
+    const removeButton = countdownSetupRows.length > 1 ? `<button type="button" class="countdown-remove-row" data-remove-setup-row="${index}" aria-label="${countdownUiText("removeRow")}">×</button>` : "";
+    return `<div class="countdown-setup-row" data-setup-row="${index}"><select class="countdown-field" data-setup-city="${index}" aria-label="${countdownUiText("cityAria")}"><option value="">${countdownUiText("chooseCity")}</option>${cityOptions}</select><select class="countdown-field" data-setup-date="${index}" aria-label="${countdownUiText("dateAria")}" ${stop ? "" : "disabled"}><option value="">${stop ? countdownUiText("chooseDate") : countdownUiText("cityFirst")}</option>${dateOptions}</select>${removeButton}</div>`;
   }).join("");
   const used = countdownSetupRows.map(row => row.city).filter(Boolean);
   host.querySelectorAll("[data-setup-city]").forEach(select => {
@@ -3867,14 +3868,20 @@ function initCountdown() {
   });
   $("#countdownAddShowBtn")?.addEventListener("click", () => {
     countdownEditingShows = true;
-    countdownSetupRows = myCountdownShows.map(key => getCountdownShow(key)).filter(Boolean).map(show => ({ city: show.city, date: show.date }));
-    countdownSetupRows.push({ city: "", date: "" });
+    // Start with one clean row; existing saved shows remain untouched until confirmation.
+    countdownSetupRows = [{ city: "", date: "" }];
     $("#countdownSetup").hidden = false;
     $("#countdownLive").hidden = true;
     renderCountdownSetupRows();
   });
   $("#countdownAddCityBtn")?.addEventListener("click", () => {
     countdownSetupRows.push({ city: "", date: "" });
+    renderCountdownSetupRows();
+  });
+  $("#countdownSetupRows")?.addEventListener("click", event => {
+    const removeButton = event.target.closest("[data-remove-setup-row]");
+    if (!removeButton || countdownSetupRows.length <= 1) return;
+    countdownSetupRows.splice(Number(removeButton.dataset.removeSetupRow), 1);
     renderCountdownSetupRows();
   });
   $("#countdownConfirmBtn")?.addEventListener("click", () => {
