@@ -14,7 +14,9 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>BIGBANG 2026–2027 WORLD TOUR — XX : COSMOS | V.I.P TICKET &amp; PASSPORT</title>
 <script>(function(){var d=document.documentElement,q=location.search,h=location.hash;
-var force=/[?&](intro|t)(=|&|$)/.test(q),skip=/[?&]nointro(=|&|$)/.test(q)||(!force&&h.length>1&&h!=="#top");
+var force=/[?&](intro|t)(=|&|$)/.test(q),seen=false;
+try{seen=localStorage.getItem("xxcosmos_intro_seen")==="1";}catch(e){}
+var skip=/[?&]nointro(=|&|$)/.test(q)||(!force&&(seen||(h.length>1&&h!=="#top")));
 if(skip)return;d.classList.add("intro-open");
 try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}
 var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffffff");})();</script>
@@ -4115,8 +4117,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let gl = null, prog, buf, count = 0, uni = {};
   let t0 = 0, exitT0 = 0, leaving = false, settled = false, closed = false, raf = 0, DURATION = 3.45;
 
-  const seen = () => { try { return sessionStorage.getItem(SEEN_KEY) === "1"; } catch (e) { return false; } };
-  const markSeen = () => { try { sessionStorage.setItem(SEEN_KEY, "1"); } catch (e) {} };
+  const seen = () => { try { return localStorage.getItem(SEEN_KEY) === "1"; } catch (e) { return false; } };
+  const markSeen = () => { try { localStorage.setItem(SEEN_KEY, "1"); } catch (e) {} };
   const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
 
   /* the page underneath is not reachable (focus, screen readers) while the intro is up */
