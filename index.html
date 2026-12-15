@@ -439,6 +439,8 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
     .stamp-rotate-handle::before{font-size:14px}
   }
   @media (max-width:640px){
+    /* Mobile uses the fixed bottom tab bar, so hide the five hero shortcut buttons. */
+    .hero .actions{display:none !important}
     .navlinks{display:none}
     .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(5,5,7,.94);
       backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:7px 0 calc(7px + env(safe-area-inset-bottom))}
