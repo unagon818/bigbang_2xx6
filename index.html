@@ -590,6 +590,11 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
 .countdown-add-city:hover{color:#fff}
 .countdown-confirm{display:block;width:100%;height:44px;border:1px solid #eee;background:#eee;color:#111;font-size:10px;letter-spacing:.16em;cursor:pointer}
 .countdown-confirm:hover{background:#d4d4d4}
+.countdown-show-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.countdown-delete-show{display:inline-flex;align-items:center;margin:8px 0 18px;padding:8px 0;border:0;background:transparent;color:#b9a0a0;font-size:10px;letter-spacing:.12em;cursor:pointer}
+.countdown-delete-show:hover{color:#fff}
+.countdown-return{display:block;width:100%;margin:0 0 12px;padding:10px 0;border:1px solid #555;background:transparent;color:#ddd;font-size:10px;letter-spacing:.12em;cursor:pointer}
+.countdown-return:hover{border-color:#aaa;color:#fff}
 .countdown-live{position:relative;text-align:center;padding-top:18px}
 .countdown-days-left{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;margin:24px auto 4px;color:#fff;line-height:1.05;text-align:center}.countdown-days-label{display:flex;justify-content:center;align-items:center;font-family:var(--mono,monospace);font-size:clamp(12px,1.8vw,17px);font-weight:600;letter-spacing:.12em;color:#d0d0d0}.countdown-days-value{display:flex;justify-content:center;align-items:baseline;gap:10px}.countdown-days-left strong{display:block;font-family:var(--serif,Georgia,serif);font-size:clamp(62px,11vw,104px);font-weight:400;letter-spacing:.01em;font-variant-numeric:tabular-nums;text-align:center}.countdown-days-unit{font-family:var(--mono,monospace);font-size:clamp(12px,1.8vw,17px);font-weight:600;letter-spacing:.1em;color:#d0d0d0;white-space:nowrap}.countdown-show-meta{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0 auto 8px;position:relative}.countdown-show-city{font-family:var(--serif,Georgia,serif);font-size:clamp(16px,2.2vw,21px);letter-spacing:.16em;color:#eee;margin:0}.countdown-date-line{font-family:var(--mono,monospace);font-size:10px;letter-spacing:.12em;color:#888}
 .countdown-date-day{font-family:var(--serif,Georgia,serif);font-size:clamp(76px,15vw,138px);font-weight:400;line-height:.9;letter-spacing:.015em;color:#fff;font-variant-numeric:tabular-nums}
@@ -686,13 +691,17 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
         <p class="countdown-setup-note">Select a city and its concert date. Add another city with the plus button.</p>
         <div id="countdownSetupRows"></div>
         <button type="button" class="countdown-add-city" id="countdownAddCityBtn"><span aria-hidden="true">＋</span> ADD ANOTHER CITY</button>
+        <button type="button" class="countdown-return" id="countdownReturnBtn" hidden>← BACK TO COUNTDOWN</button>
         <button type="button" class="countdown-confirm" id="countdownConfirmBtn">CONFIRM MY SHOWS</button>
       </div>
       <div id="countdownLive" class="countdown-live" hidden>
         <div id="countdownContent" aria-live="polite"></div>
         <div class="countdown-city-label">MY CITIES</div>
         <div class="countdown-tabs" id="countdownTabs" aria-label="My selected cities"></div>
-        <button type="button" class="countdown-add-city" id="countdownAddShowBtn" data-i18n="countdownChoose">＋ 新增場次</button>
+        <div class="countdown-show-actions">
+          <button type="button" class="countdown-add-city" id="countdownAddShowBtn" data-i18n="countdownChoose">＋ 新增場次</button>
+          <button type="button" class="countdown-delete-show" id="countdownDeleteShowBtn">− 刪除場次</button>
+        </div>
         <div class="countdown-desc" style="margin:12px 0 0">SELECT A CITY TO SWITCH COUNTDOWN · ∞</div>
       </div>
     </div>
@@ -3766,10 +3775,10 @@ function countdownDateLabel(date) {
 }
 function countdownUiText(key) {
   const copy = {
-    zh:{chooseCity:"選擇城市", chooseDate:"選擇演唱會日期", cityFirst:"請先選擇城市", addCity:"＋ 新增另一場", confirm:"確認我的場次", addShow:"＋ 新增場次", removeRow:"刪除", selectAtLeast:"請至少選擇一個城市及演唱會日期。", cityAria:"選擇城市", dateAria:"選擇演唱會日期"},
-    en:{chooseCity:"SELECT CITY", chooseDate:"SELECT CONCERT DATE", cityFirst:"SELECT CITY FIRST", addCity:"＋ ADD ANOTHER CITY", confirm:"CONFIRM MY SHOWS", addShow:"＋ ADD ANOTHER SHOW", removeRow:"REMOVE", selectAtLeast:"Please select at least one city and concert date.", cityAria:"Select city", dateAria:"Select concert date"},
-    ko:{chooseCity:"도시 선택", chooseDate:"공연 날짜 선택", cityFirst:"먼저 도시를 선택하세요", addCity:"＋ 다른 공연 추가", confirm:"선택한 공연 확인", addShow:"＋ 공연 추가", removeRow:"삭제", selectAtLeast:"도시와 공연 날짜를 하나 이상 선택하세요.", cityAria:"도시 선택", dateAria:"공연 날짜 선택"},
-    ja:{chooseCity:"都市を選択", chooseDate:"公演日を選択", cityFirst:"先に都市を選択", addCity:"＋ 別の公演を追加", confirm:"選択した公演を確定", addShow:"＋ 公演を追加", removeRow:"削除", selectAtLeast:"都市と公演日を1つ以上選択してください。", cityAria:"都市を選択", dateAria:"公演日を選択"}
+    zh:{chooseCity:"選擇城市", chooseDate:"選擇演唱會日期", cityFirst:"請先選擇城市", addCity:"＋ 新增另一場", confirm:"確認我的場次", addShow:"＋ 新增場次", deleteShow:"− 刪除場次", backCountdown:"← 返回倒數日", removeRow:"刪除", selectAtLeast:"請至少選擇一個城市及演唱會日期。", cityAria:"選擇城市", dateAria:"選擇演唱會日期"},
+    en:{chooseCity:"SELECT CITY", chooseDate:"SELECT CONCERT DATE", cityFirst:"SELECT CITY FIRST", addCity:"＋ ADD ANOTHER CITY", confirm:"CONFIRM MY SHOWS", addShow:"＋ ADD ANOTHER SHOW", deleteShow:"− DELETE SHOW", backCountdown:"← BACK TO COUNTDOWN", removeRow:"REMOVE", selectAtLeast:"Please select at least one city and concert date.", cityAria:"Select city", dateAria:"Select concert date"},
+    ko:{chooseCity:"도시 선택", chooseDate:"공연 날짜 선택", cityFirst:"먼저 도시를 선택하세요", addCity:"＋ 다른 공연 추가", confirm:"선택한 공연 확인", addShow:"＋ 공연 추가", deleteShow:"− 공연 삭제", backCountdown:"← 카운트다운으로 돌아가기", removeRow:"삭제", selectAtLeast:"도시와 공연 날짜를 하나 이상 선택하세요.", cityAria:"도시 선택", dateAria:"공연 날짜 선택"},
+    ja:{chooseCity:"都市を選択", chooseDate:"公演日を選択", cityFirst:"先に都市を選択", addCity:"＋ 別の公演を追加", confirm:"選択した公演を確定", addShow:"＋ 公演を追加", deleteShow:"− 公演を削除", backCountdown:"← カウントダウンに戻る", removeRow:"削除", selectAtLeast:"都市と公演日を1つ以上選択してください。", cityAria:"都市を選択", dateAria:"公演日を選択"}
   };
   return (copy[currentLang] || copy.en)[key];
 }
@@ -3786,8 +3795,10 @@ function renderCountdownSetupRows() {
   if (noteEl) noteEl.textContent = setupNote[currentLang] || setupNote.en;
   const addBtn = $("#countdownAddCityBtn");
   const confirmBtn = $("#countdownConfirmBtn");
+  const returnBtn = $("#countdownReturnBtn");
   if (addBtn) addBtn.textContent = countdownUiText("addCity");
   if (confirmBtn) confirmBtn.textContent = countdownUiText("confirm");
+  if (returnBtn) { returnBtn.textContent = countdownUiText("backCountdown"); returnBtn.hidden = !countdownEditingShows || !myCountdownShows.length; }
   host.innerHTML = countdownSetupRows.map((row, index) => {
     const cityOptions = cities.map(stop => `<option value="${escapeHtml(stop.city)}" ${row.city === stop.city ? "selected" : ""}>${escapeHtml(countdownCityLabel(stop))}</option>`).join("");
     const stop = cities.find(item => item.city === row.city);
@@ -3813,6 +3824,8 @@ function renderCountdown() {
   if (!tabs || !content || countdownEditingShows) return;
   const addShowBtn = $("#countdownAddShowBtn");
   if (addShowBtn) addShowBtn.textContent = countdownUiText("addShow");
+  const deleteShowBtn = $("#countdownDeleteShowBtn");
+  if (deleteShowBtn) deleteShowBtn.textContent = countdownUiText("deleteShow");
   myCountdownShows = myCountdownShows.filter(key => {
     const show = getCountdownShow(key);
     return show && show.date >= todayISO();
@@ -3897,6 +3910,23 @@ function initCountdown() {
     $("#countdownSetup").hidden = false;
     $("#countdownLive").hidden = true;
     renderCountdownSetupRows();
+  });
+  $("#countdownReturnBtn")?.addEventListener("click", () => {
+    if (!myCountdownShows.length) return;
+    countdownEditingShows = false;
+    renderCountdown();
+  });
+  $("#countdownDeleteShowBtn")?.addEventListener("click", () => {
+    if (!activeCountdownKey || !myCountdownShows.includes(activeCountdownKey)) return;
+    myCountdownShows = myCountdownShows.filter(key => key !== activeCountdownKey);
+    saveCountdownShows();
+    if (!myCountdownShows.length) {
+      countdownEditingShows = false;
+      showCountdownSetup();
+      return;
+    }
+    activeCountdownKey = myCountdownShows[0];
+    renderCountdown();
   });
   $("#countdownAddCityBtn")?.addEventListener("click", () => {
     countdownSetupRows.push({ city: "", date: "" });
