@@ -281,8 +281,8 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
 
   .visa-stamp-node{position:absolute;width:185px;cursor:grab;touch-action:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;border:1.5px solid transparent;transition:border-color .15s}
   .visa-stamp-node.dragging{cursor:grabbing}
-  .stamp-node-delete{display:none;position:absolute;right:-9px;top:-9px;z-index:30;width:23px;height:23px;border:1px solid #fff;border-radius:50%;background:#b4232d;color:#fff;font:700 16px/20px Arial,sans-serif;padding:0;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.35)}
-  .visa-stamp-node.selected .stamp-node-delete{display:block}
+  .stamp-node-delete{display:none;position:absolute;right:-9px;top:-9px;z-index:100;width:26px;height:26px;border:1px solid #fff;border-radius:50%;background:#b4232d;color:#fff;font:700 17px/23px Arial,sans-serif;padding:0;cursor:pointer;touch-action:manipulation;pointer-events:auto;box-shadow:0 1px 5px rgba(0,0,0,.35)}
+  .visa-stamp-node.selected .stamp-node-delete{display:block;pointer-events:auto}
   .visa-stamp-node.selected{border:0;background:transparent;z-index:20}.visa-stamp-node.selected .visa-stamp-box.circle::after{content:"";position:absolute;inset:.5px;border:1px dashed rgba(110,110,115,.85);border-radius:50%;box-sizing:border-box;pointer-events:none}
   .visa-stamp-inner-rot{width:100%;display:flex;flex-direction:column;align-items:center}
   .visa-stamp-box{position:relative;width:100%;padding:10px 12px;border:2px solid rgba(185,28,28,.82);border-radius:50%;color:rgba(185,28,28,.9);text-align:center;background:radial-gradient(circle,rgba(185,28,28,.06) 0%,transparent 72%)}
@@ -296,9 +296,9 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .visa-stamp-box.crown{border:0;border-radius:0;background:none;padding:0;aspect-ratio:200/160;overflow:visible}
   .crown-frame{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible}
   #polyStamps,.visa-stamp-node,.visa-stamp-inner-rot{overflow:visible}
-  .visa-stamp-box.crown .visa-stamp-inner{position:absolute;left:20%;right:20%;top:62%;bottom:9%;border:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .visa-stamp-box.crown .visa-city{font-size:15px;margin:0}
-  .visa-stamp-box.crown .visa-tour{font-size:7.5px;margin-top:2px}
+  .visa-stamp-box.crown .visa-stamp-inner{position:absolute;left:17%;right:17%;top:60%;bottom:8%;box-sizing:border-box;min-width:0;overflow:hidden;border:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+  .visa-stamp-box.crown .visa-city{display:block;width:100%;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:clip;font-size:15px;margin:0;letter-spacing:.035em;line-height:1.05}
+  .visa-stamp-box.crown .visa-tour{display:block;max-width:100%;white-space:nowrap;overflow:hidden;font-size:7px;letter-spacing:.08em;margin-top:1px;line-height:1.1}
   .visa-stamp-inner{border:1px dashed currentColor;border-radius:inherit;padding:7px 8px}
   .visa-country{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
   .visa-city{font-family:var(--display);font-size:15px;font-weight:800;letter-spacing:.1em;line-height:1.15;margin:2px 0}.visa-city.singapore-label{font-size:11.5px!important;font-weight:900;letter-spacing:.015em!important;line-height:1.05!important;display:block;width:100%;max-width:100%;white-space:nowrap;transform:scaleX(.9);transform-origin:center;overflow:visible}.visa-country.singapore-country{font-size:6.5px;letter-spacing:.08em;line-height:1;opacity:.8}
@@ -934,10 +934,18 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
             </div>
           </div>
 
+          <label for="showDate" data-i18n="lblPassDate">演唱會日期</label>
+          <select id="showDate"></select>
+
           <div class="fieldrow">
             <div>
-              <label for="showDate" data-i18n="lblPassDate">演唱會日期</label>
-              <select id="showDate"></select>
+              <label for="stampShape" data-i18n="lblStampShape">印章造型</label>
+              <select id="stampShape">
+                <option value="oval" data-i18n="shapeOval">橢圓</option>
+                <option value="oct" data-i18n="shapeOct">八角</option>
+                <option value="circle" data-i18n="shapeCircle">圓形</option>
+                <option value="crown" data-i18n="shapeCrown">皇冠</option>
+              </select>
             </div>
             <div>
               <label for="stampInk" data-i18n="lblStampInk">印章墨色</label>
@@ -950,14 +958,6 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
               </select>
             </div>
           </div>
-
-          <label for="stampShape" data-i18n="lblStampShape">印章造型</label>
-          <select id="stampShape">
-            <option value="oval" data-i18n="shapeOval">橢圓</option>
-            <option value="oct" data-i18n="shapeOct">八角</option>
-            <option value="circle" data-i18n="shapeCircle">圓形</option>
-            <option value="crown" data-i18n="shapeCrown">皇冠</option>
-          </select>
 
           <div class="form-actions">
             <button class="btn primary" id="addStampBtn" type="button" data-i18n="btnAddStamp">＋ 蓋上印章</button>
@@ -2517,7 +2517,9 @@ function drawStampOnCanvas(ctx, node, containerRect, scale = 1) {
     ctx.font = `${f.fontWeight || 600} ${parseFloat(f.fontSize) || 10}px ${f.fontFamily || "sans-serif"}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(part.el.textContent.trim(), part.cx, part.cy);
+    const labelText = part.el.textContent.trim();
+    if (shape === "crown") ctx.fillText(labelText, part.cx, part.cy, Math.max(1, part.w));
+    else ctx.fillText(labelText, part.cx, part.cy);
     ctx.restore();
   };
 
@@ -2821,6 +2823,32 @@ function crownSrc(ink) {
   return crownCache[ink];
 }
 function nodeTransform(st) { return `translate(-50%,-50%) rotate(${st.rotate ?? 0}deg) scale(${st.scale ?? 1})`; }
+function uniqueStampId(stamps) {
+  let id;
+  do { id = Date.now() * 1000 + Math.floor(Math.random() * 1000); }
+  while (stamps.some((st) => Number(st.id) === id));
+  return id;
+}
+// Choose the available stamp position furthest from existing stamps, rather than
+// cycling back to the same handful of coordinates and stacking stamps exactly.
+function nextStampPosition(stamps, layer, bounds, preferred = { x: 72, y: 66 }) {
+  const rect = layer.getBoundingClientRect();
+  const xs = [16, 50, 84], ys = bounds.ySlots;
+  const candidates = [];
+  candidates.push(preferred);
+  ys.forEach((y) => xs.forEach((x) => candidates.push({ x, y })));
+  if (!stamps.length) return { x: preferred.x, y: preferred.y };
+  let best = candidates[0], bestScore = -1;
+  for (const candidate of candidates) {
+    const score = stamps.reduce((min, st) => {
+      const dx = (candidate.x - Number(st.x ?? 50)) * rect.width / 100;
+      const dy = (candidate.y - Number(st.y ?? 50)) * rect.height / 100;
+      return Math.min(min, Math.hypot(dx, dy));
+    }, Infinity);
+    if (score > bestScore) { bestScore = score; best = candidate; }
+  }
+  return { x: best.x, y: best.y };
+}
 
 function updateInspectorUI() {
   const st = findStamp(selectedStampId);
@@ -2851,6 +2879,7 @@ function stampNodeHtml(item, selId = selectedStampId) {
   const label = stop ? stop.label : String(item.city).toUpperCase();
   const { ink, shape } = parseStyle(item.style);
   const crown = shape === "crown";
+  const crownCitySize = Math.min(15, Math.max(8.5, 150 / Math.max(1, String(label).length)));
   return `
     <div class="visa-stamp-node ${item.id === selId ? "selected" : ""}" data-stamp-id="${Number(item.id)}"
          style="left:${item.x ?? 50}%; top:${item.y ?? 50}%; transform:${nodeTransform(item)};">
@@ -2859,7 +2888,7 @@ function stampNodeHtml(item, selId = selectedStampId) {
           ${crown ? `<img class="crown-frame" src="${crownSrc(ink)}" alt="">` : ""}
           <div class="visa-stamp-inner">
             ${crown ? "" : `<div class="visa-country ${String(label).toUpperCase() === "SINGAPORE" ? "singapore-country" : ""}">${escapeHtml(country)}</div><div class="visa-dotted"></div>`}
-            <div class="visa-city ${String(label).toUpperCase() === "SINGAPORE" ? "singapore-label" : ""}">${escapeHtml(label)}</div>
+            <div class="visa-city ${String(label).toUpperCase() === "SINGAPORE" ? "singapore-label" : ""}" ${crown ? `style="font-size:${crownCitySize}px"` : ""}>${escapeHtml(label)}</div>
             ${crown ? "" : `<div class="visa-dotted"></div>`}
             <div class="visa-tour">${crown ? "XX : COSMOS" : "✦ XX : COSMOS TOUR ✦"}</div>
           </div>
@@ -2928,9 +2957,9 @@ function bindStampGestures(layer, api) {
     e.preventDefault(); e.stopPropagation();
     const id = Number(del.dataset.delId);
     if (typeof api.remove === "function") api.remove(id);
-  });
+  }, true);
   layer.addEventListener("pointerdown", (e) => {
-    if (e.target.closest(".stamp-node-delete")) return;
+    if (e.target.closest(".stamp-node-delete")) { e.stopPropagation(); return; }
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     try { layer.setPointerCapture(e.pointerId); } catch (_) {}
     if (ptrs.size === 2 && api.getSelected() != null) { e.preventDefault(); startPinch(); return; }
@@ -3664,11 +3693,12 @@ async function initPolaroid() {
   $("#polyShape").addEventListener("change", () => { if ($("#polyShape").value === "crown") $("#polyInk").value = "yellow"; });
   $("#polyAddStamp").addEventListener("click", () => {
     const n = poly.stamps.length;
+    const slot = nextStampPosition(poly.stamps, $("#polyStamps"), { ySlots: [14, 40, 66] }, { x: 72, y: 66 });
     const st = {
-      id: Date.now() + Math.floor(Math.random() * 1000),
+      id: uniqueStampId(poly.stamps),
       city: $("#polyCity").value, date: $("#polyDate").value, style: `${$("#polyInk").value}-${$("#polyShape").value}`,
-      x: clamp(72 - (n % 3) * 18 + (Math.random() - 0.5) * 6, 10, 90), y: clamp(66 - (n % 2) * 26 + (Math.random() - 0.5) * 6, 10, 90),
-      scale: 0.6, rotate: [-9, 7, -4][n % 3]
+      x: slot.x, y: slot.y,
+      scale: 0.6, rotate: [-9, 7, -4, 5, -6, 3][n % 6]
     };
     poly.stamps.push(st);
     polySel = st.id;
@@ -4138,13 +4168,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const dateVal = $("#showDate").value;
     if (!dateVal) return;
     const page = getCurrentPage();
-    const slots = [{ x: 28, y: 30, r: -7 }, { x: 72, y: 30, r: 6 }, { x: 30, y: 72, r: 5 }, { x: 70, y: 70, r: -5 }];
-    const slot = slots[page.stamps.length % slots.length];
+    const slot = nextStampPosition(page.stamps, $("#passportCanvas"), { ySlots: [18, 50, 82] }, { x: 28, y: 30 });
+    const rotations = [-7, 6, 5, -5, 3, -3];
     const st = {
-      id: Date.now() + Math.floor(Math.random() * 1000),
+      id: uniqueStampId(page.stamps),
       city: $("#city").value, date: dateVal, style: `${$("#stampInk").value}-${$("#stampShape").value}`,
-      x: clamp(slot.x + (Math.random() - 0.5) * 6, 15, 85), y: clamp(slot.y + (Math.random() - 0.5) * 6, 18, 82),
-      scale: 1, rotate: slot.r
+      x: slot.x, y: slot.y,
+      scale: 1, rotate: rotations[page.stamps.length % rotations.length]
     };
     page.stamps.push(st);
     selectedStampId = st.id;
