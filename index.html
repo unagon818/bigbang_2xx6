@@ -283,7 +283,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .visa-stamp-node.dragging{cursor:grabbing}
   .stamp-node-delete{display:none;position:absolute;right:-9px;top:-9px;z-index:30;width:23px;height:23px;border:1px solid #fff;border-radius:50%;background:#b4232d;color:#fff;font:700 16px/20px Arial,sans-serif;padding:0;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.35)}
   .visa-stamp-node.selected .stamp-node-delete{display:block}
-  .visa-stamp-node.selected{border:0;background:transparent;z-index:20}.visa-stamp-node.selected .visa-stamp-box.circle{outline:1.5px dashed rgba(110,110,115,.85);outline-offset:-6px}
+  .visa-stamp-node.selected{border:0;background:transparent;z-index:20}.visa-stamp-node.selected .visa-stamp-box.circle::after{content:"";position:absolute;inset:.5px;border:1px dashed rgba(110,110,115,.85);border-radius:50%;box-sizing:border-box;pointer-events:none}
   .visa-stamp-inner-rot{width:100%;display:flex;flex-direction:column;align-items:center}
   .visa-stamp-box{position:relative;width:100%;padding:10px 12px;border:2px solid rgba(185,28,28,.82);border-radius:50%;color:rgba(185,28,28,.9);text-align:center;background:radial-gradient(circle,rgba(185,28,28,.06) 0%,transparent 72%)}
   .visa-stamp-box.oct{border-radius:14px}
@@ -301,7 +301,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .visa-stamp-box.crown .visa-tour{font-size:7.5px;margin-top:2px}
   .visa-stamp-inner{border:1px dashed currentColor;border-radius:inherit;padding:7px 8px}
   .visa-country{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
-  .visa-city{font-family:var(--display);font-size:15px;font-weight:800;letter-spacing:.1em;line-height:1.15;margin:2px 0}
+  .visa-city{font-family:var(--display);font-size:15px;font-weight:800;letter-spacing:.1em;line-height:1.15;margin:2px 0}.visa-city.singapore-label{font-size:5.8px!important;letter-spacing:0!important;line-height:1!important;display:block;width:100%;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;overflow:hidden;text-overflow:clip}
   .visa-tour{font-family:var(--mono);font-size:8px;letter-spacing:.16em;opacity:.82}
   .visa-dotted{border-top:1px dotted currentColor;margin:4px auto;width:72%;opacity:.65}
   .visa-date{margin-top:5px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#2b2925;font-weight:600}
@@ -607,12 +607,18 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
 .countdown-unit b{display:block;font-family:var(--serif,Georgia,serif);font-size:clamp(29px,5vw,43px);line-height:1;color:#fff;font-weight:400;font-variant-numeric:tabular-nums}
 .countdown-unit span{display:block;font-size:8px;letter-spacing:.17em;color:#888;margin-top:8px}
 .countdown-city-label{font-size:9px;letter-spacing:.2em;color:#888;text-align:center;margin:30px 0 0}
-.countdown-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:13px 0 4px;position:relative}
-.countdown-tab{flex:0 0 auto;border:1px solid #555;background:transparent;color:#ddd;padding:9px 16px;border-radius:99px;font-size:10px;letter-spacing:.1em;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
-.countdown-tab.active{background:#eee;color:#111;border-color:#eee}
-.countdown-tab:hover{border-color:#fff}.countdown-tab[draggable="true"]{cursor:grab}.countdown-tab.dragging{opacity:.4}.countdown-tab.drag-over{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.22)}
+.countdown-tabs{display:flex;justify-content:flex-start;gap:8px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:13px 2px 8px;position:relative;max-width:100%;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+ .countdown-tab-item{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;position:relative;transition:transform .18s ease}
+.countdown-tab{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;border:1px solid #555;background:transparent;color:#ddd;padding:9px 14px 9px 10px;border-radius:99px;font-size:10px;letter-spacing:.1em;cursor:grab;white-space:nowrap;transition:background .18s,color .18s,border-color .18s,transform .18s,box-shadow .18s;user-select:none;-webkit-user-select:none;touch-action:pan-x pan-y;position:relative;min-height:42px}
+.countdown-tab-grip{display:inline-flex;align-items:center;justify-content:center;width:34px;height:38px;margin:-4px 0 -4px -4px;border-radius:50%;color:#999;font-size:20px;line-height:1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;flex:0 0 34px;pointer-events:auto}
+.countdown-tab-label{pointer-events:none}
+.countdown-tab.active{background:#eee;color:#111;border-color:#eee}.countdown-tab.active .countdown-tab-grip{color:#555}
+.countdown-tab:hover{border-color:#fff}.countdown-tab-item.dragging{opacity:.9;transform:scale(1.045);z-index:3}.countdown-tab-item.dragging .countdown-tab{cursor:grabbing;border-color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35)}.countdown-tabs.is-dragging{scroll-behavior:auto;cursor:grabbing;user-select:none;-webkit-user-select:none}
+.countdown-tab-remove{width:25px;height:25px;flex:0 0 25px;border:1px solid rgba(220,100,100,.65);border-radius:50%;background:#2a1719;color:#ffb4b4;font:700 17px/21px Arial,sans-serif;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 5px rgba(0,0,0,.25)}.countdown-tab-remove:hover{background:#b4232d;color:#fff;border-color:#fff}
+.countdown-delete-show.is-active{color:#fff;border-bottom:1px solid #b9a0a0}
+
 .countdown-empty{position:relative;border:1px dashed #444;padding:28px 16px;text-align:center;color:#999;font-size:12px}
-@media(max-width:620px){.countdown-panel{padding:22px 15px}.countdown-setup-row{grid-template-columns:1fr}.countdown-numbers{gap:clamp(18px,7vw,34px);margin-top:24px}.countdown-unit{min-width:45px}.countdown-tabs{gap:7px}.countdown-tab{padding:9px 13px}}
+@media(max-width:620px){.countdown-panel{padding:22px 15px}.countdown-setup-row{grid-template-columns:1fr}.countdown-numbers{gap:clamp(18px,7vw,34px);margin-top:24px}.countdown-unit{min-width:45px}.countdown-tabs{gap:8px;justify-content:flex-start;padding:13px 3px 10px;scrollbar-width:none}.countdown-tab{padding:10px 13px 10px 9px;min-height:46px}.countdown-tab-grip{width:38px;height:40px;flex-basis:38px;font-size:22px}.countdown-tab-remove{width:30px;height:30px;flex-basis:30px;font-size:19px}}
 
 </style>
 </head>
@@ -1241,7 +1247,7 @@ const i18n = {
     inspectorTip: "拖曳 ↻ 旋轉（Shift 以 15° 吸附）· 拖曳右下角縮放 · 手機：雙指縮放＋旋轉",
     btnResetTransform: "重設", lblStampScale: "縮放比例", lblStampRotate: "旋轉角度",
     secSetlistHint: "點 ▶ 試聽 30 秒 · YouTube / Spotify 聽完整版",
-    btnPlayAll: "▶ 依序試聽", setAll: "全部曲目", setGroup: "團體舞台", setSolo: "SOLO / 小分隊", setEncore: "安可曲目", setJapanEncore: "東京場",
+    btnPlayAll: "▶ 依序試聽", setAll: "全部曲目", setGroup: "團體舞台", setSolo: "SOLO / 小分隊", setEncore: "安可曲目", setJapanEncore: "日本公演",
     phSearch: "搜尋歌曲或歌手…",
     setlistNotice: "曲目整理自 2026.08.21 高陽首場歌單；安可分段與各城市曲目可能依現場調整。試聽音源為 Apple Music / Deezer 提供的 30 秒片段（需連網）；完整版請點 YouTube 或 Spotify。",
     npPreview: "30 秒試聽 · Apple Music ↗", npMode: "依序", npLoading: "載入試聽中…",
@@ -1320,7 +1326,7 @@ const i18n = {
     inspectorTip: "Drag ↻ to rotate (Shift snaps 15°) · drag the corner to resize · phone: pinch to scale + rotate",
     btnResetTransform: "RESET", lblStampScale: "SCALE", lblStampRotate: "ROTATE",
     secSetlistHint: "Tap ▶ for a 30-sec preview · YouTube / Spotify for the full song",
-    btnPlayAll: "▶ PLAY ALL", setAll: "ALL", setGroup: "GROUP", setSolo: "SOLO / UNIT", setEncore: "ENCORE", setJapanEncore: "JAPAN SHOWS",
+    btnPlayAll: "▶ PLAY ALL", setAll: "ALL", setGroup: "GROUP", setSolo: "SOLO / UNIT", setEncore: "ENCORE", setJapanEncore: "JAPAN SHOW",
     phSearch: "Search song or artist…",
     setlistNotice: "Setlist from the opening night in Goyang (2026.08.21); encore grouping and songs may vary by city. Previews are 30-second clips from Apple Music / Deezer (internet required); use YouTube or Spotify for the full song.",
     npPreview: "30-sec preview · Apple Music ↗", npMode: "PLAY ALL", npLoading: "Loading preview…",
@@ -1397,7 +1403,7 @@ const i18n = {
     inspectorTip: "↻ 드래그로 회전(Shift: 15° 단위) · 오른쪽 아래 모서리 드래그로 크기 조절 · 휴대폰: 두 손가락으로 확대+회전",
     btnResetTransform: "초기화", lblStampScale: "크기", lblStampRotate: "회전 각도",
     secSetlistHint: "▶ 눌러 30초 미리듣기 · 전곡은 YouTube / Spotify에서",
-    btnPlayAll: "▶ 전체 미리듣기", setAll: "전체 곡", setGroup: "그룹 무대", setSolo: "솔로 / 유닛", setEncore: "앙코르", setJapanEncore: "도쿄 공연",
+    btnPlayAll: "▶ 전체 미리듣기", setAll: "전체 곡", setGroup: "그룹 무대", setSolo: "솔로 / 유닛", setEncore: "앙코르", setJapanEncore: "일본 공연",
     phSearch: "곡명 또는 아티스트 검색…",
     setlistNotice: "세트리스트는 2026.08.21 고양 첫 공연 기준입니다. 앙코르 구성과 도시별 곡은 현장에 따라 달라질 수 있어요. 미리듣기는 Apple Music / Deezer의 30초 음원이며(인터넷 연결 필요), 전곡은 YouTube 또는 Spotify에서 들어 주세요.",
     npMode: "전체 재생", npLoading: "미리듣기 불러오는 중…",
@@ -1473,7 +1479,7 @@ const i18n = {
     inspectorTip: "↻ をドラッグで回転（Shift で 15° 単位）· 右下をドラッグでサイズ変更 · スマホ：2本指で拡大＋回転",
     btnResetTransform: "リセット", lblStampScale: "サイズ", lblStampRotate: "回転角度",
     secSetlistHint: "▶ で30秒試聴 · フル再生は YouTube / Spotify で",
-    btnPlayAll: "▶ 順番に試聴", setAll: "全曲", setGroup: "グループステージ", setSolo: "ソロ / ユニット", setEncore: "アンコール", setJapanEncore: "東京公演",
+    btnPlayAll: "▶ 順番に試聴", setAll: "全曲", setGroup: "グループステージ", setSolo: "ソロ / ユニット", setEncore: "アンコール", setJapanEncore: "日本公演",
     phSearch: "曲名・アーティストで検索…",
     setlistNotice: "セットリストは 2026.08.21 高陽（コヤン）初日公演のものです。アンコール構成や都市ごとの曲目は変わる場合があります。試聴は Apple Music / Deezer の30秒音源です（インターネット接続が必要）。フル再生は YouTube または Spotify をご利用ください。",
     npMode: "連続再生", npLoading: "試聴を読み込み中…",
@@ -1567,7 +1573,7 @@ const setlist2026 = [
   { no: 16, title: "RINGA LINGA (링가 링가)", artist: "TAEYANG", category: "SOLO", tag: "TAEYANG SOLO" },
   { no: 17, title: "LIVE FAST DIE SLOW", artist: "TAEYANG", category: "SOLO", tag: "TAEYANG SOLO" },
   { no: 18, title: "POWER", artist: "G-DRAGON", category: "SOLO", tag: "G-DRAGON SOLO" },
-  { no: 19, title: "GOOD BOY", artist: "GD X TAEYANG", category: "SOLO", tag: "UNIT STAGE" },
+  { no: 19, title: "GOOD BOY", artist: "GD X TAEYANG", category: "SOLO", tag: "SEOUL SHOW · UNIT STAGE" },
   { no: 20, title: "CRAYON (크레용)", artist: "G-DRAGON", category: "SOLO", tag: "G-DRAGON SOLO" },
   { no: 21, title: "CROOKED (삐딱하게)", artist: "G-DRAGON", category: "SOLO", tag: "G-DRAGON SOLO" },
   { no: 22, title: "BANG BANG BANG (뱅뱅뱅)", artist: "BIGBANG", category: "GROUP", tag: "ACT IV · CLIMAX" },
@@ -1580,11 +1586,12 @@ const setlist2026 = [
   { no: 29, title: "SUNSET GLOW (붉은 노을)", artist: "BIGBANG", category: "ENCORE", tag: "ENCORE" },
   { no: 30, title: "LAST FAREWELL (마지막 인사)", artist: "BIGBANG", category: "ENCORE", tag: "ENCORE" },
   { no: 31, title: "FEELING", artist: "BIGBANG", category: "ENCORE", tag: "ENCORE" },
-  { no: 32, title: "STILL LIFE (봄여름가을겨울)", artist: "BIGBANG", category: "ENCORE", tag: "FINALE" },
-  { no: 33, title: "GiiiRIP", artist: "BIGBANG", category: "JP_ENCORE", tag: "JAPAN SHOW" },
-  { no: 34, title: "声をきかせて", artist: "BIGBANG", category: "JP_ENCORE", tag: "JAPAN SHOW" },
-  { no: 35, title: "GARAGARA GO!!", artist: "BIGBANG", category: "JP_ENCORE", tag: "JAPAN SHOW" },
-  { no: 36, title: "LAST DANCE", artist: "BIGBANG", category: "JP_ENCORE", tag: "TOKYO SHOW" }
+  { no: 32, title: "UNTIL WHENEVER", artist: "BIGBANG", category: "ENCORE", tag: "SEOUL SHOW" },
+  { no: 33, title: "STILL LIFE (봄여름가을겨울)", artist: "BIGBANG", category: "ENCORE", tag: "FINALE" },
+  { no: 34, title: "GiiiRIP", artist: "BIGBANG", category: "JP_ENCORE", tag: "JAPAN SHOW" },
+  { no: 35, title: "声をきかせて", artist: "BIGBANG", category: "JP_ENCORE", tag: "JAPAN SHOW" },
+  { no: 36, title: "GARAGARA GO!!", artist: "BIGBANG", category: "JP_ENCORE", tag: "JAPAN SHOW" },
+  { no: 37, title: "LAST DANCE", artist: "BIGBANG", category: "JP_ENCORE", tag: "TOKYO SHOW" }
 ];
 
 /* Preview lookup: [artist group, search query, accepted title spellings]. Titles are compared without
@@ -1597,7 +1604,7 @@ const ARTISTS = {
   GT: ["gdxtaeyang", "gdtaeyang", "gdragon", "taeyang"]
 };
 const MATCH = {
-  1: ["BB", "BIGBANG FANTASTIC BABY from ALIVE Korean album", ["fantastic baby"]],
+  1: ["BB", "BIGBANG Fantastic Baby Japanese version", ["fantastic baby"]],
   2: ["BB", "BIGBANG Hands Up", ["hands up"]],
   3: ["BB", "BIGBANG Tonight", ["tonight"]],
   4: ["BB", "BIGBANG Blue", ["blue"]],
@@ -1628,12 +1635,14 @@ const MATCH = {
   29: ["BB", "BIGBANG Sunset Glow", ["sunset glow", "붉은 노을"]],
   30: ["BB", "BIGBANG Last Farewell", ["last farewell", "마지막 인사"]],
   31: ["BB", "BIGBANG Feeling", ["feeling"]],
-  32: ["BB", "BIGBANG Still Life", ["still life", "봄여름가을겨울"]],
-  33: ["BB", "BIGBANG GiiiRIP", ["giiirip"]]
+  33: ["BB", "BIGBANG Still Life", ["still life", "봄여름가을겨울"]],
+  34: ["BB", "BIGBANG GiiiRIP", ["giiirip"]],
+  32: ["BB", "BIGBANG Until Whenever", ["until whenever"]],
+  37: ["BB", "BIGBANG LAST DANCE Japanese version", ["last dance"]]
 };
 
 const STORAGE_KEY = "bigbang_2026_vip_cosmos_v6";
-const PREVIEW_KEY = "bigbang_2026_previews_v3";   // v1 could hold false "not found" entries after network failures
+const PREVIEW_KEY = "bigbang_2026_previews_v6";   // v1 could hold false "not found" entries after network failures
 const MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
 const WEEKDAYS = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
 const LIBS = {
@@ -2834,7 +2843,7 @@ function stampNodeHtml(item, selId = selectedStampId) {
           ${crown ? `<img class="crown-frame" src="${crownSrc(ink)}" alt="">` : ""}
           <div class="visa-stamp-inner">
             ${crown ? "" : `<div class="visa-country">${escapeHtml(country)}</div><div class="visa-dotted"></div>`}
-            <div class="visa-city">${escapeHtml(label)}</div>
+            <div class="visa-city ${String(label).toUpperCase() === "SINGAPORE" ? "singapore-label" : ""}">${escapeHtml(label)}</div>
             ${crown ? "" : `<div class="visa-dotted"></div>`}
             <div class="visa-tour">${crown ? "XX : COSMOS" : "✦ XX : COSMOS TOUR ✦"}</div>
           </div>
@@ -3006,7 +3015,7 @@ try { previewCache = JSON.parse(localStorage.getItem(PREVIEW_KEY) || "{}"); } ca
 const savePreviewCache = () => { try { localStorage.setItem(PREVIEW_KEY, JSON.stringify(previewCache)); } catch (e) {} };
 
 const norm = (s) => String(s || "").toLowerCase().normalize("NFKC").replace(/[^a-z0-9가-힣]/g, "");
-const baseTitle = (s) => norm(String(s || "").replace(/\s*[\(\[\{（【].*?[\)\]\}）】]/g, "").split(" - ")[0]);
+const baseTitle = (s) => norm(String(s || "").replace(/\s*[-–—]\s*(?:japanese|jp|korean|kr)\s*(?:ver(?:sion)?)?\.?-?$/i, "").replace(/\s*[\(\[\{（【].*?[\)\]\}）】]/g, "").split(" - ")[0]);
 
 function jsonp(url) {
   return new Promise((resolve, reject) => {
@@ -3024,23 +3033,24 @@ function pickBest(results, no) {
   const [akey, , titles] = MATCH[no];
   const okArtists = ARTISTS[akey];
   const toks = titles.map(norm);
-  const bad = /(live|inst|remix|acoustic|karaoke|mr|demo|edit|japanesever|jpver|kor|ver\b)/;
+  const bad = /(live|inst|remix|acoustic|karaoke|mr|demo|edit|kor|koreanver)/;
   let best = null, bestScore = Infinity;
   (results || []).forEach((r) => {
     if (!r.previewUrl || r.kind !== "song") return;
     const an = norm(r.artistName);
     if (!okArtists.some((a) => an.includes(a))) return;
     const b = baseTitle(r.trackName);
-    if (!toks.includes(b)) return;
+    if (!toks.some(token => b === token || b.startsWith(token))) return;
     let score = 0;
     if (bad.test(norm(r.trackName))) score += 3;
+    if ((no === 1 || no === 37) && /japanesever|jpver/.test(norm(r.trackName))) score -= 5;
     if (/live/i.test(r.collectionName || "")) score += 1;
     if (an === okArtists[0]) score -= 1;
     if (score < bestScore) { bestScore = score; best = r; }
   });
   return best;
 }
-/* Sources, in order: Apple (US) → Deezer → Apple (KR) → Apple (JP).
+/* Sources: Japanese-version searches try Apple (JP) first; other tracks try Apple (US) → Deezer → Apple (KR) → Apple (JP).
    Apple preview URLs are stable and cached; Deezer preview URLs are signed and expire,
    so only the Deezer track id is cached and a fresh preview link is fetched on each play.
    "Not found" is cached only when every source answered — a network failure never poisons the cache. */
@@ -3070,8 +3080,8 @@ async function resolvePreview(no) {
     try { const fresh = await deezerFresh(c.id); if (fresh) return fresh; } catch (e) { /* fall through to a new search */ }
   }
   if (c && c.none && Date.now() - c.ts < 864e5) return null;
-  const sources = no === 1
-    ? [() => appleSearch(no, "KR"), () => appleSearch(no, "US"), () => deezerSearch(no), () => appleSearch(no, "JP")]
+  const sources = (no === 1 || no === 37)
+    ? [() => appleSearch(no, "JP"), () => appleSearch(no, "US"), () => deezerSearch(no), () => appleSearch(no, "KR")]
     : [() => appleSearch(no, "US"), () => deezerSearch(no), () => appleSearch(no, "KR"), () => appleSearch(no, "JP")];
   let failures = 0;
   for (const run of sources) {
@@ -3108,7 +3118,11 @@ async function playTrack(no) {
   if (nowNo !== no) return;               // user moved on while loading
   if (!info) {
     refreshRows();
-    showToast(offline ? t("toastOffline") : t("toastNoPreview"), 3600);
+    const officialFallback = { 1: "https://www.youtube.com/watch?v=Nnu3SifvFHg", 36: "https://www.youtube.com/watch?v=HaOz1PhGXhs" };
+    if (!offline && officialFallback[no]) {
+      window.open(officialFallback[no], "_blank", "noopener,noreferrer");
+      showToast("30 秒試聽暫不可用，已開啟 BIGBANG 官方音源。", 3600);
+    } else showToast(offline ? t("toastOffline") : t("toastNoPreview"), 3600);
     if (offline) { playAll = false; nowNo = null; updateNowPlayingBar(); return; }
     if (playAll) return nextTrack();
     nowNo = null; updateNowPlayingBar(); return;
@@ -3215,12 +3229,15 @@ function filteredSetlist() {
 function renderSetlist() {
   $("#setlistGrid").innerHTML = filteredSetlist().map((item) => {
     const q = `${item.artist.replace(/\s*\(.*\)/, "")} ${item.title.replace(/\s*\(.*\)/, "")}`;
-    const yt = `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+    const officialYouTube = { 36: "https://www.youtube.com/watch?v=HaOz1PhGXhs" };
+    const ytQuery = item.no === 1 || item.no === 37 ? `${q} Japanese version official` : q;
+    const yt = officialYouTube[item.no] || `https://www.youtube.com/results?search_query=${encodeURIComponent(ytQuery)}`;
     const sp = `https://open.spotify.com/search/${encodeURIComponent(q)}`;
+    const hasPreview = !!MATCH[item.no];
     return `
       <div class="track-row" data-no="${item.no}">
         <div class="track-left">
-          <button type="button" class="track-play" aria-label="Preview ${escapeHtml(item.title)}">▶</button>
+          <button type="button" class="track-play ${hasPreview ? "" : "na"}" ${hasPreview ? "" : "disabled"} aria-label="${hasPreview ? "Preview" : "No audio preview"} ${escapeHtml(item.title)}">▶</button>
           <span class="track-num">${pad2(item.no)}</span>
           <div class="track-meta">
             <div class="track-title">${escapeHtml(item.title)}</div>
@@ -3733,6 +3750,7 @@ let activeCountdownKey = null;
 let countdownTimer = null;
 let countdownSetupRows = [{ city: "", date: "" }];
 let countdownEditingShows = false;
+let countdownDeleteMode = false;
 function countdownShowKey(city, date) { return `${city}|${date}`; }
 function getUpcomingCities() {
   const today = todayISO();
@@ -3780,10 +3798,10 @@ function countdownDateLabel(date) {
 }
 function countdownUiText(key) {
   const copy = {
-    zh:{chooseCity:"選擇城市", chooseDate:"選擇演唱會日期", cityFirst:"請先選擇城市", addCity:"＋ 新增另一場", confirm:"確認我的場次", addShow:"＋ 新增場次", deleteShow:"− 刪除場次", backCountdown:"← 返回倒數日", removeRow:"刪除", selectAtLeast:"請至少選擇一個城市及演唱會日期。", cityAria:"選擇城市", dateAria:"選擇演唱會日期"},
-    en:{chooseCity:"SELECT CITY", chooseDate:"SELECT CONCERT DATE", cityFirst:"SELECT CITY FIRST", addCity:"＋ ADD ANOTHER CITY", confirm:"CONFIRM MY SHOWS", addShow:"＋ ADD ANOTHER SHOW", deleteShow:"− DELETE SHOW", backCountdown:"← BACK TO COUNTDOWN", removeRow:"REMOVE", selectAtLeast:"Please select at least one city and concert date.", cityAria:"Select city", dateAria:"Select concert date"},
-    ko:{chooseCity:"도시 선택", chooseDate:"공연 날짜 선택", cityFirst:"먼저 도시를 선택하세요", addCity:"＋ 다른 공연 추가", confirm:"선택한 공연 확인", addShow:"＋ 공연 추가", deleteShow:"− 공연 삭제", backCountdown:"← 카운트다운으로 돌아가기", removeRow:"삭제", selectAtLeast:"도시와 공연 날짜를 하나 이상 선택하세요.", cityAria:"도시 선택", dateAria:"공연 날짜 선택"},
-    ja:{chooseCity:"都市を選択", chooseDate:"公演日を選択", cityFirst:"先に都市を選択", addCity:"＋ 別の公演を追加", confirm:"選択した公演を確定", addShow:"＋ 公演を追加", deleteShow:"− 公演を削除", backCountdown:"← カウントダウンに戻る", removeRow:"削除", selectAtLeast:"都市と公演日を1つ以上選択してください。", cityAria:"都市を選択", dateAria:"公演日を選択"}
+    zh:{chooseCity:"選擇城市", chooseDate:"選擇演唱會日期", cityFirst:"請先選擇城市", addCity:"＋ 新增另一場", confirm:"確認我的場次", addShow:"＋ 新增場次", deleteShow:"− 刪除場次", finishDelete:"完成", backCountdown:"← 返回倒數日", removeRow:"刪除", selectAtLeast:"請至少選擇一個城市及演唱會日期。", cityAria:"選擇城市", dateAria:"選擇演唱會日期"},
+    en:{chooseCity:"SELECT CITY", chooseDate:"SELECT CONCERT DATE", cityFirst:"SELECT CITY FIRST", addCity:"＋ ADD ANOTHER CITY", confirm:"CONFIRM MY SHOWS", addShow:"＋ ADD ANOTHER SHOW", deleteShow:"− DELETE SHOW", finishDelete:"DONE", backCountdown:"← BACK TO COUNTDOWN", removeRow:"REMOVE", selectAtLeast:"Please select at least one city and concert date.", cityAria:"Select city", dateAria:"Select concert date"},
+    ko:{chooseCity:"도시 선택", chooseDate:"공연 날짜 선택", cityFirst:"먼저 도시를 선택하세요", addCity:"＋ 다른 공연 추가", confirm:"선택한 공연 확인", addShow:"＋ 공연 추가", deleteShow:"− 공연 삭제", finishDelete:"완료", backCountdown:"← 카운트다운으로 돌아가기", removeRow:"삭제", selectAtLeast:"도시와 공연 날짜를 하나 이상 선택하세요.", cityAria:"도시 선택", dateAria:"공연 날짜 선택"},
+    ja:{chooseCity:"都市を選択", chooseDate:"公演日を選択", cityFirst:"先に都市を選択", addCity:"＋ 別の公演を追加", confirm:"選択した公演を確定", addShow:"＋ 公演を追加", deleteShow:"− 公演を削除", finishDelete:"完了", backCountdown:"← カウントダウンに戻る", removeRow:"削除", selectAtLeast:"都市と公演日を1つ以上選択してください。", cityAria:"都市を選択", dateAria:"公演日を選択"}
   };
   return (copy[currentLang] || copy.en)[key];
 }
@@ -3829,8 +3847,11 @@ function renderCountdown() {
   if (!tabs || !content || countdownEditingShows) return;
   const addShowBtn = $("#countdownAddShowBtn");
   if (addShowBtn) addShowBtn.textContent = countdownUiText("addShow");
+  const reorderHint = {zh:"點選場次切換倒數 · 長按左側握把拖曳排序",en:"TAP TO SWITCH · HOLD THE GRIP TO REORDER",ko:"공연을 눌러 전환 · 왼쪽 핸들을 길게 눌러 순서 변경",ja:"タップで切替 · 左のハンドルを長押しして並べ替え"};
+  const countdownHint = $("#countdownLive .countdown-desc");
+  if (countdownHint) countdownHint.textContent = reorderHint[currentLang] || reorderHint.en;
   const deleteShowBtn = $("#countdownDeleteShowBtn");
-  if (deleteShowBtn) deleteShowBtn.textContent = countdownUiText("deleteShow");
+  if (deleteShowBtn) { deleteShowBtn.textContent = countdownDeleteMode ? countdownUiText("finishDelete") : countdownUiText("deleteShow"); deleteShowBtn.classList.toggle("is-active", countdownDeleteMode); deleteShowBtn.setAttribute("aria-pressed", String(countdownDeleteMode)); }
   myCountdownShows = myCountdownShows.filter(key => {
     const show = getCountdownShow(key);
     return show && show.date >= todayISO();
@@ -3858,7 +3879,12 @@ function renderCountdown() {
     if (!show || seenCities.has(show.city)) return false;
     seenCities.add(show.city); return true;
   });
-  tabs.innerHTML = cityShows.map(show => `<button type="button" class="countdown-tab ${show.key === activeCountdownKey ? "active" : ""}" data-countdown-key="${escapeHtml(show.key)}" draggable="true" aria-pressed="${show.key === activeCountdownKey}">${escapeHtml(countdownCityLabel(show))}</button>`).join("");
+  const tabSignature = JSON.stringify([cityShows.map(show => [show.key, countdownCityLabel(show)]), activeCountdownKey, countdownDeleteMode, currentLang]);
+  // Do not rebuild tab nodes every second: that interrupts pointer/touch dragging mid-gesture.
+  if (tabs.dataset.renderSignature !== tabSignature) {
+    tabs.innerHTML = cityShows.map(show => `<div class="countdown-tab-item" data-countdown-key="${escapeHtml(show.key)}"><button type="button" class="countdown-tab ${show.key === activeCountdownKey ? "active" : ""}" aria-pressed="${show.key === activeCountdownKey}" title="Press and drag to reorder"><span class="countdown-tab-grip" aria-hidden="true">⠿</span><span class="countdown-tab-label">${escapeHtml(countdownCityLabel(show))}</span></button>${countdownDeleteMode ? `<button type="button" class="countdown-tab-remove" data-remove-countdown-key="${escapeHtml(show.key)}" aria-label="${countdownUiText("removeRow")}">×</button>` : ""}</div>`).join("");
+    tabs.dataset.renderSignature = tabSignature;
+  }
   $("#countdownSetup").hidden = true;
   $("#countdownLive").hidden = false;
   saveCountdownShows();
@@ -3911,6 +3937,7 @@ function initCountdown() {
     }
   });
   $("#countdownAddShowBtn")?.addEventListener("click", () => {
+    countdownDeleteMode = false;
     countdownEditingShows = true;
     // Start with one clean row; existing saved shows remain untouched until confirmation.
     countdownSetupRows = [{ city: "", date: "" }];
@@ -3920,19 +3947,13 @@ function initCountdown() {
   });
   $("#countdownReturnBtn")?.addEventListener("click", () => {
     if (!myCountdownShows.length) return;
+    countdownDeleteMode = false;
     countdownEditingShows = false;
     renderCountdown();
   });
   $("#countdownDeleteShowBtn")?.addEventListener("click", () => {
-    if (!activeCountdownKey || !myCountdownShows.includes(activeCountdownKey)) return;
-    myCountdownShows = myCountdownShows.filter(key => key !== activeCountdownKey);
-    saveCountdownShows();
-    if (!myCountdownShows.length) {
-      countdownEditingShows = false;
-      showCountdownSetup();
-      return;
-    }
-    activeCountdownKey = myCountdownShows[0];
+    if (!myCountdownShows.length) return;
+    countdownDeleteMode = !countdownDeleteMode;
     renderCountdown();
   });
   $("#countdownAddCityBtn")?.addEventListener("click", () => {
@@ -3958,43 +3979,102 @@ function initCountdown() {
     renderCountdown();
   });
   const countdownTabs = $("#countdownTabs");
-  let draggedCountdownKey = null;
-  countdownTabs?.addEventListener("dragstart", event => {
-    const button = event.target.closest("[data-countdown-key]");
-    if (!button) return;
-    draggedCountdownKey = button.dataset.countdownKey;
-    button.classList.add("dragging");
-    event.dataTransfer.effectAllowed = "move";
-    event.dataTransfer.setData("text/plain", draggedCountdownKey);
+  let tabDrag = null, suppressCountdownClick = false;
+  const cancelCountdownPress = () => {
+    if (tabDrag && tabDrag.pressTimer) clearTimeout(tabDrag.pressTimer);
+    tabDrag = null;
+  };
+  const startCountdownDrag = (event) => {
+    if (!tabDrag || tabDrag.started) return;
+    tabDrag.started = true;
+    tabDrag.item.classList.add("dragging");
+    countdownTabs.classList.add("is-dragging");
+    try { tabDrag.tab.setPointerCapture(event.pointerId); } catch (_) {}
+  };
+  const finishCountdownDrag = (commit) => {
+    if (!tabDrag) return;
+    const item = tabDrag.item;
+    if (tabDrag.pressTimer) clearTimeout(tabDrag.pressTimer);
+    if (tabDrag.started && commit) {
+      myCountdownShows = Array.from(countdownTabs.querySelectorAll(".countdown-tab-item[data-countdown-key]"), el => el.dataset.countdownKey);
+      activeCountdownKey = item.dataset.countdownKey;
+      saveCountdownShows();
+      suppressCountdownClick = true;
+      setTimeout(() => { suppressCountdownClick = false; }, 0);
+    }
+    item.classList.remove("dragging");
+    countdownTabs.classList.remove("is-dragging");
+    const didDrag = tabDrag.started;
+    tabDrag = null;
+    if (didDrag) {
+      if (!commit) countdownTabs.dataset.renderSignature = "";
+      renderCountdown();
+    }
+  };
+  countdownTabs?.addEventListener("pointerdown", event => {
+    const tab = event.target.closest(".countdown-tab");
+    if (!tab || event.target.closest(".countdown-tab-remove") || (event.pointerType === "mouse" && event.button !== 0)) return;
+    // On touch screens, use the enlarged grip for dragging; the label area remains free for horizontal scrolling.
+    if ((event.pointerType === "touch" || event.pointerType === "pen") && !event.target.closest(".countdown-tab-grip")) return;
+    const item = tab.closest(".countdown-tab-item");
+    if (!item) return;
+    tabDrag = { item, tab, pointerId: event.pointerId, x: event.clientX, y: event.clientY, started: false, pointerType: event.pointerType, pressTimer: null };
+    if (event.pointerType === "touch" || event.pointerType === "pen") {
+      // Long-press to pick up a tab; moving first keeps normal vertical page scrolling natural.
+      tabDrag.pressTimer = setTimeout(() => {
+        if (tabDrag && tabDrag.pointerId === event.pointerId) startCountdownDrag(event);
+      }, 190);
+    }
   });
-  countdownTabs?.addEventListener("dragover", event => {
-    const target = event.target.closest("[data-countdown-key]");
-    if (!target || !draggedCountdownKey || target.dataset.countdownKey === draggedCountdownKey) return;
+  window.addEventListener("pointermove", event => {
+    if (!tabDrag || event.pointerId !== tabDrag.pointerId) return;
+    const dx = event.clientX - tabDrag.x, dy = event.clientY - tabDrag.y;
+    if (!tabDrag.started) {
+      if (tabDrag.pointerType === "mouse" && Math.hypot(dx, dy) > 4) startCountdownDrag(event);
+      else if ((tabDrag.pointerType === "touch" || tabDrag.pointerType === "pen") && Math.hypot(dx, dy) > 10) {
+        cancelCountdownPress();
+        return;
+      }
+      if (!tabDrag || !tabDrag.started) return;
+    }
     event.preventDefault();
-    $$("#countdownTabs .countdown-tab").forEach(tab => tab.classList.toggle("drag-over", tab === target));
-    event.dataTransfer.dropEffect = "move";
+    const targetItem = document.elementFromPoint(event.clientX, event.clientY)?.closest(".countdown-tab-item");
+    if (targetItem && targetItem !== tabDrag.item && targetItem.parentElement === countdownTabs) {
+      const rect = targetItem.getBoundingClientRect();
+      const insertAfter = event.clientX > rect.left + rect.width / 2;
+      countdownTabs.insertBefore(tabDrag.item, insertAfter ? targetItem.nextSibling : targetItem);
+    }
+    const rail = countdownTabs.getBoundingClientRect();
+    const edge = Math.min(52, Math.max(30, rail.width * .13));
+    if (event.clientX < rail.left + edge) countdownTabs.scrollLeft -= 12;
+    else if (event.clientX > rail.right - edge) countdownTabs.scrollLeft += 12;
+  }, { passive: false });
+  window.addEventListener("pointerup", event => {
+    if (!tabDrag || event.pointerId !== tabDrag.pointerId) return;
+    finishCountdownDrag(true);
   });
-  countdownTabs?.addEventListener("drop", event => {
-    const target = event.target.closest("[data-countdown-key]");
-    if (!target || !draggedCountdownKey) return;
-    event.preventDefault();
-    const from = myCountdownShows.indexOf(draggedCountdownKey);
-    const to = myCountdownShows.indexOf(target.dataset.countdownKey);
-    if (from < 0 || to < 0 || from === to) return;
-    const [movedKey] = myCountdownShows.splice(from, 1);
-    myCountdownShows.splice(to, 0, movedKey);
-    activeCountdownKey = movedKey;
-    saveCountdownShows();
-    renderCountdown();
+  window.addEventListener("pointercancel", event => {
+    if (tabDrag && event.pointerId === tabDrag.pointerId) finishCountdownDrag(false);
   });
-  countdownTabs?.addEventListener("dragend", () => {
-    draggedCountdownKey = null;
-    $$("#countdownTabs .countdown-tab").forEach(tab => tab.classList.remove("dragging", "drag-over"));
-  });
-  $("#countdownTabs")?.addEventListener("click", event => {
-    const button = event.target.closest("[data-countdown-key]");
-    if (!button) return;
-    activeCountdownKey = button.dataset.countdownKey;
+  countdownTabs?.addEventListener("click", event => {
+    const removeButton = event.target.closest("[data-remove-countdown-key]");
+    if (removeButton) {
+      const key = removeButton.dataset.removeCountdownKey;
+      myCountdownShows = myCountdownShows.filter(item => item !== key);
+      if (activeCountdownKey === key) activeCountdownKey = myCountdownShows[0] || null;
+      saveCountdownShows();
+      if (!myCountdownShows.length) {
+        countdownDeleteMode = false;
+        countdownEditingShows = false;
+        showCountdownSetup();
+      } else renderCountdown();
+      return;
+    }
+    if (suppressCountdownClick) { suppressCountdownClick = false; event.preventDefault(); return; }
+    const tab = event.target.closest(".countdown-tab");
+    const item = tab && tab.closest(".countdown-tab-item");
+    if (!item || countdownDeleteMode) return;
+    activeCountdownKey = item.dataset.countdownKey;
     renderCountdown();
   });
   if (countdownTimer) clearInterval(countdownTimer);
