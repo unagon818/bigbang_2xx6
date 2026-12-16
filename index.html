@@ -1636,13 +1636,13 @@ const MATCH = {
   33: ["BB", "BIGBANG Still Life", ["still life", "봄여름가을겨울"]],
   34: ["BB", "BIGBANG GiiiRIP", ["giiirip"]],
   32: ["BB", "BIGBANG Until Whenever", ["until whenever"]],
-  35: ["BB", "BIGBANG 声をきかせて Koe wo Kikasete", ["声をきかせて", "koewokikasete", "koewokikasete"]],
-  36: ["BB", "BIGBANG ガラガラ GO!! GARAGARA GO Japanese version", ["ガラガラgo", "garagarago"]],
+  35: ["BB", "BIGBANG 声をきかせて Koe wo Kikasete", ["声をきかせて", "声を聞かせて", "koewokikasete", "koewokikasete"]],
+  36: ["BB", "BIGBANG ガラガラ GO!! GARAGARA GO Japanese version", ["ガラガラgo", "ガラガラゴー", "garagarago"]],
   37: ["BB", "BIGBANG LAST DANCE Japanese version", ["last dance"]]
 };
 
 const STORAGE_KEY = "bigbang_2026_vip_cosmos_v6";
-const PREVIEW_KEY = "bigbang_2026_previews_v7";   // v1 could hold false "not found" entries after network failures
+const PREVIEW_KEY = "bigbang_2026_previews_v8";   // v1 could hold false "not found" entries after network failures
 const MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
 const WEEKDAYS = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
 const LIBS = {
@@ -3063,10 +3063,45 @@ function fromDeezer(d) {
   return { kind: "song", artistName: d.artist && d.artist.name, trackName: d.title, collectionName: d.album && d.album.title, previewUrl: d.preview, trackViewUrl: d.link, id: d.id };
 }
 async function deezerSearch(no) {
-  const data = await jsonp(`https://api.deezer.com/search?q=${encodeURIComponent(MATCH[no][1])}&limit=25&output=jsonp`);
-  if (!data || data.error) throw new Error("deezer");
-  const r = pickBest((data.data || []).map(fromDeezer), no);
-  return r ? { src: "dz", id: r.id, url: r.previewUrl, view: r.trackViewUrl, name: r.trackName, artist: r.artistName } : null;
+  // Japanese encore tracks use several official spellings on Deezer. Search each spelling
+  // separately, and allow a matching live recording as a fallback when the studio master
+  // has no 30-second preview. Never accept a different BIGBANG song just because the artist matches.
+  const queries = no === 35
+    ? ["BIGBANG 声をきかせて", "BIGBANG Koe wo Kikasete", "BIGBANG 声を聞かせて"]
+    : no === 36
+      ? ["BIGBANG ガラガラ GO", "BIGBANG GARAGARA GO", "BIGBANG ガラガラゴー"]
+      : [MATCH[no][1]];
+  let best = null, bestScore = Infinity, hadResponse = false, failures = 0;
+  for (const query of queries) {
+    let data;
+    try {
+      data = await jsonp(`https://api.deezer.com/search?q=${encodeURIComponent(query)}&limit=35&output=jsonp`);
+      if (!data || data.error) throw new Error("deezer");
+      hadResponse = true;
+    } catch (e) { failures++; continue; }
+    const [akey, , titles] = MATCH[no];
+    const okArtists = ARTISTS[akey];
+    const tokens = titles.map(norm);
+    for (const raw of (data.data || [])) {
+      const r = fromDeezer(raw);
+      if (!r.previewUrl || !r.trackName || !r.artistName) continue;
+      const artist = norm(r.artistName);
+      if (!okArtists.some(a => artist.includes(a))) continue;
+      const title = baseTitle(r.trackName);
+      const matched = tokens.some(token => title === token || title.includes(token) || token.includes(title));
+      if (!matched) continue;
+      let score = 0;
+      if (title === tokens[0]) score -= 4;
+      // Prefer studio recordings, but accept the exact song performed live if that is
+      // the only Deezer result with an available preview.
+      if (/live|concert|tour|the final/i.test(`${r.trackName} ${r.collectionName || ""}`)) score += 2;
+      if (artist === okArtists[0]) score -= 1;
+      if (score < bestScore) { best = r; bestScore = score; }
+    }
+    if (best && bestScore <= -3) break; // exact studio-style title found
+  }
+  if (!hadResponse && failures === queries.length) throw new Error("deezer");
+  return best ? { src: "dz", id: best.id, url: best.previewUrl, view: best.trackViewUrl, name: best.trackName, artist: best.artistName } : null;
 }
 async function deezerFresh(id) {
   const d = await jsonp(`https://api.deezer.com/track/${encodeURIComponent(id)}?output=jsonp`);
