@@ -365,6 +365,10 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .poly-fields label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);margin:14px 0 6px;text-transform:uppercase}
   .poly-fields input:not([type="range"]):not([type="file"]),.poly-fields select{width:100%;padding:10px 12px;background:#07070a;border:1px solid var(--line-strong);color:var(--ink);font-size:13px;outline:none}
   .poly-fields input:focus,.poly-fields select:focus{border-color:#fff}
+  .poly-date-picker-row{display:flex;align-items:stretch;gap:8px;width:100%}
+  .poly-date-picker-row input[type="date"]{flex:1 1 auto;min-width:0;width:100%}
+  .poly-date-picker-open{flex:0 0 auto;letter-spacing:.06em}
+  @media (max-width:640px){.poly-date-picker-open{padding:8px 10px;font-size:9px}}
 
   /* SETLIST + AUDIO */
   .setlist-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
@@ -1050,7 +1054,10 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
           </div>
 
           <label for="polyPhotoDate" data-i18n="lblPolyPhotoDate">拍立得日期</label>
-          <input type="date" id="polyPhotoDate" value="2026-08-19">
+          <div class="poly-date-picker-row">
+            <input type="date" id="polyPhotoDate" value="2026-08-19">
+            <button class="btn sm poly-date-picker-open" type="button" id="polyPhotoDateOpen" aria-label="選擇拍立得日期" title="選擇日期">選擇日期</button>
+          </div>
 
           <label for="polySong" data-i18n="lblPolySong">歌曲（自動帶入文字）</label>
           <select id="polySong"></select>
@@ -3636,6 +3643,22 @@ async function initPolaroid() {
     poly.photoDate = $("#polyPhotoDate").value || "2026-08-19";
     $("#polyDateOut").textContent = formatPolaroidDate(poly.photoDate);
     savePoly();
+  });
+  // Explicit calendar trigger: some desktop browsers do not open the native
+  // date picker when users click the text portion of the date input.
+  $("#polyPhotoDateOpen").addEventListener("click", () => {
+    const dateInput = $("#polyPhotoDate");
+    try {
+      if (typeof dateInput.showPicker === "function") {
+        dateInput.showPicker();
+      } else {
+        dateInput.focus();
+        dateInput.click();
+      }
+    } catch (_) {
+      dateInput.focus();
+      dateInput.click();
+    }
   });
   $("#polyCity").addEventListener("change", syncPolyDates);
   $("#polyShape").addEventListener("change", () => { if ($("#polyShape").value === "crown") $("#polyInk").value = "yellow"; });
