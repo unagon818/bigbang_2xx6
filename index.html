@@ -283,7 +283,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .visa-stamp-node.dragging{cursor:grabbing}
   .stamp-node-delete{display:none;position:absolute;right:-9px;top:-9px;z-index:30;width:23px;height:23px;border:1px solid #fff;border-radius:50%;background:#b4232d;color:#fff;font:700 16px/20px Arial,sans-serif;padding:0;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.35)}
   .visa-stamp-node.selected .stamp-node-delete{display:block}
-  .visa-stamp-node.selected{border:1.5px dashed rgba(110,110,115,.85);background:transparent;z-index:20}
+  .visa-stamp-node.selected{border:0;background:transparent;z-index:20}.visa-stamp-node.selected .visa-stamp-box.circle{outline:1.5px dashed rgba(110,110,115,.85);outline-offset:-6px}
   .visa-stamp-inner-rot{width:100%;display:flex;flex-direction:column;align-items:center}
   .visa-stamp-box{position:relative;width:100%;padding:10px 12px;border:2px solid rgba(185,28,28,.82);border-radius:50%;color:rgba(185,28,28,.9);text-align:center;background:radial-gradient(circle,rgba(185,28,28,.06) 0%,transparent 72%)}
   .visa-stamp-box.oct{border-radius:14px}
@@ -610,7 +610,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
 .countdown-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:13px 0 4px;position:relative}
 .countdown-tab{flex:0 0 auto;border:1px solid #555;background:transparent;color:#ddd;padding:9px 16px;border-radius:99px;font-size:10px;letter-spacing:.1em;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
 .countdown-tab.active{background:#eee;color:#111;border-color:#eee}
-.countdown-tab:hover{border-color:#fff}
+.countdown-tab:hover{border-color:#fff}.countdown-tab[draggable="true"]{cursor:grab}.countdown-tab.dragging{opacity:.4}.countdown-tab.drag-over{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.22)}
 .countdown-empty{position:relative;border:1px dashed #444;padding:28px 16px;text-align:center;color:#999;font-size:12px}
 @media(max-width:620px){.countdown-panel{padding:22px 15px}.countdown-setup-row{grid-template-columns:1fr}.countdown-numbers{gap:clamp(18px,7vw,34px);margin-top:24px}.countdown-unit{min-width:45px}.countdown-tabs{gap:7px}.countdown-tab{padding:9px 13px}}
 
@@ -1241,7 +1241,7 @@ const i18n = {
     inspectorTip: "拖曳 ↻ 旋轉（Shift 以 15° 吸附）· 拖曳右下角縮放 · 手機：雙指縮放＋旋轉",
     btnResetTransform: "重設", lblStampScale: "縮放比例", lblStampRotate: "旋轉角度",
     secSetlistHint: "點 ▶ 試聽 30 秒 · YouTube / Spotify 聽完整版",
-    btnPlayAll: "▶ 依序試聽", setAll: "全部曲目", setGroup: "團體舞台", setSolo: "SOLO / 小分隊", setEncore: "安可曲目", setJapanEncore: "日本場",
+    btnPlayAll: "▶ 依序試聽", setAll: "全部曲目", setGroup: "團體舞台", setSolo: "SOLO / 小分隊", setEncore: "安可曲目", setJapanEncore: "東京場",
     phSearch: "搜尋歌曲或歌手…",
     setlistNotice: "曲目整理自 2026.08.21 高陽首場歌單；安可分段與各城市曲目可能依現場調整。試聽音源為 Apple Music / Deezer 提供的 30 秒片段（需連網）；完整版請點 YouTube 或 Spotify。",
     npPreview: "30 秒試聽 · Apple Music ↗", npMode: "依序", npLoading: "載入試聽中…",
@@ -1397,7 +1397,7 @@ const i18n = {
     inspectorTip: "↻ 드래그로 회전(Shift: 15° 단위) · 오른쪽 아래 모서리 드래그로 크기 조절 · 휴대폰: 두 손가락으로 확대+회전",
     btnResetTransform: "초기화", lblStampScale: "크기", lblStampRotate: "회전 각도",
     secSetlistHint: "▶ 눌러 30초 미리듣기 · 전곡은 YouTube / Spotify에서",
-    btnPlayAll: "▶ 전체 미리듣기", setAll: "전체 곡", setGroup: "그룹 무대", setSolo: "솔로 / 유닛", setEncore: "앙코르", setJapanEncore: "일본 공연",
+    btnPlayAll: "▶ 전체 미리듣기", setAll: "전체 곡", setGroup: "그룹 무대", setSolo: "솔로 / 유닛", setEncore: "앙코르", setJapanEncore: "도쿄 공연",
     phSearch: "곡명 또는 아티스트 검색…",
     setlistNotice: "세트리스트는 2026.08.21 고양 첫 공연 기준입니다. 앙코르 구성과 도시별 곡은 현장에 따라 달라질 수 있어요. 미리듣기는 Apple Music / Deezer의 30초 음원이며(인터넷 연결 필요), 전곡은 YouTube 또는 Spotify에서 들어 주세요.",
     npMode: "전체 재생", npLoading: "미리듣기 불러오는 중…",
@@ -1473,7 +1473,7 @@ const i18n = {
     inspectorTip: "↻ をドラッグで回転（Shift で 15° 単位）· 右下をドラッグでサイズ変更 · スマホ：2本指で拡大＋回転",
     btnResetTransform: "リセット", lblStampScale: "サイズ", lblStampRotate: "回転角度",
     secSetlistHint: "▶ で30秒試聴 · フル再生は YouTube / Spotify で",
-    btnPlayAll: "▶ 順番に試聴", setAll: "全曲", setGroup: "グループステージ", setSolo: "ソロ / ユニット", setEncore: "アンコール", setJapanEncore: "日本公演",
+    btnPlayAll: "▶ 順番に試聴", setAll: "全曲", setGroup: "グループステージ", setSolo: "ソロ / ユニット", setEncore: "アンコール", setJapanEncore: "東京公演",
     phSearch: "曲名・アーティストで検索…",
     setlistNotice: "セットリストは 2026.08.21 高陽（コヤン）初日公演のものです。アンコール構成や都市ごとの曲目は変わる場合があります。試聴は Apple Music / Deezer の30秒音源です（インターネット接続が必要）。フル再生は YouTube または Spotify をご利用ください。",
     npMode: "連続再生", npLoading: "試聴を読み込み中…",
@@ -1545,7 +1545,7 @@ const LABELS = {
   "Nagoya": [0, -11, "middle", 3.4], "Tokyo": [9, 4, "start", 2.6],
   "Taipei": [9, 2, "start", 1.8], "Kaohsiung": [9, 11, "start", 1.8], "Hong Kong": [0, 19, "middle", 1.8],
   "Hanoi": [-9, 4, "end", 1.8], "Manila": [9, 4, "start", 1.8], "Bangkok": [-9, 4, "end", 1.8],
-  "Kuala Lumpur": [-9, -3, "end", 2.0], "Singapore": [9, 11, "start", 2.0], "Jakarta": [9, 4, "start", 1.8]
+  "Kuala Lumpur": [-9, -3, "end", 2.0], "Singapore": [-9, 11, "end", 2.0], "Jakarta": [9, 4, "start", 1.8]
 };
 
 const setlist2026 = [
@@ -1583,7 +1583,8 @@ const setlist2026 = [
   { no: 32, title: "STILL LIFE (봄여름가을겨울)", artist: "BIGBANG", category: "ENCORE", tag: "FINALE" },
   { no: 33, title: "GiiiRIP", artist: "BIGBANG", category: "JP_ENCORE", tag: "JAPAN SHOW" },
   { no: 34, title: "声をきかせて", artist: "BIGBANG", category: "JP_ENCORE", tag: "JAPAN SHOW" },
-  { no: 35, title: "GARAGARA GO!!", artist: "BIGBANG", category: "JP_ENCORE", tag: "JAPAN SHOW" }
+  { no: 35, title: "GARAGARA GO!!", artist: "BIGBANG", category: "JP_ENCORE", tag: "JAPAN SHOW" },
+  { no: 36, title: "LAST DANCE", artist: "BIGBANG", category: "JP_ENCORE", tag: "TOKYO SHOW" }
 ];
 
 /* Preview lookup: [artist group, search query, accepted title spellings]. Titles are compared without
@@ -1596,7 +1597,7 @@ const ARTISTS = {
   GT: ["gdxtaeyang", "gdtaeyang", "gdragon", "taeyang"]
 };
 const MATCH = {
-  1: ["BB", "BIGBANG Fantastic Baby", ["fantastic baby"]],
+  1: ["BB", "BIGBANG FANTASTIC BABY from ALIVE Korean album", ["fantastic baby"]],
   2: ["BB", "BIGBANG Hands Up", ["hands up"]],
   3: ["BB", "BIGBANG Tonight", ["tonight"]],
   4: ["BB", "BIGBANG Blue", ["blue"]],
@@ -1632,7 +1633,7 @@ const MATCH = {
 };
 
 const STORAGE_KEY = "bigbang_2026_vip_cosmos_v6";
-const PREVIEW_KEY = "bigbang_2026_previews_v2";   // v1 could hold false "not found" entries after network failures
+const PREVIEW_KEY = "bigbang_2026_previews_v3";   // v1 could hold false "not found" entries after network failures
 const MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
 const WEEKDAYS = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
 const LIBS = {
@@ -3069,7 +3070,9 @@ async function resolvePreview(no) {
     try { const fresh = await deezerFresh(c.id); if (fresh) return fresh; } catch (e) { /* fall through to a new search */ }
   }
   if (c && c.none && Date.now() - c.ts < 864e5) return null;
-  const sources = [() => appleSearch(no, "US"), () => deezerSearch(no), () => appleSearch(no, "KR"), () => appleSearch(no, "JP")];
+  const sources = no === 1
+    ? [() => appleSearch(no, "KR"), () => appleSearch(no, "US"), () => deezerSearch(no), () => appleSearch(no, "JP")]
+    : [() => appleSearch(no, "US"), () => deezerSearch(no), () => appleSearch(no, "KR"), () => appleSearch(no, "JP")];
   let failures = 0;
   for (const run of sources) {
     try {
@@ -3855,7 +3858,7 @@ function renderCountdown() {
     if (!show || seenCities.has(show.city)) return false;
     seenCities.add(show.city); return true;
   });
-  tabs.innerHTML = cityShows.map(show => `<button type="button" class="countdown-tab ${show.key === activeCountdownKey ? "active" : ""}" data-countdown-key="${escapeHtml(show.key)}" aria-pressed="${show.key === activeCountdownKey}">${escapeHtml(countdownCityLabel(show))}</button>`).join("");
+  tabs.innerHTML = cityShows.map(show => `<button type="button" class="countdown-tab ${show.key === activeCountdownKey ? "active" : ""}" data-countdown-key="${escapeHtml(show.key)}" draggable="true" aria-pressed="${show.key === activeCountdownKey}">${escapeHtml(countdownCityLabel(show))}</button>`).join("");
   $("#countdownSetup").hidden = true;
   $("#countdownLive").hidden = false;
   saveCountdownShows();
@@ -3868,7 +3871,9 @@ function initCountdown() {
       // Older versions allowed several dates per city; keep the earliest selected date per city.
       const byCity = new Map();
       valid.forEach(show => { if (!byCity.has(show.city) || show.date < byCity.get(show.city).date) byCity.set(show.city, show); });
-      myCountdownShows = [...byCity.values()].map(show => show.key);
+      myCountdownShows = [...byCity.values()]
+        .sort((a, b) => a.date.localeCompare(b.date) || a.city.localeCompare(b.city))
+        .map(show => show.key);
     }
   } catch (e) { myCountdownShows = []; }
   if (myCountdownShows.length) {
@@ -3944,11 +3949,47 @@ function initCountdown() {
     const selections = countdownSetupRows.filter(row => row.city && row.date && TOUR.some(stop => stop.city === row.city && stop.dates.includes(row.date)));
     const unique = [...new Map([...myCountdownShows.map(getCountdownShow).filter(Boolean), ...selections].map(row => [row.city, row])).values()];
     if (!unique.length) { showToast(countdownUiText("selectAtLeast")); return; }
-    myCountdownShows = unique.map(row => countdownShowKey(row.city, row.date));
+    myCountdownShows = unique
+      .sort((a, b) => a.date.localeCompare(b.date) || a.city.localeCompare(b.city))
+      .map(row => countdownShowKey(row.city, row.date));
     countdownEditingShows = false;
-    activeCountdownKey = myCountdownShows[myCountdownShows.length - 1];
+    activeCountdownKey = myCountdownShows[0];
     saveCountdownShows();
     renderCountdown();
+  });
+  const countdownTabs = $("#countdownTabs");
+  let draggedCountdownKey = null;
+  countdownTabs?.addEventListener("dragstart", event => {
+    const button = event.target.closest("[data-countdown-key]");
+    if (!button) return;
+    draggedCountdownKey = button.dataset.countdownKey;
+    button.classList.add("dragging");
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", draggedCountdownKey);
+  });
+  countdownTabs?.addEventListener("dragover", event => {
+    const target = event.target.closest("[data-countdown-key]");
+    if (!target || !draggedCountdownKey || target.dataset.countdownKey === draggedCountdownKey) return;
+    event.preventDefault();
+    $$("#countdownTabs .countdown-tab").forEach(tab => tab.classList.toggle("drag-over", tab === target));
+    event.dataTransfer.dropEffect = "move";
+  });
+  countdownTabs?.addEventListener("drop", event => {
+    const target = event.target.closest("[data-countdown-key]");
+    if (!target || !draggedCountdownKey) return;
+    event.preventDefault();
+    const from = myCountdownShows.indexOf(draggedCountdownKey);
+    const to = myCountdownShows.indexOf(target.dataset.countdownKey);
+    if (from < 0 || to < 0 || from === to) return;
+    const [movedKey] = myCountdownShows.splice(from, 1);
+    myCountdownShows.splice(to, 0, movedKey);
+    activeCountdownKey = movedKey;
+    saveCountdownShows();
+    renderCountdown();
+  });
+  countdownTabs?.addEventListener("dragend", () => {
+    draggedCountdownKey = null;
+    $$("#countdownTabs .countdown-tab").forEach(tab => tab.classList.remove("dragging", "drag-over"));
   });
   $("#countdownTabs")?.addEventListener("click", event => {
     const button = event.target.closest("[data-countdown-key]");
