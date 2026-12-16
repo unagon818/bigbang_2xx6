@@ -368,7 +368,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .poly-date-picker-row{display:flex;align-items:stretch;gap:8px;width:100%}
   .poly-date-picker-row input[type="date"]{flex:1 1 auto;min-width:0;width:100%}
   .poly-date-picker-open{flex:0 0 auto;letter-spacing:.06em}
-  @media (max-width:640px){.poly-date-picker-open{padding:8px 10px;font-size:9px}}
+  @media (max-width:640px){.poly-date-picker-open{display:none}.poly-date-picker-row{gap:0}.poly-date-picker-row input[type="date"]{width:100%;flex:1 1 100%}}
 
   /* SETLIST + AUDIO */
   .setlist-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
