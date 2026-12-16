@@ -301,7 +301,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .visa-stamp-box.crown .visa-tour{font-size:7.5px;margin-top:2px}
   .visa-stamp-inner{border:1px dashed currentColor;border-radius:inherit;padding:7px 8px}
   .visa-country{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
-  .visa-city{font-family:var(--display);font-size:15px;font-weight:800;letter-spacing:.1em;line-height:1.15;margin:2px 0}.visa-city.singapore-label{font-size:5.8px!important;letter-spacing:0!important;line-height:1!important;display:block;width:100%;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;overflow:hidden;text-overflow:clip}
+  .visa-city{font-family:var(--display);font-size:15px;font-weight:800;letter-spacing:.1em;line-height:1.15;margin:2px 0}.visa-city.singapore-label{font-size:11.5px!important;font-weight:900;letter-spacing:.015em!important;line-height:1.05!important;display:block;width:100%;max-width:100%;white-space:nowrap;transform:scaleX(.9);transform-origin:center;overflow:visible}.visa-country.singapore-country{font-size:6.5px;letter-spacing:.08em;line-height:1;opacity:.8}
   .visa-tour{font-family:var(--mono);font-size:8px;letter-spacing:.16em;opacity:.82}
   .visa-dotted{border-top:1px dotted currentColor;margin:4px auto;width:72%;opacity:.65}
   .visa-date{margin-top:5px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#2b2925;font-weight:600}
@@ -384,7 +384,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .track-play:hover{background:#fff;color:#050507}
   .track-row.playing .track-play{background:#fff;color:#050507}
   .track-play.loading{animation:spin 1s linear infinite;border-style:dashed}
-  .track-play.na{opacity:.3;cursor:not-allowed}
+  .track-play.na{opacity:.5;cursor:pointer}
   @keyframes spin{to{transform:rotate(360deg)}}
   .track-links{display:flex;align-items:center;gap:6px}
   .ext-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid rgba(255,255,255,.6);border-radius:50%;color:#fff;transition:all .15s}
@@ -607,18 +607,16 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
 .countdown-unit b{display:block;font-family:var(--serif,Georgia,serif);font-size:clamp(29px,5vw,43px);line-height:1;color:#fff;font-weight:400;font-variant-numeric:tabular-nums}
 .countdown-unit span{display:block;font-size:8px;letter-spacing:.17em;color:#888;margin-top:8px}
 .countdown-city-label{font-size:9px;letter-spacing:.2em;color:#888;text-align:center;margin:30px 0 0}
-.countdown-tabs{display:flex;justify-content:flex-start;gap:8px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:13px 2px 8px;position:relative;max-width:100%;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
- .countdown-tab-item{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;position:relative;transition:transform .18s ease}
-.countdown-tab{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;border:1px solid #555;background:transparent;color:#ddd;padding:9px 14px 9px 10px;border-radius:99px;font-size:10px;letter-spacing:.1em;cursor:grab;white-space:nowrap;transition:background .18s,color .18s,border-color .18s,transform .18s,box-shadow .18s;user-select:none;-webkit-user-select:none;touch-action:pan-x pan-y;position:relative;min-height:42px}
-.countdown-tab-grip{display:inline-flex;align-items:center;justify-content:center;width:34px;height:38px;margin:-4px 0 -4px -4px;border-radius:50%;color:#999;font-size:20px;line-height:1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;flex:0 0 34px;pointer-events:auto}
-.countdown-tab-label{pointer-events:none}
-.countdown-tab.active{background:#eee;color:#111;border-color:#eee}.countdown-tab.active .countdown-tab-grip{color:#555}
-.countdown-tab:hover{border-color:#fff}.countdown-tab-item.dragging{opacity:.9;transform:scale(1.045);z-index:3}.countdown-tab-item.dragging .countdown-tab{cursor:grabbing;border-color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35)}.countdown-tabs.is-dragging{scroll-behavior:auto;cursor:grabbing;user-select:none;-webkit-user-select:none}
-.countdown-tab-remove{width:25px;height:25px;flex:0 0 25px;border:1px solid rgba(220,100,100,.65);border-radius:50%;background:#2a1719;color:#ffb4b4;font:700 17px/21px Arial,sans-serif;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 5px rgba(0,0,0,.25)}.countdown-tab-remove:hover{background:#b4232d;color:#fff;border-color:#fff}
+.countdown-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:13px 0 4px;position:relative}
+.countdown-tab-item{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto}
+.countdown-tab{flex:0 0 auto;border:1px solid #555;background:transparent;color:#ddd;padding:9px 16px;border-radius:99px;font-size:10px;letter-spacing:.1em;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.countdown-tab.active{background:#eee;color:#111;border-color:#eee}
+.countdown-tab:hover{border-color:#fff}
+.countdown-tab-remove{width:24px;height:24px;flex:0 0 24px;border:1px solid rgba(220,100,100,.65);border-radius:50%;background:#2a1719;color:#ffb4b4;font:700 16px/20px Arial,sans-serif;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.countdown-tab-remove:hover{background:#b4232d;color:#fff;border-color:#fff}
 .countdown-delete-show.is-active{color:#fff;border-bottom:1px solid #b9a0a0}
 
 .countdown-empty{position:relative;border:1px dashed #444;padding:28px 16px;text-align:center;color:#999;font-size:12px}
-@media(max-width:620px){.countdown-panel{padding:22px 15px}.countdown-setup-row{grid-template-columns:1fr}.countdown-numbers{gap:clamp(18px,7vw,34px);margin-top:24px}.countdown-unit{min-width:45px}.countdown-tabs{gap:8px;justify-content:flex-start;padding:13px 3px 10px;scrollbar-width:none}.countdown-tab{padding:10px 13px 10px 9px;min-height:46px}.countdown-tab-grip{width:38px;height:40px;flex-basis:38px;font-size:22px}.countdown-tab-remove{width:30px;height:30px;flex-basis:30px;font-size:19px}}
+@media(max-width:620px){.countdown-panel{padding:22px 15px}.countdown-setup-row{grid-template-columns:1fr}.countdown-numbers{gap:clamp(18px,7vw,34px);margin-top:24px}.countdown-unit{min-width:45px}.countdown-tabs{gap:7px}.countdown-tab{padding:9px 13px}.countdown-tab-remove{width:27px;height:27px;flex-basis:27px;font-size:18px}}
 
 </style>
 </head>
@@ -1638,11 +1636,13 @@ const MATCH = {
   33: ["BB", "BIGBANG Still Life", ["still life", "봄여름가을겨울"]],
   34: ["BB", "BIGBANG GiiiRIP", ["giiirip"]],
   32: ["BB", "BIGBANG Until Whenever", ["until whenever"]],
+  35: ["BB", "BIGBANG 声をきかせて Koe wo Kikasete", ["声をきかせて", "koewokikasete", "koewokikasete"]],
+  36: ["BB", "BIGBANG ガラガラ GO!! GARAGARA GO Japanese version", ["ガラガラgo", "garagarago"]],
   37: ["BB", "BIGBANG LAST DANCE Japanese version", ["last dance"]]
 };
 
 const STORAGE_KEY = "bigbang_2026_vip_cosmos_v6";
-const PREVIEW_KEY = "bigbang_2026_previews_v6";   // v1 could hold false "not found" entries after network failures
+const PREVIEW_KEY = "bigbang_2026_previews_v7";   // v1 could hold false "not found" entries after network failures
 const MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
 const WEEKDAYS = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
 const LIBS = {
@@ -2842,7 +2842,7 @@ function stampNodeHtml(item, selId = selectedStampId) {
         <div class="visa-stamp-box ${shape} ink-${ink}">
           ${crown ? `<img class="crown-frame" src="${crownSrc(ink)}" alt="">` : ""}
           <div class="visa-stamp-inner">
-            ${crown ? "" : `<div class="visa-country">${escapeHtml(country)}</div><div class="visa-dotted"></div>`}
+            ${crown ? "" : `<div class="visa-country ${String(label).toUpperCase() === "SINGAPORE" ? "singapore-country" : ""}">${escapeHtml(country)}</div><div class="visa-dotted"></div>`}
             <div class="visa-city ${String(label).toUpperCase() === "SINGAPORE" ? "singapore-label" : ""}">${escapeHtml(label)}</div>
             ${crown ? "" : `<div class="visa-dotted"></div>`}
             <div class="visa-tour">${crown ? "XX : COSMOS" : "✦ XX : COSMOS TOUR ✦"}</div>
@@ -3014,7 +3014,7 @@ let previewCache = {};
 try { previewCache = JSON.parse(localStorage.getItem(PREVIEW_KEY) || "{}"); } catch (e) { previewCache = {}; }
 const savePreviewCache = () => { try { localStorage.setItem(PREVIEW_KEY, JSON.stringify(previewCache)); } catch (e) {} };
 
-const norm = (s) => String(s || "").toLowerCase().normalize("NFKC").replace(/[^a-z0-9가-힣]/g, "");
+const norm = (s) => String(s || "").toLowerCase().normalize("NFKC").replace(/[^a-z0-9가-힣ぁ-ゖァ-ヺー]/g, "");
 const baseTitle = (s) => norm(String(s || "").replace(/\s*[-–—]\s*(?:japanese|jp|korean|kr)\s*(?:ver(?:sion)?)?\.?-?$/i, "").replace(/\s*[\(\[\{（【].*?[\)\]\}）】]/g, "").split(" - ")[0]);
 
 function jsonp(url) {
@@ -3043,7 +3043,7 @@ function pickBest(results, no) {
     if (!toks.some(token => b === token || b.startsWith(token))) return;
     let score = 0;
     if (bad.test(norm(r.trackName))) score += 3;
-    if ((no === 1 || no === 37) && /japanesever|jpver/.test(norm(r.trackName))) score -= 5;
+    if ([1, 35, 36, 37].includes(no) && /japanesever|jpver/.test(norm(r.trackName))) score -= 5;
     if (/live/i.test(r.collectionName || "")) score += 1;
     if (an === okArtists[0]) score -= 1;
     if (score < bestScore) { bestScore = score; best = r; }
@@ -3080,8 +3080,8 @@ async function resolvePreview(no) {
     try { const fresh = await deezerFresh(c.id); if (fresh) return fresh; } catch (e) { /* fall through to a new search */ }
   }
   if (c && c.none && Date.now() - c.ts < 864e5) return null;
-  const sources = (no === 1 || no === 37)
-    ? [() => appleSearch(no, "JP"), () => appleSearch(no, "US"), () => deezerSearch(no), () => appleSearch(no, "KR")]
+  const sources = (no === 1 || no === 35 || no === 36 || no === 37)
+    ? [() => appleSearch(no, "JP"), () => deezerSearch(no), () => appleSearch(no, "US"), () => appleSearch(no, "KR")]
     : [() => appleSearch(no, "US"), () => deezerSearch(no), () => appleSearch(no, "KR"), () => appleSearch(no, "JP")];
   let failures = 0;
   for (const run of sources) {
@@ -3117,15 +3117,10 @@ async function playTrack(no) {
   loadingNos.delete(no);
   if (nowNo !== no) return;               // user moved on while loading
   if (!info) {
-    refreshRows();
-    const officialFallback = { 1: "https://www.youtube.com/watch?v=Nnu3SifvFHg", 36: "https://www.youtube.com/watch?v=HaOz1PhGXhs" };
-    if (!offline && officialFallback[no]) {
-      window.open(officialFallback[no], "_blank", "noopener,noreferrer");
-      showToast("30 秒試聽暫不可用，已開啟 BIGBANG 官方音源。", 3600);
-    } else showToast(offline ? t("toastOffline") : t("toastNoPreview"), 3600);
-    if (offline) { playAll = false; nowNo = null; updateNowPlayingBar(); return; }
+    showToast(offline ? t("toastOffline") : t("toastNoPreview"), 3600);
+    if (offline) { playAll = false; nowNo = null; refreshRows(); updateNowPlayingBar(); return; }
     if (playAll) return nextTrack();
-    nowNo = null; updateNowPlayingBar(); return;
+    nowNo = null; refreshRows(); updateNowPlayingBar(); return;
   }
   nowInfo = info;
   audio.src = info.url;
@@ -3213,7 +3208,8 @@ function bindAudio() {
   });
   $("#setlistGrid").addEventListener("click", (e) => {
     const btn = e.target.closest(".track-play");
-    if (!btn || btn.classList.contains("na")) return;
+    if (!btn) return;
+    if (btn.classList.contains("na")) { showToast(t("toastNoPreview"), 3600); return; }
     togglePlay(Number(btn.closest(".track-row").dataset.no));
   });
 }
@@ -3230,7 +3226,7 @@ function renderSetlist() {
   $("#setlistGrid").innerHTML = filteredSetlist().map((item) => {
     const q = `${item.artist.replace(/\s*\(.*\)/, "")} ${item.title.replace(/\s*\(.*\)/, "")}`;
     const officialYouTube = { 36: "https://www.youtube.com/watch?v=HaOz1PhGXhs" };
-    const ytQuery = item.no === 1 || item.no === 37 ? `${q} Japanese version official` : q;
+    const ytQuery = [1, 35, 36, 37].includes(item.no) ? `${q} Japanese version official` : q;
     const yt = officialYouTube[item.no] || `https://www.youtube.com/results?search_query=${encodeURIComponent(ytQuery)}`;
     const sp = `https://open.spotify.com/search/${encodeURIComponent(q)}`;
     const hasPreview = !!MATCH[item.no];
@@ -3847,9 +3843,9 @@ function renderCountdown() {
   if (!tabs || !content || countdownEditingShows) return;
   const addShowBtn = $("#countdownAddShowBtn");
   if (addShowBtn) addShowBtn.textContent = countdownUiText("addShow");
-  const reorderHint = {zh:"點選場次切換倒數 · 長按左側握把拖曳排序",en:"TAP TO SWITCH · HOLD THE GRIP TO REORDER",ko:"공연을 눌러 전환 · 왼쪽 핸들을 길게 눌러 순서 변경",ja:"タップで切替 · 左のハンドルを長押しして並べ替え"};
+  const switchHint = {zh:"點選場次切換倒數",en:"TAP A SHOW TO SWITCH COUNTDOWN",ko:"공연을 눌러 카운트다운 전환",ja:"公演をタップしてカウントダウンを切替"};
   const countdownHint = $("#countdownLive .countdown-desc");
-  if (countdownHint) countdownHint.textContent = reorderHint[currentLang] || reorderHint.en;
+  if (countdownHint) countdownHint.textContent = switchHint[currentLang] || switchHint.en;
   const deleteShowBtn = $("#countdownDeleteShowBtn");
   if (deleteShowBtn) { deleteShowBtn.textContent = countdownDeleteMode ? countdownUiText("finishDelete") : countdownUiText("deleteShow"); deleteShowBtn.classList.toggle("is-active", countdownDeleteMode); deleteShowBtn.setAttribute("aria-pressed", String(countdownDeleteMode)); }
   myCountdownShows = myCountdownShows.filter(key => {
@@ -3880,9 +3876,9 @@ function renderCountdown() {
     seenCities.add(show.city); return true;
   });
   const tabSignature = JSON.stringify([cityShows.map(show => [show.key, countdownCityLabel(show)]), activeCountdownKey, countdownDeleteMode, currentLang]);
-  // Do not rebuild tab nodes every second: that interrupts pointer/touch dragging mid-gesture.
+  // Rebuild tabs only when the selected shows or active city change.
   if (tabs.dataset.renderSignature !== tabSignature) {
-    tabs.innerHTML = cityShows.map(show => `<div class="countdown-tab-item" data-countdown-key="${escapeHtml(show.key)}"><button type="button" class="countdown-tab ${show.key === activeCountdownKey ? "active" : ""}" aria-pressed="${show.key === activeCountdownKey}" title="Press and drag to reorder"><span class="countdown-tab-grip" aria-hidden="true">⠿</span><span class="countdown-tab-label">${escapeHtml(countdownCityLabel(show))}</span></button>${countdownDeleteMode ? `<button type="button" class="countdown-tab-remove" data-remove-countdown-key="${escapeHtml(show.key)}" aria-label="${countdownUiText("removeRow")}">×</button>` : ""}</div>`).join("");
+    tabs.innerHTML = cityShows.map(show => `<div class="countdown-tab-item" data-countdown-key="${escapeHtml(show.key)}"><button type="button" class="countdown-tab ${show.key === activeCountdownKey ? "active" : ""}" aria-pressed="${show.key === activeCountdownKey}">${escapeHtml(countdownCityLabel(show))}</button>${countdownDeleteMode ? `<button type="button" class="countdown-tab-remove" data-remove-countdown-key="${escapeHtml(show.key)}" aria-label="${countdownUiText("removeRow")}">×</button>` : ""}</div>`).join("");
     tabs.dataset.renderSignature = tabSignature;
   }
   $("#countdownSetup").hidden = true;
@@ -3979,83 +3975,6 @@ function initCountdown() {
     renderCountdown();
   });
   const countdownTabs = $("#countdownTabs");
-  let tabDrag = null, suppressCountdownClick = false;
-  const cancelCountdownPress = () => {
-    if (tabDrag && tabDrag.pressTimer) clearTimeout(tabDrag.pressTimer);
-    tabDrag = null;
-  };
-  const startCountdownDrag = (event) => {
-    if (!tabDrag || tabDrag.started) return;
-    tabDrag.started = true;
-    tabDrag.item.classList.add("dragging");
-    countdownTabs.classList.add("is-dragging");
-    try { tabDrag.tab.setPointerCapture(event.pointerId); } catch (_) {}
-  };
-  const finishCountdownDrag = (commit) => {
-    if (!tabDrag) return;
-    const item = tabDrag.item;
-    if (tabDrag.pressTimer) clearTimeout(tabDrag.pressTimer);
-    if (tabDrag.started && commit) {
-      myCountdownShows = Array.from(countdownTabs.querySelectorAll(".countdown-tab-item[data-countdown-key]"), el => el.dataset.countdownKey);
-      activeCountdownKey = item.dataset.countdownKey;
-      saveCountdownShows();
-      suppressCountdownClick = true;
-      setTimeout(() => { suppressCountdownClick = false; }, 0);
-    }
-    item.classList.remove("dragging");
-    countdownTabs.classList.remove("is-dragging");
-    const didDrag = tabDrag.started;
-    tabDrag = null;
-    if (didDrag) {
-      if (!commit) countdownTabs.dataset.renderSignature = "";
-      renderCountdown();
-    }
-  };
-  countdownTabs?.addEventListener("pointerdown", event => {
-    const tab = event.target.closest(".countdown-tab");
-    if (!tab || event.target.closest(".countdown-tab-remove") || (event.pointerType === "mouse" && event.button !== 0)) return;
-    // On touch screens, use the enlarged grip for dragging; the label area remains free for horizontal scrolling.
-    if ((event.pointerType === "touch" || event.pointerType === "pen") && !event.target.closest(".countdown-tab-grip")) return;
-    const item = tab.closest(".countdown-tab-item");
-    if (!item) return;
-    tabDrag = { item, tab, pointerId: event.pointerId, x: event.clientX, y: event.clientY, started: false, pointerType: event.pointerType, pressTimer: null };
-    if (event.pointerType === "touch" || event.pointerType === "pen") {
-      // Long-press to pick up a tab; moving first keeps normal vertical page scrolling natural.
-      tabDrag.pressTimer = setTimeout(() => {
-        if (tabDrag && tabDrag.pointerId === event.pointerId) startCountdownDrag(event);
-      }, 190);
-    }
-  });
-  window.addEventListener("pointermove", event => {
-    if (!tabDrag || event.pointerId !== tabDrag.pointerId) return;
-    const dx = event.clientX - tabDrag.x, dy = event.clientY - tabDrag.y;
-    if (!tabDrag.started) {
-      if (tabDrag.pointerType === "mouse" && Math.hypot(dx, dy) > 4) startCountdownDrag(event);
-      else if ((tabDrag.pointerType === "touch" || tabDrag.pointerType === "pen") && Math.hypot(dx, dy) > 10) {
-        cancelCountdownPress();
-        return;
-      }
-      if (!tabDrag || !tabDrag.started) return;
-    }
-    event.preventDefault();
-    const targetItem = document.elementFromPoint(event.clientX, event.clientY)?.closest(".countdown-tab-item");
-    if (targetItem && targetItem !== tabDrag.item && targetItem.parentElement === countdownTabs) {
-      const rect = targetItem.getBoundingClientRect();
-      const insertAfter = event.clientX > rect.left + rect.width / 2;
-      countdownTabs.insertBefore(tabDrag.item, insertAfter ? targetItem.nextSibling : targetItem);
-    }
-    const rail = countdownTabs.getBoundingClientRect();
-    const edge = Math.min(52, Math.max(30, rail.width * .13));
-    if (event.clientX < rail.left + edge) countdownTabs.scrollLeft -= 12;
-    else if (event.clientX > rail.right - edge) countdownTabs.scrollLeft += 12;
-  }, { passive: false });
-  window.addEventListener("pointerup", event => {
-    if (!tabDrag || event.pointerId !== tabDrag.pointerId) return;
-    finishCountdownDrag(true);
-  });
-  window.addEventListener("pointercancel", event => {
-    if (tabDrag && event.pointerId === tabDrag.pointerId) finishCountdownDrag(false);
-  });
   countdownTabs?.addEventListener("click", event => {
     const removeButton = event.target.closest("[data-remove-countdown-key]");
     if (removeButton) {
@@ -4070,7 +3989,6 @@ function initCountdown() {
       } else renderCountdown();
       return;
     }
-    if (suppressCountdownClick) { suppressCountdownClick = false; event.preventDefault(); return; }
     const tab = event.target.closest(".countdown-tab");
     const item = tab && tab.closest(".countdown-tab-item");
     if (!item || countdownDeleteMode) return;
