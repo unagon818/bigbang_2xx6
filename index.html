@@ -296,9 +296,9 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .visa-stamp-box.crown{border:0;border-radius:0;background:none;padding:0;aspect-ratio:200/160;overflow:visible}
   .crown-frame{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible}
   #polyStamps,.visa-stamp-node,.visa-stamp-inner-rot{overflow:visible}
-  .visa-stamp-box.crown .visa-stamp-inner{position:absolute;left:17%;right:17%;top:60%;bottom:8%;box-sizing:border-box;min-width:0;overflow:hidden;border:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-  .visa-stamp-box.crown .visa-city{display:block;width:100%;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:clip;font-size:15px;margin:0;letter-spacing:.035em;line-height:1.05}
-  .visa-stamp-box.crown .visa-tour{display:block;max-width:100%;white-space:nowrap;overflow:hidden;font-size:7px;letter-spacing:.08em;margin-top:1px;line-height:1.1}
+  .visa-stamp-box.crown .visa-stamp-inner{position:absolute;left:17%;right:17%;top:53%;bottom:7%;box-sizing:border-box;min-width:0;overflow:visible;border:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .visa-stamp-box.crown .visa-city{display:block;width:100%;max-width:100%;white-space:normal;overflow:visible;text-overflow:clip;font-size:15px;margin:0;letter-spacing:.025em;line-height:.92;overflow-wrap:normal;word-break:keep-all;text-align:center}
+  .visa-stamp-box.crown .visa-tour{display:block;width:100%;max-width:100%;white-space:nowrap;overflow:hidden;font-size:6.5px;letter-spacing:.055em;margin-top:1px;line-height:1.05;text-align:center}
   .visa-stamp-inner{border:1px dashed currentColor;border-radius:inherit;padding:7px 8px}
   .visa-country{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
   .visa-city{font-family:var(--display);font-size:15px;font-weight:800;letter-spacing:.1em;line-height:1.15;margin:2px 0}.visa-city.singapore-label{font-size:11.5px!important;font-weight:900;letter-spacing:.015em!important;line-height:1.05!important;display:block;width:100%;max-width:100%;white-space:nowrap;transform:scaleX(.9);transform-origin:center;overflow:visible}.visa-country.singapore-country{font-size:6.5px;letter-spacing:.08em;line-height:1;opacity:.8}
@@ -2517,8 +2517,13 @@ function drawStampOnCanvas(ctx, node, containerRect, scale = 1) {
     ctx.font = `${f.fontWeight || 600} ${parseFloat(f.fontSize) || 10}px ${f.fontFamily || "sans-serif"}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    const labelText = part.el.textContent.trim();
-    if (shape === "crown") ctx.fillText(labelText, part.cx, part.cy, Math.max(1, part.w));
+    const labelText = (shape === "crown" && part.el.classList.contains("visa-city") ? (part.el.innerText || part.el.textContent) : part.el.textContent).trim();
+    if (shape === "crown" && part.el.classList.contains("visa-city") && labelText.includes("\n")) {
+      const lines = labelText.split(/\n+/).map(line => line.trim()).filter(Boolean);
+      const lineHeight = (parseFloat(f.fontSize) || 10) * 0.92;
+      const startY = part.cy - ((lines.length - 1) * lineHeight) / 2;
+      lines.forEach((line, i) => ctx.fillText(line, part.cx, startY + i * lineHeight, Math.max(1, part.w)));
+    } else if (shape === "crown") ctx.fillText(labelText, part.cx, part.cy, Math.max(1, part.w));
     else ctx.fillText(labelText, part.cx, part.cy);
     ctx.restore();
   };
@@ -2879,7 +2884,11 @@ function stampNodeHtml(item, selId = selectedStampId) {
   const label = stop ? stop.label : String(item.city).toUpperCase();
   const { ink, shape } = parseStyle(item.style);
   const crown = shape === "crown";
-  const crownCitySize = Math.min(15, Math.max(8.5, 150 / Math.max(1, String(label).length)));
+  const crownWords = String(label).trim().split(/\s+/).filter(Boolean);
+  const crownCitySize = crownWords.length > 1 ? 11 : Math.min(15, Math.max(7, 132 / Math.max(1, String(label).length * 0.72)));
+  const crownCityHtml = crownWords.length > 1
+    ? crownWords.map(word => escapeHtml(word)).join("<br>")
+    : escapeHtml(label);
   return `
     <div class="visa-stamp-node ${item.id === selId ? "selected" : ""}" data-stamp-id="${Number(item.id)}"
          style="left:${item.x ?? 50}%; top:${item.y ?? 50}%; transform:${nodeTransform(item)};">
@@ -2888,7 +2897,7 @@ function stampNodeHtml(item, selId = selectedStampId) {
           ${crown ? `<img class="crown-frame" src="${crownSrc(ink)}" alt="">` : ""}
           <div class="visa-stamp-inner">
             ${crown ? "" : `<div class="visa-country ${String(label).toUpperCase() === "SINGAPORE" ? "singapore-country" : ""}">${escapeHtml(country)}</div><div class="visa-dotted"></div>`}
-            <div class="visa-city ${String(label).toUpperCase() === "SINGAPORE" ? "singapore-label" : ""}" ${crown ? `style="font-size:${crownCitySize}px"` : ""}>${escapeHtml(label)}</div>
+            <div class="visa-city ${String(label).toUpperCase() === "SINGAPORE" ? "singapore-label" : ""}" ${crown ? `style="font-size:${crownCitySize}px"` : ""}>${crown ? crownCityHtml : escapeHtml(label)}</div>
             ${crown ? "" : `<div class="visa-dotted"></div>`}
             <div class="visa-tour">${crown ? "XX : COSMOS" : "✦ XX : COSMOS TOUR ✦"}</div>
           </div>
