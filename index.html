@@ -552,7 +552,10 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   #intro{position:fixed;inset:0;z-index:1000;background:#fff;color:#0a0a0c;font-family:'JetBrains Mono',ui-monospace,monospace;
     -webkit-font-smoothing:antialiased;touch-action:none;transition:opacity .6s ease}
   #intro.fade{opacity:0;pointer-events:none}
-  #introStage{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0}
+  #introStage{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;pointer-events:none}
+  /* Keep the desktop language controls above the full-screen particle canvas. */
+  .intro-ui{z-index:2}
+  .intro-skip{z-index:3}
   #introStage.ready{opacity:1}
   .intro-flash{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;pointer-events:none;
     background:radial-gradient(circle,#0a0a0c 0%,rgba(10,10,12,.8) 30%,rgba(10,10,12,0) 70%);opacity:0}
@@ -4303,8 +4306,8 @@ function renderEncoreStats(){
  const land=document.getElementById('encoreLand'); if(land)land.setAttribute('d',MAP.land);
  const pins=document.getElementById('encoreMapPins'); if(!pins)return;
  const max=Math.max(1,...encoreStats.map(r=>r.wishes));
- // ENCORE_CITIES entries are [region, country, city, latitude, longitude].
- pins.innerHTML=encoreStats.map(r=>{const c=ENCORE_CITIES.find(x=>x[2].toLowerCase()===r.city.toLowerCase()&&x[1].toLowerCase()===r.country.toLowerCase())||ENCORE_CITIES.find(x=>x[2].toLowerCase()===r.city.toLowerCase());if(!c)return '';const lat=c[3],lon=c[4],x=(lon+180)/360*900,y=(90-lat)/180*403,rad=3+Math.sqrt(r.wishes/max)*9;return `<circle class="encore-pin" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}"><title>${escapeHtml(encoreLabel("cities",r.city))}, ${escapeHtml(encoreLabel("countries",r.country))} · ${r.wishes}</title></circle>`;}).join('');
+ // ENCORE_CITIES entries are objects: {region, country, city, lat, lon}.
+ pins.innerHTML=encoreStats.map(r=>{const c=ENCORE_CITIES.find(x=>x.city.toLowerCase()===r.city.toLowerCase()&&x.country.toLowerCase()===r.country.toLowerCase())||ENCORE_CITIES.find(x=>x.city.toLowerCase()===r.city.toLowerCase());if(!c)return '';const lat=c.lat,lon=c.lon,x=(lon+180)/360*900,y=(90-lat)/180*403,rad=3+Math.sqrt(r.wishes/max)*9;return `<circle class="encore-pin" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}"><title>${escapeHtml(encoreLabel("cities",r.city))}, ${escapeHtml(encoreLabel("countries",r.country))} · ${r.wishes}</title></circle>`;}).join('');
 }
 function loadEncoreStats(){
  const status=document.getElementById('encoreDataStatus');
@@ -4848,8 +4851,15 @@ void main(){
   }
   function onPageShow(e) { if (e.persisted && !closed && !leaving && gl) showAssembled(); }
 
-  langBtns.forEach((b) => {
-    b.addEventListener("click", () => { highlight(b.dataset.introLang); choose(b.dataset.introLang); });
+  // Delegate language selection from the overlay so all four buttons remain
+  // clickable even if the intro canvas or its animation changes stacking.
+  intro.addEventListener("click", (e) => {
+    const button = e.target && e.target.closest && e.target.closest("[data-intro-lang]");
+    if (!button || !intro.contains(button)) return;
+    e.preventDefault();
+    const lang = button.dataset.introLang;
+    highlight(lang);
+    choose(lang);
   });
   skipBtn.addEventListener("click", fastForward);
   document.getElementById("introReplay").addEventListener("click", () => { if (!leaving && gl && !REDUCED) play(); });
