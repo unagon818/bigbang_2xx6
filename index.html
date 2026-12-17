@@ -647,7 +647,12 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   #encoreAnotherWishBtn{margin-top:14px}
   #encoreAnotherWishBtn[hidden],#encoreSubmitBtn[hidden],#encoreAddBtn[hidden]{display:none!important}
   .encore-map-wrap{background:#0b0b10;border:1px solid var(--line);padding:8px;}
-  #encoreMap{display:block;width:100%;height:auto;min-height:150px}
+  #encoreMap{display:block;width:100%;height:auto;min-height:150px;touch-action:none;cursor:grab;user-select:none;outline:none}
+  #encoreMap.is-dragging{cursor:grabbing}
+  .encore-map-controls{display:flex;align-items:center;gap:6px;padding:7px 2px 1px}
+  .encore-map-controls button{min-width:29px;height:27px;padding:0 8px;border:1px solid var(--line-strong);background:#14141b;color:var(--ink);font:11px var(--mono);cursor:pointer}
+  .encore-map-controls button:hover{background:#252530}
+  .encore-map-controls small{margin-left:auto;color:var(--muted);font:9px var(--mono);letter-spacing:.06em}
   .encore-land{fill:#292932;stroke:#44444d;stroke-width:.55;opacity:.82}
   .encore-pin{fill:#f2e8d8;stroke:#111;stroke-width:1.5;opacity:.88;cursor:default}
   .encore-map-legend{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 5px 2px;font-size:10px;color:var(--muted)}
@@ -863,10 +868,18 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
         <div class="panel encore-stats-panel">
           <div class="encore-stats-head"><span data-i18n="encoreMapTitle">WORLDWIDE WISH MAP</span><span id="encoreTotal">—</span></div>
           <div class="encore-map-wrap">
-            <svg id="encoreMap" viewBox="0 0 900 403" role="img" aria-label="Encore city wish map">
-              <path class="encore-land" id="encoreLand"></path>
-              <g id="encoreMapPins"></g>
+            <svg id="encoreMap" viewBox="0 0 900 403" role="img" aria-label="Encore city wish map" tabindex="0">
+              <g id="encoreMapViewport">
+                <path class="encore-land" id="encoreLand"></path>
+                <g id="encoreMapPins"></g>
+              </g>
             </svg>
+            <div class="encore-map-controls" aria-label="Map controls">
+              <button type="button" id="encoreMapZoomIn" aria-label="Zoom in">＋</button>
+              <button type="button" id="encoreMapZoomOut" aria-label="Zoom out">－</button>
+              <button type="button" id="encoreMapReset" aria-label="Reset map">RESET</button>
+              <small>DRAG TO MOVE · SCROLL TO ZOOM</small>
+            </div>
             <div class="encore-map-legend"><span><i></i><span data-i18n="encoreMapLegend">許願城市</span></span><small data-i18n="encoreMapHint">圓點越大，許願越多</small></div>
           </div>
           <div class="encore-ranking-head" data-i18n="encoreTopTitle">TOP 10 WISH CITIES</div>
@@ -4306,10 +4319,32 @@ function renderEncoreStats(){
  const land=document.getElementById('encoreLand'); if(land)land.setAttribute('d',MAP.land);
  const pins=document.getElementById('encoreMapPins'); if(!pins)return;
  const max=Math.max(1,...encoreStats.map(r=>r.wishes));
- // ENCORE_CITIES entries are objects: {region, country, city, lat, lon}.
- pins.innerHTML=encoreStats.map(r=>{const c=ENCORE_CITIES.find(x=>x.city.toLowerCase()===r.city.toLowerCase()&&x.country.toLowerCase()===r.country.toLowerCase())||ENCORE_CITIES.find(x=>x.city.toLowerCase()===r.city.toLowerCase());if(!c)return '';const lat=c.lat,lon=c.lon,x=(lon+180)/360*900,y=(90-lat)/180*403,rad=3+Math.sqrt(r.wishes/max)*9;return `<circle class="encore-pin" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}"><title>${escapeHtml(encoreLabel("cities",r.city))}, ${escapeHtml(encoreLabel("countries",r.country))} · ${r.wishes}</title></circle>`;}).join('');
+ // Project city coordinates with the same Natural Earth projection/central meridian as the map artwork.
+ pins.innerHTML=encoreStats.map(r=>{const c=ENCORE_CITIES.find(x=>x.city.toLowerCase()===r.city.toLowerCase()&&x.country.toLowerCase()===r.country.toLowerCase())||ENCORE_CITIES.find(x=>x.city.toLowerCase()===r.city.toLowerCase());if(!c)return '';const [x,y]=encoreProject(c.lon,c.lat),rad=3+Math.sqrt(r.wishes/max)*9;return `<circle class="encore-pin" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}"><title>${escapeHtml(encoreLabel("cities",r.city))}, ${escapeHtml(encoreLabel("countries",r.country))} · ${r.wishes}</title></circle>`;}).join('');
+}
+function encoreProject(lon,lat){
+ const lambda=((lon-150+540)%360-180)*Math.PI/180,phi=lat*Math.PI/180,p2=phi*phi,p4=p2*p2,p6=p4*p2,p12=p6*p6;
+ const x=lambda*(.8707-.131979*p2+p12*(-.013791+p2*(.003971*p2-.001529*p4)));
+ const y=phi*(1.007226+p2*(.015085+p4*(-.044475+.028874*p2-.005916*p4)));
+ return [485.19516942+203.49321818*x,231.75050214-203.93607753*y];
+}
+function initEncoreMapControls(){
+ const svg=document.getElementById('encoreMap');if(!svg||svg.dataset.controlsReady)return;svg.dataset.controlsReady='1';
+ const initial={x:0,y:0,w:900,h:403};let view={...initial},drag=null;
+ const apply=()=>svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);
+ const clamp=()=>{view.w=Math.max(112.5,Math.min(900,view.w));view.h=view.w*403/900;view.x=Math.max(0,Math.min(900-view.w,view.x));view.y=Math.max(0,Math.min(403-view.h,view.y));};
+ const zoom=(factor,cx=450,cy=201.5)=>{const nw=Math.max(112.5,Math.min(900,view.w*factor)),ratio=nw/view.w;view.x=cx-(cx-view.x)*ratio;view.y=cy-(cy-view.y)*ratio;view.w=nw;view.h=nw*403/900;clamp();apply();};
+ const point=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=svg.getScreenCTM();return m?pt.matrixTransform(m.inverse()):{x:450,y:201.5};};
+ document.getElementById('encoreMapZoomIn')?.addEventListener('click',()=>zoom(.75));
+ document.getElementById('encoreMapZoomOut')?.addEventListener('click',()=>zoom(1.33));
+ document.getElementById('encoreMapReset')?.addEventListener('click',()=>{view={...initial};apply();});
+ svg.addEventListener('wheel',e=>{e.preventDefault();const p=point(e);zoom(e.deltaY<0?.82:1.22,p.x,p.y);},{passive:false});
+ svg.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};svg.setPointerCapture(e.pointerId);svg.classList.add('is-dragging');});
+ svg.addEventListener('pointermove',e=>{if(!drag)return;const rect=svg.getBoundingClientRect(),sx=view.w/rect.width,sy=view.h/rect.height;view.x=drag.vx-(e.clientX-drag.x)*sx;view.y=drag.vy-(e.clientY-drag.y)*sy;clamp();apply();});
+ const stop=()=>{drag=null;svg.classList.remove('is-dragging');};svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);svg.addEventListener('lostpointercapture',stop);
 }
 function loadEncoreStats(){
+ initEncoreMapControls();
  const status=document.getElementById('encoreDataStatus');
  if(!ENCORE_SUBMIT_URL||ENCORE_SUBMIT_URL.includes('PASTE_APPS_SCRIPT')){status.textContent=wishText('encoreError');return;}
  const callback='__encoreStatsCallback_'+Date.now()+'_'+Math.random().toString(36).slice(2);
