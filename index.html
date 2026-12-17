@@ -647,7 +647,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   #encoreAnotherWishBtn{margin-top:14px}
   #encoreAnotherWishBtn[hidden],#encoreSubmitBtn[hidden],#encoreAddBtn[hidden]{display:none!important}
   .encore-map-wrap{background:#0b0b10;border:1px solid var(--line);padding:8px;}
-  #encoreMap{display:block;width:100%;height:auto;min-height:150px;touch-action:none;cursor:grab;user-select:none;outline:none}
+  #encoreMap{display:block;width:100%;height:auto;min-height:150px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab;outline:none}
   #encoreMap.is-dragging{cursor:grabbing}
   .encore-map-controls{display:flex;align-items:center;gap:6px;padding:7px 2px 1px}
   .encore-map-controls button{min-width:29px;height:27px;padding:0 8px;border:1px solid var(--line-strong);background:#14141b;color:var(--ink);font:11px var(--mono);cursor:pointer}
@@ -4330,18 +4330,54 @@ function encoreProject(lon,lat){
 }
 function initEncoreMapControls(){
  const svg=document.getElementById('encoreMap');if(!svg||svg.dataset.controlsReady)return;svg.dataset.controlsReady='1';
- const initial={x:0,y:0,w:900,h:403};let view={...initial},drag=null;
+ const initial={x:0,y:0,w:900,h:403};let view={...initial};
+ const pointers=new Map();let gesture=null;
  const apply=()=>svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);
  const clamp=()=>{view.w=Math.max(112.5,Math.min(900,view.w));view.h=view.w*403/900;view.x=Math.max(0,Math.min(900-view.w,view.x));view.y=Math.max(0,Math.min(403-view.h,view.y));};
+ const point=(clientX,clientY)=>{const pt=svg.createSVGPoint();pt.x=clientX;pt.y=clientY;const m=svg.getScreenCTM();return m?pt.matrixTransform(m.inverse()):{x:450,y:201.5};};
  const zoom=(factor,cx=450,cy=201.5)=>{const nw=Math.max(112.5,Math.min(900,view.w*factor)),ratio=nw/view.w;view.x=cx-(cx-view.x)*ratio;view.y=cy-(cy-view.y)*ratio;view.w=nw;view.h=nw*403/900;clamp();apply();};
- const point=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=svg.getScreenCTM();return m?pt.matrixTransform(m.inverse()):{x:450,y:201.5};};
+ const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ const midpoint=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+ const beginGesture=()=>{
+   const pts=[...pointers.values()];
+   if(pts.length>=2){
+     const a=pts[0],b=pts[1],mid=midpoint(a,b);
+     gesture={type:'pinch',startView:{...view},startDistance:Math.max(1,distance(a,b)),anchor:point(mid.x,mid.y)};
+     svg.classList.add('is-dragging');
+   }else if(pts.length===1){
+     const a=pts[0];gesture={type:'pan',startX:a.x,startY:a.y,startView:{...view}};
+     svg.classList.add('is-dragging');
+   }else{gesture=null;svg.classList.remove('is-dragging');}
+ };
  document.getElementById('encoreMapZoomIn')?.addEventListener('click',()=>zoom(.75));
  document.getElementById('encoreMapZoomOut')?.addEventListener('click',()=>zoom(1.33));
  document.getElementById('encoreMapReset')?.addEventListener('click',()=>{view={...initial};apply();});
- svg.addEventListener('wheel',e=>{e.preventDefault();const p=point(e);zoom(e.deltaY<0?.82:1.22,p.x,p.y);},{passive:false});
- svg.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};svg.setPointerCapture(e.pointerId);svg.classList.add('is-dragging');});
- svg.addEventListener('pointermove',e=>{if(!drag)return;const rect=svg.getBoundingClientRect(),sx=view.w/rect.width,sy=view.h/rect.height;view.x=drag.vx-(e.clientX-drag.x)*sx;view.y=drag.vy-(e.clientY-drag.y)*sy;clamp();apply();});
- const stop=()=>{drag=null;svg.classList.remove('is-dragging');};svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);svg.addEventListener('lostpointercapture',stop);
+ svg.addEventListener('wheel',e=>{e.preventDefault();const p=point(e.clientX,e.clientY);zoom(e.deltaY<0?.82:1.22,p.x,p.y);},{passive:false});
+ svg.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='mouse'&&e.button!==0)return;
+   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   try{svg.setPointerCapture(e.pointerId);}catch(_){}
+   beginGesture();
+ });
+ svg.addEventListener('pointermove',e=>{
+   if(!pointers.has(e.pointerId))return;
+   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   const pts=[...pointers.values()];
+   if(pts.length>=2&&gesture?.type==='pinch'){
+     const ratio=gesture.startDistance/Math.max(1,distance(pts[0],pts[1]));
+     const nw=Math.max(112.5,Math.min(900,gesture.startView.w*ratio));
+     const scale=nw/gesture.startView.w,anchor=gesture.anchor;
+     view={x:anchor.x-(anchor.x-gesture.startView.x)*scale,y:anchor.y-(anchor.y-gesture.startView.y)*scale,w:nw,h:nw*403/900};
+     clamp();apply();
+   }else if(pts.length===1&&gesture?.type==='pan'){
+     const rect=svg.getBoundingClientRect(),sx=view.w/Math.max(1,rect.width),sy=view.h/Math.max(1,rect.height);
+     view.x=gesture.startView.x-(pts[0].x-gesture.startX)*sx;
+     view.y=gesture.startView.y-(pts[0].y-gesture.startY)*sy;
+     clamp();apply();
+   }else if(pts.length>=2&&gesture?.type!=='pinch'){beginGesture();}
+ });
+ const stop=e=>{if(e&&pointers.has(e.pointerId))pointers.delete(e.pointerId);beginGesture();};
+ svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);svg.addEventListener('lostpointercapture',stop);
 }
 function loadEncoreStats(){
  initEncoreMapControls();
