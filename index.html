@@ -4510,22 +4510,22 @@ async function createEncoreStoryPoster(){
  myCities=Array.isArray(myCities)?myCities.map(v=>String(v||'').trim()).filter(Boolean):[];
  if(myCities.length){
    // Put each selected city on its own centered line in the Story image.
-   const cityLines=myCities.map(v=>v.toUpperCase());const maxWidth=900;let fontSize=62;
+   const cityLines=myCities.map(v=>v.toUpperCase());const maxWidth=900;let fontSize=56;
    while(fontSize>30){ctx.font=`600 ${fontSize}px Arial,sans-serif`;if(cityLines.every(city=>ctx.measureText(city).width<=maxWidth))break;fontSize-=2;}
    ctx.fillStyle='#f3eadc';ctx.font=`600 ${fontSize}px Arial,sans-serif`;ctx.textAlign='center';
-   const lineHeight=fontSize*1.18;const firstY=425-((cityLines.length-1)*lineHeight/2);
+   const lineHeight=fontSize*1.18;const firstY=455-((cityLines.length-1)*lineHeight/2);
    cityLines.forEach((city,i)=>ctx.fillText(city,540,firstY+i*lineHeight,maxWidth));
- }else{ctx.fillStyle='#d8d0c4';ctx.font='500 24px Arial,sans-serif';ctx.textAlign='center';ctx.fillText(copy.personalHint.toUpperCase(),540,425,900);}
+ }else{ctx.fillStyle='#d8d0c4';ctx.font='500 24px Arial,sans-serif';ctx.textAlign='center';ctx.fillText(copy.personalHint.toUpperCase(),540,455,900);}
  // Use the complete, unzoomed SVG map so the image is independent of the visitor's map view.
  const svg=document.getElementById('encoreMap').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width','900');svg.setAttribute('height','403');svg.setAttribute('viewBox','0 0 900 403');
  const vp=svg.querySelector('#encoreMapViewport');if(vp)vp.removeAttribute('transform');
  const land=svg.querySelector('#encoreLand');if(land){land.setAttribute('fill','#33323a');land.setAttribute('stroke','#5b5961');}
  svg.querySelectorAll('.encore-pin').forEach(pin=>{pin.setAttribute('fill','#e8ddca');pin.setAttribute('stroke','#101014');});
  const svgText=new XMLSerializer().serializeToString(svg),svgUrl=URL.createObjectURL(new Blob([svgText],{type:'image/svg+xml;charset=utf-8'}));
- try{const mapImg=await loadStoryImage(svgUrl);ctx.drawImage(mapImg,100,520,880,394);}finally{URL.revokeObjectURL(svgUrl);}
- ctx.fillStyle='#dfc9a9';ctx.font='500 25px Arial,sans-serif';ctx.textAlign='center';ctx.fillText(`${total.toLocaleString()} ${copy.total.toUpperCase()}`,540,980);
- ctx.strokeStyle='#514e55';ctx.beginPath();ctx.moveTo(130,1030);ctx.lineTo(950,1030);ctx.stroke();
- ctx.fillStyle='#c9bfae';ctx.textAlign='left';ctx.font='500 23px Arial,sans-serif';ctx.fillText(copy.ranking.toUpperCase(),130,1085);
+ try{const mapImg=await loadStoryImage(svgUrl);ctx.drawImage(mapImg,100,550,880,364);}finally{URL.revokeObjectURL(svgUrl);}
+ ctx.fillStyle='#dfc9a9';ctx.font='500 25px Arial,sans-serif';ctx.textAlign='center';ctx.fillText(`${total.toLocaleString()} ${copy.total.toUpperCase()}`,540,950);
+ ctx.strokeStyle='#514e55';ctx.beginPath();ctx.moveTo(130,990);ctx.lineTo(950,990);ctx.stroke();
+ ctx.fillStyle='#c9bfae';ctx.textAlign='left';ctx.font='500 23px Arial,sans-serif';ctx.fillText(copy.ranking.toUpperCase(),130,1045);
  sorted.slice(0,5).forEach((r,i)=>{const y=1150+i*105;ctx.fillStyle=i===0?'#e3d1b7':'#c9c4bc';ctx.font='600 27px Arial,sans-serif';ctx.fillText(String(i+1).padStart(2,'0'),135,y);ctx.fillStyle='#f3eee6';ctx.font='600 30px Arial,sans-serif';ctx.fillText(r.city.toUpperCase(),220,y,570);ctx.textAlign='right';ctx.fillStyle='#d9cbb7';ctx.font='500 27px Arial,sans-serif';ctx.fillText(r.wishes.toLocaleString(),940,y);ctx.textAlign='left';ctx.strokeStyle='#34333a';ctx.beginPath();ctx.moveTo(130,y+32);ctx.lineTo(950,y+32);ctx.stroke();});
  ctx.textAlign='center';ctx.fillStyle='#f3eee6';ctx.font='600 46px Arial,sans-serif';ctx.fillText(copy.footer.toUpperCase(),540,1770);
  ctx.fillStyle='#aaa39a';ctx.font='20px Arial,sans-serif';ctx.fillText(copy.sub.toUpperCase(),540,1815);
