@@ -4509,13 +4509,12 @@ async function createEncoreStoryPoster(){
  let myCities=[];try{myCities=JSON.parse(localStorage.getItem('xxcosmos_last_encore_wish')||'[]');}catch(e){}
  myCities=Array.isArray(myCities)?myCities.map(v=>String(v||'').trim()).filter(Boolean):[];
  if(myCities.length){
-   const cityWords=myCities.map(v=>v.toUpperCase());let fontSize=62,lines=[];const maxWidth=900;
-   while(fontSize>=30){ctx.font=`600 ${fontSize}px Arial,sans-serif`;lines=[];let line='';
-     cityWords.forEach(city=>{const candidate=line?line+', '+city:city;if(ctx.measureText(candidate).width<=maxWidth){line=candidate;}else{if(line)lines.push(line);line=city;}});if(line)lines.push(line);
-     if(lines.length<=2&&lines.every(v=>ctx.measureText(v).width<=maxWidth))break;fontSize-=2;
-   }
+   // Put each selected city on its own centered line in the Story image.
+   const cityLines=myCities.map(v=>v.toUpperCase());const maxWidth=900;let fontSize=62;
+   while(fontSize>30){ctx.font=`600 ${fontSize}px Arial,sans-serif`;if(cityLines.every(city=>ctx.measureText(city).width<=maxWidth))break;fontSize-=2;}
    ctx.fillStyle='#f3eadc';ctx.font=`600 ${fontSize}px Arial,sans-serif`;ctx.textAlign='center';
-   const lineHeight=fontSize*1.18,firstY=425-((lines.length-1)*lineHeight/2);lines.slice(0,2).forEach((line,i)=>ctx.fillText(line,540,firstY+i*lineHeight,maxWidth));
+   const lineHeight=fontSize*1.18;const firstY=425-((cityLines.length-1)*lineHeight/2);
+   cityLines.forEach((city,i)=>ctx.fillText(city,540,firstY+i*lineHeight,maxWidth));
  }else{ctx.fillStyle='#d8d0c4';ctx.font='500 24px Arial,sans-serif';ctx.textAlign='center';ctx.fillText(copy.personalHint.toUpperCase(),540,425,900);}
  // Use the complete, unzoomed SVG map so the image is independent of the visitor's map view.
  const svg=document.getElementById('encoreMap').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width','900');svg.setAttribute('height','403');svg.setAttribute('viewBox','0 0 900 403');
