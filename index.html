@@ -453,7 +453,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
     .navlinks{display:none}
     .tabbar{display:flex;justify-content:space-around;align-items:stretch;overflow:visible;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(5,5,7,.96);
       backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));}
-    .tabbar a,.tabbar .tabbar-more{flex:1 1 20%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;font-size:9px;letter-spacing:.02em;color:var(--muted);text-decoration:none;background:transparent;border:0;padding:0 2px;white-space:nowrap;}
+    .tabbar a,.tabbar .tabbar-more{flex:1 1 16.6667%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;font-size:9px;letter-spacing:.02em;color:var(--muted);text-decoration:none;background:transparent;border:0;padding:0 2px;white-space:nowrap;}
     .tabbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
     .tabbar a.active,.tabbar .tabbar-more.active{color:#fff}
     .tabbar-more-menu{position:fixed;left:10px;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:69;background:rgba(12,12,16,.98);border:1px solid var(--line-strong);box-shadow:0 12px 36px rgba(0,0,0,.55);padding:7px;display:grid;gap:2px;}
@@ -905,7 +905,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
             <button class="btn primary" type="button" id="encoreStoryGenerate">SHARE TO INSTAGRAM STORY ↗</button>
             <p class="encore-story-note" id="encoreStoryNote"></p>
             <div class="encore-story-preview" id="encoreStoryPreview" hidden>
-              <img id="encoreStoryImage" alt="BIGBANG XX : COSMOS Global Encore Wish Story poster">
+              <img id="encoreStoryImage" alt="BIGBANG XX : COSMOS Global Encore Wish Story image">
               <div class="encore-story-actions">
                 <button class="btn primary" type="button" id="encoreStoryShare">SHARE ↗</button>
                 <button class="btn" type="button" id="encoreStoryDownload">DOWNLOAD PNG ↓</button>
@@ -1331,15 +1331,15 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
 <nav class="tabbar" id="tabbar" aria-label="Sections">
   <a href="#countdown" data-tab="countdown"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-tab-label="countdown">倒數</span></a>
   <a href="#tour" data-tab="tour"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9S9.4 3 12 3z"/></svg><span data-tab-label="tour">巡演</span></a>
-  <a href="#ticket" data-tab="ticket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg><span data-tab-label="ticket">票券</span></a>
-  <a href="#setlist" data-tab="setlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span data-tab-label="setlist">歌單</span></a>
+  <a href="#encore-wish" data-tab="encore-wish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z"/></svg><span data-tab-label="encore">安可許願</span></a>
+  <a href="#polaroid" data-tab="polaroid"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="11" r="4"/><path d="M7 18h10"/></svg><span data-tab-label="polaroid">拍立得</span></a>
+  <a href="#passport" data-tab="passport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z"/><circle cx="12" cy="11" r="4"/><path d="M9 18h6"/></svg><span data-tab-label="passport">巡演護照</span></a>
   <button type="button" class="tabbar-more" id="tabbarMore" aria-expanded="false" aria-controls="tabbarMoreMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span data-tab-label="more">更多</span></button>
 </nav>
 <div class="tabbar-more-menu" id="tabbarMoreMenu" hidden>
-  <a href="#encore-wish" data-more-link="encore-wish">安可場許願</a>
-  <a href="#polaroid" data-more-link="polaroid">拍立得</a>
-  <a href="#passport" data-more-link="passport">巡演護照</a>
+  <a href="#ticket" data-more-link="ticket">票券</a>
   <a href="#vip-identity" data-more-link="vip-identity">V.I.P 身份測驗</a>
+  <a href="#setlist" data-more-link="setlist">歌單</a>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -3906,19 +3906,19 @@ function bindTabbar() {
   }
   const updateTabLabels=()=>{
     const labels={
-      zh:{countdown:'倒數',tour:'巡演',ticket:'票券',setlist:'歌單',more:'更多',encore:'安可場許願',polaroid:'拍立得',passport:'巡演護照',identity:'V.I.P 身份測驗'},
+      zh:{countdown:'倒數',tour:'巡演',ticket:'票券',setlist:'歌單',more:'更多',encore:'安可許願',polaroid:'拍立得',passport:'巡演護照',identity:'V.I.P 身份測驗'},
       en:{countdown:'COUNTDOWN',tour:'TOUR',ticket:'TICKETS',setlist:'SONGS',more:'MORE',encore:'ENCORE WISH',polaroid:'POLAROID',passport:'PASSPORT',identity:'V.I.P QUIZ'},
       ko:{countdown:'카운트다운',tour:'투어',ticket:'티켓',setlist:'세트리스트',more:'더보기',encore:'앙코르 위시',polaroid:'폴라로이드',passport:'패스포트',identity:'V.I.P 퀴즈'},
       ja:{countdown:'カウントダウン',tour:'ツアー',ticket:'チケット',setlist:'曲目',more:'その他',encore:'アンコール希望',polaroid:'ポラロイド',passport:'パスポート',identity:'V.I.P クイズ'}
     };
     const d=labels[currentLang]||labels.en;
     document.querySelectorAll('[data-tab-label]').forEach(el=>el.textContent=d[el.dataset.tabLabel]||'');
-    const menuMap={'encore-wish':'encore','polaroid':'polaroid','passport':'passport','vip-identity':'identity'};
+    const menuMap={'ticket':'ticket','vip-identity':'identity','setlist':'setlist'};
     moreMenu?.querySelectorAll('[data-more-link]').forEach(a=>a.textContent=d[menuMap[a.dataset.moreLink]]||a.textContent);
   };
   window.refreshMobileTabLabels=updateTabLabels;updateTabLabels();
   if (!('IntersectionObserver' in window)) return;
-  const moreIds=['encore-wish','polaroid','passport','vip-identity'];
+  const moreIds=['ticket','vip-identity','setlist'];
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
@@ -3926,7 +3926,7 @@ function bindTabbar() {
       if(moreBtn)moreBtn.classList.toggle('active',moreIds.includes(en.target.id));
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
-  ['countdown','tour','ticket','setlist',...moreIds].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el);});
+  ['countdown','tour','encore-wish','polaroid','passport','ticket','vip-identity','setlist'].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el);});
 }
 
 /* =========================================================
@@ -4485,8 +4485,8 @@ function initEncoreMapControls(){
  svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);svg.addEventListener('lostpointercapture',stop);
 }
 const ENCORE_STORY_COPY={
- zh:{button:'分享到 Instagram Story ↗',note:'產生 9:16 許願海報，可儲存或使用手機分享。',top:'全球安可場許願榜',myWish:'我的安可場許願',cityLabel:'我的許願城市',personalHint:'送出許願後，這裡就會顯示你選擇的城市。',total:'全球許願總數',ranking:'全球許願城市 TOP 5',footer:'LET’S MEET AGAIN.',sub:'V.I.Ps AROUND THE WORLD ARE WAITING.',share:'分享圖片 ↗',download:'下載 PNG ↓',unsupported:'此裝置無法直接分享圖片，請先下載 PNG 再上傳 Instagram Story。',empty:'目前尚無許願統計資料。'},
- en:{button:'SHARE TO INSTAGRAM STORY ↗',note:'Create a 9:16 wish poster to save or share from your phone.',top:'GLOBAL ENCORE WISH',myWish:'MY ENCORE WISH',cityLabel:'MY WISH CITIES',personalHint:'YOUR CITIES WILL APPEAR HERE AFTER YOU SUBMIT A WISH.',total:'TOTAL GLOBAL WISHES',ranking:'TOP 5 WISH CITIES',footer:'LET’S MEET AGAIN.',sub:'V.I.Ps AROUND THE WORLD ARE WAITING.',share:'SHARE IMAGE ↗',download:'DOWNLOAD PNG ↓',unsupported:'Direct image sharing is unavailable on this device. Download the PNG and upload it to Instagram Story.',empty:'No wish statistics are available yet.'},
+ zh:{button:'分享到 Instagram Story ↗',note:'產生 9:16 許願圖片，可儲存或使用手機分享。',top:'全球安可場許願榜',myWish:'我的安可場許願',cityLabel:'我的許願城市',personalHint:'送出許願後，這裡就會顯示你選擇的城市。',total:'全球許願總數',ranking:'全球許願城市 TOP 5',footer:'LET’S MEET AGAIN.',sub:'V.I.Ps AROUND THE WORLD ARE WAITING.',share:'分享圖片 ↗',download:'下載 PNG ↓',unsupported:'此裝置無法直接分享圖片，請先下載 PNG 再上傳 Instagram Story。',empty:'目前尚無許願統計資料。'},
+ en:{button:'SHARE TO INSTAGRAM STORY ↗',note:'Create a 9:16 wish image to save or share from your phone.',top:'GLOBAL ENCORE WISH',myWish:'MY ENCORE WISH',cityLabel:'MY WISH CITIES',personalHint:'YOUR CITIES WILL APPEAR HERE AFTER YOU SUBMIT A WISH.',total:'TOTAL GLOBAL WISHES',ranking:'TOP 5 WISH CITIES',footer:'LET’S MEET AGAIN.',sub:'V.I.Ps AROUND THE WORLD ARE WAITING.',share:'SHARE IMAGE ↗',download:'DOWNLOAD PNG ↓',unsupported:'Direct image sharing is unavailable on this device. Download the PNG and upload it to Instagram Story.',empty:'No wish statistics are available yet.'},
  ko:{button:'인스타그램 스토리에 공유 ↗',note:'저장하거나 휴대폰에서 공유할 수 있는 9:16 포스터를 만듭니다.',top:'글로벌 앙코르 희망',myWish:'나의 앙코르 희망',cityLabel:'내가 희망하는 도시',personalHint:'희망을 제출하면 선택한 도시가 여기에 표시됩니다.',total:'전 세계 희망 수',ranking:'앙코르 희망 도시 TOP 5',footer:'다시 만나요.',sub:'전 세계 V.I.P가 기다리고 있어요.',share:'이미지 공유 ↗',download:'PNG 다운로드 ↓',unsupported:'이 기기에서는 바로 공유할 수 없습니다. PNG를 다운로드해 인스타그램 스토리에 올려 주세요.',empty:'아직 희망 통계가 없습니다.'},
  ja:{button:'Instagramストーリーズでシェア ↗',note:'保存・共有できる9:16のウィッシュポスターを作成します。',top:'世界アンコール希望ランキング',myWish:'私のアンコール希望',cityLabel:'私が希望する都市',personalHint:'希望を送信すると、選んだ都市がここに表示されます。',total:'世界の希望総数',ranking:'希望都市 TOP 5',footer:'また会いましょう。',sub:'世界中のV.I.Pが待っています。',share:'画像をシェア ↗',download:'PNGをダウンロード ↓',unsupported:'この端末では直接共有できません。PNGを保存してInstagramストーリーズに投稿してください。',empty:'現在、希望の統計データはありません。'}
 };
@@ -4517,7 +4517,7 @@ async function createEncoreStoryPoster(){
    ctx.fillStyle='#f3eadc';ctx.font=`600 ${fontSize}px Arial,sans-serif`;ctx.textAlign='center';
    const lineHeight=fontSize*1.18,firstY=425-((lines.length-1)*lineHeight/2);lines.slice(0,2).forEach((line,i)=>ctx.fillText(line,540,firstY+i*lineHeight,maxWidth));
  }else{ctx.fillStyle='#d8d0c4';ctx.font='500 24px Arial,sans-serif';ctx.textAlign='center';ctx.fillText(copy.personalHint.toUpperCase(),540,425,900);}
- // Use the complete, unzoomed SVG map so the poster is independent of the visitor's map view.
+ // Use the complete, unzoomed SVG map so the image is independent of the visitor's map view.
  const svg=document.getElementById('encoreMap').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width','900');svg.setAttribute('height','403');svg.setAttribute('viewBox','0 0 900 403');
  const vp=svg.querySelector('#encoreMapViewport');if(vp)vp.removeAttribute('transform');
  const land=svg.querySelector('#encoreLand');if(land){land.setAttribute('fill','#33323a');land.setAttribute('stroke','#5b5961');}
@@ -4573,7 +4573,12 @@ function loadEncoreQuota(onDone){
  const params=new URLSearchParams({action:'quota',deviceId:encoreDeviceId(),timezone:encoreTimezone(),ts:String(Date.now())});
  encoreJsonp(params,'__encoreQuotaCallback_',result=>{
    encoreQuotaRefreshPending=false;
-   if(result&&result.ok){encoreQuota={cities:Array.isArray(result.cities)?result.cities:[],remaining:Math.max(0,3-(result.count||0)),localDate:result.localDate||encoreLocalDate()};refreshEncorePersonalCities();renderEncoreRows();updateEncoreMidnightCountdown();if(onDone)onDone(true);}
+   if(result&&result.ok){
+     const cities=Array.isArray(result.cities)?result.cities:[];
+     const uniqueCities=[...new Map(cities.map(city=>[String(city).trim().toLocaleLowerCase(),String(city).trim()])).values()].filter(Boolean);
+     encoreQuota={cities:uniqueCities,remaining:Math.max(0,3-uniqueCities.length),localDate:result.localDate||encoreLocalDate()};
+     refreshEncorePersonalCities();renderEncoreRows();updateEncoreMidnightCountdown();if(onDone)onDone(true);
+   }
    else{const status=document.getElementById('encoreSubmitStatus');if(status)status.textContent=(result&&result.message)||wishText('encoreError');if(onDone)onDone(false);}
  });
 }
@@ -4589,12 +4594,16 @@ function submitEncoreWish(){
  encoreJsonp(params,'__encoreWishCallback_',result=>{
    btn.disabled=false;
    if(result&&result.ok){
-     encoreQuota={cities:Array.isArray(result.cities)?result.cities:encoreQuota.cities.concat([selected.city]),remaining:Math.max(0,3-(result.count||0)),localDate:result.localDate||encoreQuota.localDate};
+     const returnedCities=Array.isArray(result.cities)?result.cities:encoreQuota.cities.concat([selected.city]);
+     const uniqueCities=[...new Map(returnedCities.map(city=>[String(city).trim().toLocaleLowerCase(),String(city).trim()])).values()].filter(Boolean);
+     encoreQuota={cities:uniqueCities,remaining:Math.max(0,3-uniqueCities.length),localDate:result.localDate||encoreQuota.localDate};
      refreshEncorePersonalCities();encoreLastSuccess={added:[selected.city],remaining:encoreQuota.remaining};encoreSubmitted=true;
      status.textContent=encoreSuccessText(encoreLastSuccess.added,encoreLastSuccess.remaining);status.classList.add('encore-success');
      encoreRows=[{region:'',country:'',city:''}];renderEncoreRows();
      const actions=document.getElementById('encoreSuccessActions');if(actions)actions.hidden=false;
      showToast(currentLang==='zh'?'許願成功！💛':'Wish submitted! 💛');setTimeout(loadEncoreStats,1000);updateEncoreMidnightCountdown();
+     // Re-read the server's merged daily records to keep the UI and saved quota in sync.
+     loadEncoreQuota();
    }else{
      status.textContent=(result&&result.message)||wishText('encoreError');
      if(result&&(result.code==='DAILY_LIMIT'||result.code==='DUPLICATE_CITY'))loadEncoreQuota();
