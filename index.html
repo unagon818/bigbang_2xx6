@@ -451,9 +451,10 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
     /* Mobile uses the fixed bottom tab bar, so hide the five hero shortcut buttons. */
     .hero .actions{display:none !important}
     .navlinks{display:none}
-    .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(5,5,7,.94);
+    .tabbar{display:flex;overflow-x:auto;scrollbar-width:none;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(5,5,7,.94);
       backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:7px 0 calc(7px + env(safe-area-inset-bottom))}
-    .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;letter-spacing:.1em;color:var(--muted)}
+    .tabbar::-webkit-scrollbar{display:none}
+    .tabbar a{flex:0 0 64px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;letter-spacing:.02em;color:var(--muted)}
     .tabbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
     .tabbar a.active{color:#fff}
     body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
@@ -526,7 +527,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .vip-badge-kicker{font:10px var(--mono);letter-spacing:.3em;color:#bcbcc7;margin:12px 0}.vip-badge-name{font:800 clamp(23px,4vw,34px) var(--display);letter-spacing:.08em;margin:5px 0;color:#f4e7bd}.vip-badge-score{font:12px var(--mono);letter-spacing:.18em;color:#d1d1d8;margin-top:12px}.vip-badge-foot{font:9px var(--mono);letter-spacing:.16em;color:#92929e;margin-top:18px}
   .vip-result-note{text-align:center;color:var(--muted);font-size:12px;margin:10px 0 16px}
   @media(max-width:900px){.vip-quiz-shell{grid-template-columns:1fr}}
-  @media(max-width:640px){.vip-quiz-card,.vip-side{padding:17px}.vip-badge-art{padding:28px 16px}.tabbar{grid-template-columns:repeat(6,1fr)}}
+  @media(max-width:640px){.vip-quiz-card,.vip-side{padding:17px}.vip-badge-art{padding:28px 16px}}
 
   @media print{
     @page{size:A4 portrait;margin:12mm}
@@ -625,6 +626,37 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
 .countdown-empty{position:relative;border:1px dashed #444;padding:28px 16px;text-align:center;color:#999;font-size:12px}
 @media(max-width:620px){.countdown-panel{padding:22px 15px}.countdown-setup-row{grid-template-columns:1fr}.countdown-numbers{gap:clamp(18px,7vw,34px);margin-top:24px}.countdown-unit{min-width:45px}.countdown-tabs{gap:7px}.countdown-tab{padding:9px 13px}.countdown-tab-remove{width:27px;height:27px;flex-basis:27px;font-size:18px}}
 
+
+  /* Encore city wishes */
+  #encore-wish{background:var(--bg);}
+  .encore-layout{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);gap:16px;align-items:start}
+  .encore-form-panel,.encore-stats-panel{padding:20px;min-width:0}
+  .encore-form-head,.encore-stats-head{display:flex;justify-content:space-between;gap:12px;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);margin-bottom:16px}
+  .encore-rows{display:flex;flex-direction:column;gap:12px}
+  .encore-row{border:1px solid var(--line);padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:9px;position:relative}
+  .encore-row-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted)}
+  .encore-row label{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--muted);margin-bottom:5px}
+  .encore-row select{width:100%;min-width:0;padding:10px 9px;background:#09090d;border:1px solid var(--line-strong);color:var(--ink);font-size:12px;outline:none}
+  .encore-row .encore-city-field{grid-column:1/-1}
+  .encore-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+  .encore-note,.encore-data-status{font-size:11px;line-height:1.7;color:var(--muted);margin:12px 0 0}
+  .encore-data-status.encore-success{font-size:13px;color:var(--ink);font-weight:600;margin-top:16px}
+  #encoreAnotherWishBtn{margin-top:14px}
+  #encoreAnotherWishBtn[hidden],#encoreSubmitBtn[hidden],#encoreAddBtn[hidden]{display:none!important}
+  .encore-map-wrap{background:#0b0b10;border:1px solid var(--line);padding:8px;}
+  #encoreMap{display:block;width:100%;height:auto;min-height:150px}
+  .encore-land{fill:#292932;stroke:#44444d;stroke-width:.55;opacity:.82}
+  .encore-pin{fill:#f2e8d8;stroke:#111;stroke-width:1.5;opacity:.88;cursor:default}
+  .encore-map-legend{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 5px 2px;font-size:10px;color:var(--muted)}
+  .encore-map-legend span{display:flex;align-items:center;gap:6px}.encore-map-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#f2e8d8}
+  .encore-ranking-head{font-family:var(--mono);font-size:11px;letter-spacing:.14em;margin:17px 0 8px;color:var(--muted)}
+  .encore-top-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;counter-reset:wish}
+  .encore-top-list li{counter-increment:wish;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:12px}
+  .encore-top-list li::before{content:counter(wish,decimal-leading-zero);font-family:var(--mono);font-size:10px;color:var(--muted);margin-right:3px}
+  .encore-top-city{flex:1}.encore-top-count{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  @media(max-width:900px){.encore-layout{grid-template-columns:1fr}}
+  @media(max-width:600px){.encore-form-panel,.encore-stats-panel{padding:14px}.encore-row{grid-template-columns:1fr}.encore-row .encore-city-field{grid-column:auto}.encore-top-list{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -652,12 +684,13 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
       <div class="nav-right">
         <div class="navlinks">
           <a href="#countdown" data-i18n="navCountdown">演唱會倒數</a>
-          <a href="#tour" data-i18n="navTour">巡演地圖與場次</a>
-          <a href="#ticket" data-i18n="navTicket">紀念票券</a>
-          <a href="#passport" data-i18n="navPassport">V.I.P 護照</a>
+          <a href="#tour" data-i18n="navTour">世界巡演地圖與行程</a>
+          <a href="#encore-wish" data-i18n="navEncore">安可場許願</a>
           <a href="#polaroid" data-i18n="navPolaroid">拍立得</a>
-          <a href="#setlist" data-i18n="navSetlist">2026 歌單</a>
-          <a href="#vip-identity">V.I.P IDENTITY</a>
+          <a href="#passport" data-i18n="navPassport">巡演護照</a>
+          <a href="#ticket" data-i18n="navTicket">V.I.P 紀念票券</a>
+          <a href="#vip-identity" data-i18n="navIdentity">身份測驗</a>
+          <a href="#setlist" data-i18n="navSetlist">演唱會歌單</a>
         </div>
         <div class="lang-toggle" role="group" aria-label="Language">
           <button class="lang-btn active" type="button" data-lang="zh" lang="zh-Hant" aria-label="中文"><span class="lf">中文</span><span class="ls">中</span></button>
@@ -802,80 +835,160 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
     </div>
   </section>
 
-  <section id="ticket">
+
+  <section id="encore-wish">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="kicker" data-i18n="secTicketKicker">03 / YOUR EXCLUSIVE ENTRY</div>
-          <h2 data-i18n="secTicketTitle">V.I.P COMMEMORATIVE TICKET</h2>
+          <div class="kicker" data-i18n="secEncoreKicker">03 / ENCORE CITY WISH</div>
+          <h2 data-i18n="secEncoreTitle">WHERE SHOULD WE MEET AGAIN?</h2>
         </div>
-        <div class="hint" data-i18n="secTicketHint">選擇城市與對應場次日期 · 匯出 PNG 或 PDF</div>
+        <div class="hint" data-i18n="encoreIntro">選擇你希望 BIGBANG 加開演出的城市，可許願最多 3 個城市。</div>
       </div>
-
-      <div class="ticket-layout">
-        <div class="bw-ticket" id="ticketPreview">
-          <img class="ticket-shape" id="ticketShape" alt="" aria-hidden="true">
-          <img class="bw-ticket-wm" id="ticketWm" alt="" aria-hidden="true">
-          <div class="bw-ticket-top">
-            <img class="bw-ticket-logo" data-img="lockupWhite" alt="BIGBANG XX : COSMOS">
+      <div class="encore-layout">
+        <div class="panel encore-form-panel">
+          <div class="encore-form-head"><span data-i18n="encoreGroup">YOUR WISH CITIES</span><span id="encoreCount">1 / 3</span></div>
+          <div id="encoreRows" class="encore-rows"></div>
+          <div class="encore-actions">
+            <button class="btn" type="button" id="encoreAddBtn" data-i18n="encoreAdd">＋ 新增城市</button>
+            <button class="btn primary" type="button" id="encoreSubmitBtn" data-i18n="encoreSubmit">送出許願 ↗</button>
           </div>
-          <div class="bw-ticket-body">
-            <div>
-              <div class="bw-ticket-city" id="ticketCity"></div>
-              <div class="bw-ticket-sub" id="ticketVenue"></div>
-            </div>
-            <div class="bw-ticket-stub">
-              <span>SEAT / NO.</span>
-              <b id="ticketSeat">VIP-01</b>
-            </div>
-          </div>
-          <div class="bw-ticket-footer">
-            <div>
-              <div id="ticketName">V.I.P GUEST</div>
-              <div id="ticketDate" style="color:#fff;margin-top:2px;font-weight:700"></div>
-            </div>
-            <img class="bw-barcode" id="ticketBarcode" alt="" aria-hidden="true">
-          </div>
+          <p class="encore-note" data-i18n="encoreFormNote">直接在本頁送出，最多可選擇 3 個不同城市。</p>
+          <div id="encoreSubmitStatus" class="encore-data-status" aria-live="polite"></div>
+          <button class="btn primary" type="button" id="encoreAnotherWishBtn" hidden>再次許願 ↗</button>
         </div>
-
-        <div class="panel ticket-fields">
-          <h3 data-i18n="ticketFormTitle">設計你的專屬票券</h3>
-          <p data-i18n="ticketFormDesc">選擇演唱會城市與對應場次日期，生成黑白紀念票並匯出圖片或 PDF。</p>
-
-          <label for="guestName" data-i18n="lblGuestName">V.I.P 名稱</label>
-          <input id="guestName" maxlength="28" data-i18n-ph="phGuestName" placeholder="你的 V.I.P 名稱">
-
-          <div class="fieldrow">
-            <div>
-              <label for="ticketCitySelect" data-i18n="lblGuestCity">演唱會城市</label>
-              <select id="ticketCitySelect"></select>
-            </div>
-            <div>
-              <label for="ticketDateSelect" data-i18n="lblGuestDate">演唱會日期</label>
-              <select id="ticketDateSelect"></select>
-            </div>
+        <div class="panel encore-stats-panel">
+          <div class="encore-stats-head"><span data-i18n="encoreMapTitle">WORLDWIDE WISH MAP</span><span id="encoreTotal">—</span></div>
+          <div class="encore-map-wrap">
+            <svg id="encoreMap" viewBox="0 0 900 403" role="img" aria-label="Encore city wish map">
+              <path class="encore-land" id="encoreLand"></path>
+              <g id="encoreMapPins"></g>
+            </svg>
+            <div class="encore-map-legend"><span><i></i><span data-i18n="encoreMapLegend">許願城市</span></span><small data-i18n="encoreMapHint">圓點越大，許願越多</small></div>
           </div>
-
-          <label for="guestSeat" data-i18n="lblGuestSeat">座位 / 紀念編號</label>
-          <input id="guestSeat" maxlength="18" placeholder="VIP / 001">
-
-          <div class="form-actions">
-            <details class="menu" id="ticketMenu">
-              <summary class="btn primary" data-i18n="btnExport">下載 ▾</summary>
-              <div class="menu-list">
-                <button type="button" data-export="ticket-png"><span data-i18n="exTicketPng">票券圖片</span><small>PNG</small></button>
-                <button type="button" data-export="ticket-pdf"><span data-i18n="exTicketPdf">票券 PDF</span><small>PDF</small></button>
-                <hr>
-                <button type="button" data-export="ticket-print"><span data-i18n="exPrint">列印</span><small>⎙</small></button>
-              </div>
-            </details>
-          </div>
+          <div class="encore-ranking-head" data-i18n="encoreTopTitle">TOP 10 WISH CITIES</div>
+          <ol id="encoreTopList" class="encore-top-list"><li data-i18n="encoreLoading">載入統計資料中…</li></ol>
+          <div id="encoreDataStatus" class="encore-data-status" aria-live="polite"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="passport">
+<section id="polaroid">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker" data-i18n="secPolyKicker">05 / POLAROID MAKER</div>
+          <h2 class="h-heavy" data-i18n="secPolyTitle">POLAROID</h2>
+        </div>
+        <div class="hint lg" data-i18n="secPolyHint">上傳照片，做成你的巡演拍立得</div>
+      </div>
+
+      <div class="poly-layout">
+        <div class="poly-stage">
+          <div class="polaroid" id="polaroidCard">
+            <div class="poly-inner">
+            <div class="poly-photo-wrap">
+              <canvas class="poly-photo" id="polyPhoto" width="1200" height="1067"></canvas>
+              <button type="button" class="poly-empty" id="polyEmpty"><span>＋</span><b data-i18n="polyUploadHint">點擊上傳照片</b></button>
+            </div>
+            <div class="poly-caption">
+              <div class="poly-caption-head">
+                <div class="poly-label" id="polyLabelOut"></div>
+                <div class="poly-date" id="polyDateOut">2026. 08. 19</div>
+              </div>
+              <div class="poly-panel">
+                <div class="poly-title" id="polyTitleOut"></div>
+                <div class="poly-sub" id="polySubOut"></div>
+              </div>
+            </div>
+            </div>
+            <div class="stamp-layer pass-through" id="polyStamps"></div>
+          </div>
+        </div>
+
+        <div class="panel poly-fields">
+          <h3 data-i18n="polyFormTitle">做一張拍立得</h3>
+          <p data-i18n="polyFormDesc"></p>
+
+          <div class="form-actions">
+            <label class="btn primary" for="polyFile" data-i18n="btnUpload">上傳照片</label>
+            <input type="file" id="polyFile" accept="image/*" hidden>
+            <button class="btn ghost" type="button" id="polyResetCrop" data-i18n="btnResetCrop">重設位置</button>
+          </div>
+
+          <label for="polyZoom"><span data-i18n="lblPolyZoom">照片縮放</span></label>
+          <div class="poly-zoom"><input type="range" id="polyZoom" min="100" max="400" value="100"><strong class="zoom-val" id="polyZoomVal">100%</strong></div>
+
+          <label data-i18n="lblPolyTone">色調</label>
+          <div class="seg" id="polyTones">
+            <button class="btn sm" type="button" data-tone="orig" data-i18n="toneOrig">原色</button>
+            <button class="btn sm" type="button" data-tone="bw" data-i18n="toneBw">黑白</button>
+            <button class="btn sm" type="button" data-tone="warm" data-i18n="toneWarm">復古暖色</button>
+            <button class="btn sm" type="button" id="polyGrain" aria-pressed="false" data-i18n="toneGrain">底片顆粒</button>
+          </div>
+
+          <label class="poly-date-toggle" for="polyShowDate"><input type="checkbox" id="polyShowDate" checked> <span data-i18n="lblPolyShowDate">顯示日期</span></label>
+          <div id="polyDateControls">
+            <label for="polyPhotoDate" data-i18n="lblPolyPhotoDate">拍立得日期</label>
+            <div class="poly-date-picker-row">
+              <input type="date" id="polyPhotoDate" value="2026-08-19">
+              <button class="btn sm poly-date-picker-open" type="button" id="polyPhotoDateOpen" aria-label="選擇拍立得日期" title="選擇日期">選擇日期</button>
+            </div>
+          </div>
+
+          <label for="polySong" data-i18n="lblPolySong">歌曲（自動帶入文字）</label>
+          <select id="polySong"></select>
+          <div class="fieldrow">
+            <div><label for="polyTitle" data-i18n="lblPolyTitle">歌名</label><input id="polyTitle" type="text" maxlength="28"></div>
+            <div><label for="polySub" data-i18n="lblPolySub">副標</label><input id="polySub" type="text" maxlength="36"></div>
+          </div>
+
+          <h4 class="sub-h" data-i18n="polyStampTitle">蓋上印章</h4>
+          <div class="fieldrow">
+            <div><label for="polyCity" data-i18n="lblPassCity">城市</label><select id="polyCity"></select></div>
+            <div><label for="polyDate" data-i18n="lblPassDate">演唱會日期</label><select id="polyDate"></select></div>
+          </div>
+          <div class="fieldrow">
+            <div>
+              <label for="polyShape" data-i18n="lblStampShape">印章造型</label>
+              <select id="polyShape">
+                <option value="oval" data-i18n="shapeOval">橢圓</option>
+                <option value="oct" data-i18n="shapeOct">八角</option>
+                <option value="circle" data-i18n="shapeCircle">圓形</option>
+                <option value="crown" data-i18n="shapeCrown">皇冠</option>
+              </select>
+            </div>
+            <div>
+              <label for="polyInk" data-i18n="lblStampInk">印章墨色</label>
+              <select id="polyInk">
+                <option value="red" data-i18n="inkRed">紅</option>
+                <option value="black" data-i18n="inkBlack">黑</option>
+                <option value="blue" data-i18n="inkBlue">藍</option>
+                <option value="gold" data-i18n="inkGold">金</option>
+                <option value="yellow" data-i18n="inkYellow">黃</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn" type="button" id="polyAddStamp" data-i18n="btnAddStamp">＋ 蓋上印章</button>
+            <details class="menu" id="polyMenu">
+              <summary class="btn primary" data-i18n="btnExport">下載 ▾</summary>
+              <div class="menu-list">
+                <button type="button" data-export="poly-png"><span data-i18n="exPolyPng">拍立得圖片</span><small>PNG</small></button>
+              </div>
+            </details>
+            <button class="btn ghost" type="button" id="polyClear" data-i18n="btnPolyClear">清除印章</button>
+          </div>
+          <div class="stamps" id="polyChips"></div>
+          <div class="poly-privacy" data-i18n="polyPrivacy">照片只會存在這台裝置的瀏覽器裡，不會上傳到任何地方。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section id="passport">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -1000,121 +1113,80 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
     </div>
   </section>
 
-  <section id="polaroid">
+<section id="ticket">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="kicker" data-i18n="secPolyKicker">05 / POLAROID MAKER</div>
-          <h2 class="h-heavy" data-i18n="secPolyTitle">POLAROID</h2>
+          <div class="kicker" data-i18n="secTicketKicker">03 / YOUR EXCLUSIVE ENTRY</div>
+          <h2 data-i18n="secTicketTitle">V.I.P COMMEMORATIVE TICKET</h2>
         </div>
-        <div class="hint lg" data-i18n="secPolyHint">上傳照片，做成你的巡演拍立得</div>
+        <div class="hint" data-i18n="secTicketHint">選擇城市與對應場次日期 · 匯出 PNG 或 PDF</div>
       </div>
 
-      <div class="poly-layout">
-        <div class="poly-stage">
-          <div class="polaroid" id="polaroidCard">
-            <div class="poly-inner">
-            <div class="poly-photo-wrap">
-              <canvas class="poly-photo" id="polyPhoto" width="1200" height="1067"></canvas>
-              <button type="button" class="poly-empty" id="polyEmpty"><span>＋</span><b data-i18n="polyUploadHint">點擊上傳照片</b></button>
+      <div class="ticket-layout">
+        <div class="bw-ticket" id="ticketPreview">
+          <img class="ticket-shape" id="ticketShape" alt="" aria-hidden="true">
+          <img class="bw-ticket-wm" id="ticketWm" alt="" aria-hidden="true">
+          <div class="bw-ticket-top">
+            <img class="bw-ticket-logo" data-img="lockupWhite" alt="BIGBANG XX : COSMOS">
+          </div>
+          <div class="bw-ticket-body">
+            <div>
+              <div class="bw-ticket-city" id="ticketCity"></div>
+              <div class="bw-ticket-sub" id="ticketVenue"></div>
             </div>
-            <div class="poly-caption">
-              <div class="poly-caption-head">
-                <div class="poly-label" id="polyLabelOut"></div>
-                <div class="poly-date" id="polyDateOut">2026. 08. 19</div>
-              </div>
-              <div class="poly-panel">
-                <div class="poly-title" id="polyTitleOut"></div>
-                <div class="poly-sub" id="polySubOut"></div>
-              </div>
+            <div class="bw-ticket-stub">
+              <span>SEAT / NO.</span>
+              <b id="ticketSeat">VIP-01</b>
             </div>
+          </div>
+          <div class="bw-ticket-footer">
+            <div>
+              <div id="ticketName">V.I.P GUEST</div>
+              <div id="ticketDate" style="color:#fff;margin-top:2px;font-weight:700"></div>
             </div>
-            <div class="stamp-layer pass-through" id="polyStamps"></div>
+            <img class="bw-barcode" id="ticketBarcode" alt="" aria-hidden="true">
           </div>
         </div>
 
-        <div class="panel poly-fields">
-          <h3 data-i18n="polyFormTitle">做一張拍立得</h3>
-          <p data-i18n="polyFormDesc"></p>
+        <div class="panel ticket-fields">
+          <h3 data-i18n="ticketFormTitle">設計你的專屬票券</h3>
+          <p data-i18n="ticketFormDesc">選擇演唱會城市與對應場次日期，生成黑白紀念票並匯出圖片或 PDF。</p>
 
-          <div class="form-actions">
-            <label class="btn primary" for="polyFile" data-i18n="btnUpload">上傳照片</label>
-            <input type="file" id="polyFile" accept="image/*" hidden>
-            <button class="btn ghost" type="button" id="polyResetCrop" data-i18n="btnResetCrop">重設位置</button>
-          </div>
+          <label for="guestName" data-i18n="lblGuestName">V.I.P 名稱</label>
+          <input id="guestName" maxlength="28" data-i18n-ph="phGuestName" placeholder="你的 V.I.P 名稱">
 
-          <label for="polyZoom"><span data-i18n="lblPolyZoom">照片縮放</span></label>
-          <div class="poly-zoom"><input type="range" id="polyZoom" min="100" max="400" value="100"><strong class="zoom-val" id="polyZoomVal">100%</strong></div>
-
-          <label data-i18n="lblPolyTone">色調</label>
-          <div class="seg" id="polyTones">
-            <button class="btn sm" type="button" data-tone="orig" data-i18n="toneOrig">原色</button>
-            <button class="btn sm" type="button" data-tone="bw" data-i18n="toneBw">黑白</button>
-            <button class="btn sm" type="button" data-tone="warm" data-i18n="toneWarm">復古暖色</button>
-            <button class="btn sm" type="button" id="polyGrain" aria-pressed="false" data-i18n="toneGrain">底片顆粒</button>
-          </div>
-
-          <label class="poly-date-toggle" for="polyShowDate"><input type="checkbox" id="polyShowDate" checked> <span data-i18n="lblPolyShowDate">顯示日期</span></label>
-          <div id="polyDateControls">
-            <label for="polyPhotoDate" data-i18n="lblPolyPhotoDate">拍立得日期</label>
-            <div class="poly-date-picker-row">
-              <input type="date" id="polyPhotoDate" value="2026-08-19">
-              <button class="btn sm poly-date-picker-open" type="button" id="polyPhotoDateOpen" aria-label="選擇拍立得日期" title="選擇日期">選擇日期</button>
-            </div>
-          </div>
-
-          <label for="polySong" data-i18n="lblPolySong">歌曲（自動帶入文字）</label>
-          <select id="polySong"></select>
-          <div class="fieldrow">
-            <div><label for="polyTitle" data-i18n="lblPolyTitle">歌名</label><input id="polyTitle" type="text" maxlength="28"></div>
-            <div><label for="polySub" data-i18n="lblPolySub">副標</label><input id="polySub" type="text" maxlength="36"></div>
-          </div>
-
-          <h4 class="sub-h" data-i18n="polyStampTitle">蓋上印章</h4>
-          <div class="fieldrow">
-            <div><label for="polyCity" data-i18n="lblPassCity">城市</label><select id="polyCity"></select></div>
-            <div><label for="polyDate" data-i18n="lblPassDate">演唱會日期</label><select id="polyDate"></select></div>
-          </div>
           <div class="fieldrow">
             <div>
-              <label for="polyShape" data-i18n="lblStampShape">印章造型</label>
-              <select id="polyShape">
-                <option value="oval" data-i18n="shapeOval">橢圓</option>
-                <option value="oct" data-i18n="shapeOct">八角</option>
-                <option value="circle" data-i18n="shapeCircle">圓形</option>
-                <option value="crown" data-i18n="shapeCrown">皇冠</option>
-              </select>
+              <label for="ticketCitySelect" data-i18n="lblGuestCity">演唱會城市</label>
+              <select id="ticketCitySelect"></select>
             </div>
             <div>
-              <label for="polyInk" data-i18n="lblStampInk">印章墨色</label>
-              <select id="polyInk">
-                <option value="red" data-i18n="inkRed">紅</option>
-                <option value="black" data-i18n="inkBlack">黑</option>
-                <option value="blue" data-i18n="inkBlue">藍</option>
-                <option value="gold" data-i18n="inkGold">金</option>
-                <option value="yellow" data-i18n="inkYellow">黃</option>
-              </select>
+              <label for="ticketDateSelect" data-i18n="lblGuestDate">演唱會日期</label>
+              <select id="ticketDateSelect"></select>
             </div>
           </div>
 
+          <label for="guestSeat" data-i18n="lblGuestSeat">座位 / 紀念編號</label>
+          <input id="guestSeat" maxlength="18" placeholder="VIP / 001">
+
           <div class="form-actions">
-            <button class="btn" type="button" id="polyAddStamp" data-i18n="btnAddStamp">＋ 蓋上印章</button>
-            <details class="menu" id="polyMenu">
+            <details class="menu" id="ticketMenu">
               <summary class="btn primary" data-i18n="btnExport">下載 ▾</summary>
               <div class="menu-list">
-                <button type="button" data-export="poly-png"><span data-i18n="exPolyPng">拍立得圖片</span><small>PNG</small></button>
+                <button type="button" data-export="ticket-png"><span data-i18n="exTicketPng">票券圖片</span><small>PNG</small></button>
+                <button type="button" data-export="ticket-pdf"><span data-i18n="exTicketPdf">票券 PDF</span><small>PDF</small></button>
+                <hr>
+                <button type="button" data-export="ticket-print"><span data-i18n="exPrint">列印</span><small>⎙</small></button>
               </div>
             </details>
-            <button class="btn ghost" type="button" id="polyClear" data-i18n="btnPolyClear">清除印章</button>
           </div>
-          <div class="stamps" id="polyChips"></div>
-          <div class="poly-privacy" data-i18n="polyPrivacy">照片只會存在這台裝置的瀏覽器裡，不會上傳到任何地方。</div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="vip-identity">
+<section id="vip-identity">
     <div class="wrap">
       <div class="section-head">
         <div><div class="kicker" id="vipSectionKicker">06 / KNOW YOUR LEGACY</div><h2 id="vipSectionTitle">V.I.P IDENTITY TEST</h2></div>
@@ -1153,7 +1225,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
     </div>
   </section>
 
-  <section id="setlist">
+<section id="setlist">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -1179,6 +1251,16 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
       <div class="notice" data-i18n="setlistNotice"></div>
     </div>
   </section>
+
+  
+
+  
+
+  
+
+  
+
+  
 </main>
 
 <footer>
@@ -1205,11 +1287,12 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
 
 <nav class="tabbar" id="tabbar" aria-label="Sections">
   <a href="#countdown" data-tab="countdown"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="tabCountdown">倒數</span></a>
-  <a href="#tour" data-tab="tour"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9S9.4 5.8 12 3z"/></svg><span data-i18n="tabTour">巡演</span></a>
-  <a href="#ticket" data-tab="ticket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg><span data-i18n="tabTicket">票券</span></a>
-  <a href="#passport" data-tab="passport"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg><span data-i18n="tabPassport">護照</span></a>
+  <a href="#tour" data-tab="tour"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9S9.4 3 12 3z"/></svg><span data-i18n="tabTour">巡演</span></a>
+  <a href="#encore-wish" data-tab="encore-wish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4.6-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.4-8 11-8 11z"/></svg><span data-i18n="tabEncore">許願</span></a>
   <a href="#polaroid" data-tab="polaroid"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><rect x="6.5" y="5.5" width="11" height="10"/></svg><span data-i18n="tabPolaroid">拍立得</span></a>
-  <a href="#vip-identity" data-tab="vip-identity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4 3 5-6 5 6 4-3-2 11H5L3 8z"/><path d="M5 21h14"/></svg><span>V.I.P</span></a>
+  <a href="#passport" data-tab="passport"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg><span data-i18n="tabPassport">護照</span></a>
+  <a href="#ticket" data-tab="ticket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg><span data-i18n="tabTicket">票券</span></a>
+  <a href="#vip-identity" data-tab="vip-identity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4 3 5-6 5 6 4-3-2 11H5L3 8z"/><path d="M5 21h14"/></svg><span data-i18n="tabIdentity">V.I.P</span></a>
   <a href="#setlist" data-tab="setlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span data-i18n="tabSetlist">歌單</span></a>
 </nav>
 
@@ -1224,7 +1307,7 @@ const IMG = {"lockupWhite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABwgAA
 
 const i18n = {
   zh: {
-    navCountdown: "演唱會倒數", tabCountdown: "倒數", countdownHeading: "我的演唱會倒數", countdownDaysBefore: "距離演唱會還有", countdownDaysAfter: "天", secCountdownKicker: "01 / 演唱會倒數", secCountdownTitle: "倒數 BIGBANG 的重逢時刻", secCountdownHint: "選擇你即將參加的演唱會場次，收藏多場並切換倒數。", countdownDesc: "選擇演唱會場次", countdownChoose: "＋ 新增場次", countdownAdd: "尚未加入場次，先選擇一場你即將參加的演唱會吧！", countdownEmpty: "天", countdownDays: "時", countdownHours: "分", countdownMinutes: "秒", countdownSeconds: "演出日", countdownToday: "移除",
+    navCountdown: "演唱會倒數", navEncore: "安可場許願", navIdentity: "身份測驗", tabEncore: "許願", tabPassport: "護照", tabTicket: "票券", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "希望下一站在哪裡？", encoreIntro: "選擇你希望 BIGBANG 加開演出的城市，可許願最多 3 個城市。", encoreGroup: "你的許願城市", encoreAdd: "＋ 新增城市", encoreRemove: "移除", encoreSubmit: "送出許願 ↗", encoreFormNote: "直接在本頁送出，最多可選擇 3 個不同城市。", encoreMapTitle: "全球安可場許願地圖", encoreMapLegend: "許願城市", encoreMapHint: "圓點越大，許願越多", encoreTopTitle: "許願城市 TOP 10", encoreLoading: "載入統計資料中…", encoreEmpty: "目前還沒有許願紀錄。", encoreError: "目前無法載入統計資料，請稍後再試。", encoreRegion: "選擇洲別", encoreCountry: "選擇國家／地區", encoreCity: "選擇城市", encoreFormGroup: "第 {n} 個城市", tabCountdown: "倒數", countdownHeading: "我的演唱會倒數", countdownDaysBefore: "距離演唱會還有", countdownDaysAfter: "天", secCountdownKicker: "01 / 演唱會倒數", secCountdownTitle: "倒數 BIGBANG 的重逢時刻", secCountdownHint: "選擇你即將參加的演唱會場次，收藏多場並切換倒數。", countdownDesc: "選擇演唱會場次", countdownChoose: "＋ 新增場次", countdownAdd: "尚未加入場次，先選擇一場你即將參加的演唱會吧！", countdownEmpty: "天", countdownDays: "時", countdownHours: "分", countdownMinutes: "秒", countdownSeconds: "演出日", countdownToday: "移除",
     navTour: "巡演地圖與場次", navTicket: "紀念票券", navPassport: "V.I.P 護照", navSetlist: "2026 歌單",
     heroIntro: "從 2006 到 2026。以純粹的黑與白映照二十週年宇宙軌跡，把每一座城市與舞台印記收進專屬護照。",
     heroBtnMap: "探索巡演場次 ↘", heroBtnPass: "開啟 V.I.P 護照", heroBtnSetlist: "2026 演唱會歌單", heroBtnTicket: "紀念票券", heroBtnPolaroid: "拍立得",
@@ -1242,10 +1325,10 @@ const i18n = {
     showsUnit: "場", showsN: "{n} 場",
     tourNotice: "城市、場館與日期整理自 YG Entertainment 公布行程及媒體報導（資料更新至 2026-12-13，共 {c} 城 {s} 場）。完成狀態依你裝置的今天日期自動計算；購票與後續加場以官方公告為準。",
     secTourKicker: "02 / 世界巡演地圖與行程", secTourTitle: "世界就是我們的舞台", secTourHint: "2026–2027 世界巡迴演唱會 · XX : COSMOS",
-    secTicketKicker: "03 / 專屬入場紀念", secTicketTitle: "V.I.P 紀念票券",
-    secPassKicker: "04 / 你的演唱會紀錄", secPassTitle: "巡演護照",
-    secPolyKicker: "05 / 拍立得製作區", secPolyTitle: "巡演拍立得",
-    secSetlistKicker: "07 / XX : COSMOS 歌曲清單", secSetlistTitle: "2026 世界巡演歌單",
+    secTicketKicker: "06 / 專屬入場紀念", secTicketTitle: "V.I.P 紀念票券",
+    secPassKicker: "05 / 你的演唱會紀錄", secPassTitle: "巡演護照",
+    secPolyKicker: "04 / 拍立得製作區", secPolyTitle: "巡演拍立得",
+    secSetlistKicker: "08 / XX : COSMOS 歌曲清單", secSetlistTitle: "2026 世界巡演歌單",
     secTicketHint: "選擇城市與對應場次日期 · 匯出 PNG 或 PDF",
     ticketFormTitle: "設計你的專屬票券", ticketFormDesc: "選擇演唱會城市與對應場次日期，生成黑白紀念票並匯出圖片或 PDF。",
     lblGuestName: "V.I.P 名稱", phGuestName: "你的 V.I.P 名稱", lblGuestCity: "演唱會城市", lblGuestDate: "演唱會日期", lblGuestSeat: "座位 / 紀念編號",
@@ -1303,7 +1386,7 @@ const i18n = {
     langName: "中文"
   },
   en: {
-    navCountdown: "COUNTDOWN", tabCountdown: "COUNTDOWN", countdownHeading: "MY CONCERT COUNTDOWN", countdownDaysBefore: "ONLY", countdownDaysAfter: "DAYS TO GO", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "COUNTING DOWN TO BIGBANG", secCountdownHint: "Choose your upcoming show, add multiple dates and switch between countdowns.", countdownDesc: "Select a concert show", countdownChoose: "＋ ADD A SHOW", countdownAdd: "No shows added yet. Choose a concert you are going to!", countdownEmpty: "DAYS", countdownDays: "HRS", countdownHours: "MINS", countdownMinutes: "SECS", countdownSeconds: "SHOW DAY", countdownToday: "REMOVE",
+    navCountdown: "COUNTDOWN", navEncore: "ENCORE WISH", navIdentity: "VIP QUIZ", tabEncore: "WISH", tabPassport: "PASSPORT", tabTicket: "TICKET", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "WHERE SHOULD WE MEET AGAIN?", encoreIntro: "Choose up to three cities where you hope BIGBANG will add encore shows.", encoreGroup: "YOUR WISH CITIES", encoreAdd: "＋ ADD CITY", encoreRemove: "REMOVE", encoreSubmit: "SUBMIT WISH ↗", encoreFormNote: "Submit your wishes directly on this page. Choose up to three different cities.", encoreMapTitle: "WORLDWIDE ENCORE WISH MAP", encoreMapLegend: "Wish cities", encoreMapHint: "Larger dots mean more wishes", encoreTopTitle: "TOP 10 WISH CITIES", encoreLoading: "Loading wish statistics…", encoreEmpty: "No wishes yet.", encoreError: "Wish statistics are temporarily unavailable.", encoreRegion: "SELECT REGION", encoreCountry: "SELECT COUNTRY", encoreCity: "SELECT CITY", encoreFormGroup: "CITY {n}", tabCountdown: "COUNTDOWN", countdownHeading: "MY CONCERT COUNTDOWN", countdownDaysBefore: "ONLY", countdownDaysAfter: "DAYS TO GO", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "COUNTING DOWN TO BIGBANG", secCountdownHint: "Choose your upcoming show, add multiple dates and switch between countdowns.", countdownDesc: "Select a concert show", countdownChoose: "＋ ADD A SHOW", countdownAdd: "No shows added yet. Choose a concert you are going to!", countdownEmpty: "DAYS", countdownDays: "HRS", countdownHours: "MINS", countdownMinutes: "SECS", countdownSeconds: "SHOW DAY", countdownToday: "REMOVE",
     navTour: "TOUR & DATES", navTicket: "TICKET", navPassport: "PASSPORT", navSetlist: "2026 SETLIST",
     heroIntro: "From 2006 to 2026. Monochrome cosmos celebrating 20 years—collect every city stamp in your V.I.P passport.",
     heroBtnMap: "EXPLORE TOUR DATES ↘", heroBtnPass: "OPEN V.I.P PASSPORT", heroBtnSetlist: "2026 SETLIST", heroBtnTicket: "COMMEMORATIVE TICKET", heroBtnPolaroid: "POLAROID",
@@ -1321,10 +1404,10 @@ const i18n = {
     showsUnit: "SHOWS", showsN: "{n} SHOWS",
     tourNotice: "Cities, venues and dates compiled from YG Entertainment's announced routing and press reports (updated 2026-12-13: {c} cities, {s} shows). Completion status is calculated from your device's date; check official channels for tickets and added dates.",
     secTourKicker: "02 / WORLD TOUR MAP & SCHEDULE", secTourTitle: "THE WORLD IS OUR STAGE", secTourHint: "2026–2027 WORLD TOUR · XX : COSMOS",
-    secTicketKicker: "03 / YOUR EXCLUSIVE ENTRY", secTicketTitle: "V.I.P COMMEMORATIVE TICKET",
-    secPassKicker: "04 / YOUR CONCERT JOURNAL", secPassTitle: "TOUR PASSPORT",
-    secPolyKicker: "05 / POLAROID MAKER", secPolyTitle: "TOUR POLAROID",
-    secSetlistKicker: "07 / XX : COSMOS SETLIST", secSetlistTitle: "2026 WORLD TOUR PLAYLIST",
+    secTicketKicker: "06 / YOUR EXCLUSIVE ENTRY", secTicketTitle: "V.I.P COMMEMORATIVE TICKET",
+    secPassKicker: "05 / YOUR CONCERT JOURNAL", secPassTitle: "TOUR PASSPORT",
+    secPolyKicker: "04 / POLAROID MAKER", secPolyTitle: "TOUR POLAROID",
+    secSetlistKicker: "08 / XX : COSMOS SETLIST", secSetlistTitle: "2026 WORLD TOUR PLAYLIST",
     secTicketHint: "Select city & show date · Export PNG or PDF",
     ticketFormTitle: "DESIGN YOUR TICKET", ticketFormDesc: "Choose a tour city and show date to generate and export your monochrome keepsake ticket.",
     lblGuestName: "V.I.P NAME", phGuestName: "Your V.I.P name", lblGuestCity: "CONCERT CITY", lblGuestDate: "SHOW DATE", lblGuestSeat: "SEAT / NO.",
@@ -1382,7 +1465,7 @@ const i18n = {
     langName: "English"
   },
   ko: {
-    navCountdown: "콘서트 카운트다운", tabCountdown: "카운트다운", countdownHeading: "나의 콘서트 카운트다운", countdownDaysBefore: "공연까지", countdownDaysAfter: "일 남음", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "BIGBANG과 만날 날까지", secCountdownHint: "참석할 공연을 선택하고 여러 날짜를 추가해 카운트다운을 전환하세요.", countdownDesc: "공연 날짜 선택", countdownChoose: "＋ 공연 추가", countdownAdd: "아직 추가한 공연이 없습니다. 참석할 공연을 선택하세요!", countdownEmpty: "일", countdownDays: "시간", countdownHours: "분", countdownMinutes: "초", countdownSeconds: "공연 당일", countdownToday: "삭제",
+    navCountdown: "콘서트 카운트다운", navEncore: "앙코르 희망", navIdentity: "팬 퀴즈", tabEncore: "희망", tabPassport: "여권", tabTicket: "티켓", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "다시 만나고 싶은 도시는?", encoreIntro: "BIGBANG의 앙코르 공연을 바라는 도시를 최대 3곳 선택하세요.", encoreGroup: "희망 도시", encoreAdd: "＋ 도시 추가", encoreRemove: "삭제", encoreSubmit: "희망 보내기 ↗", encoreFormNote: "이 페이지에서 바로 희망 도시를 제출할 수 있습니다. 최대 3개 도시를 선택하세요.", encoreMapTitle: "전 세계 앙코르 희망 지도", encoreMapLegend: "희망 도시", encoreMapHint: "점이 클수록 희망 수가 많습니다", encoreTopTitle: "희망 도시 TOP 10", encoreLoading: "통계를 불러오는 중…", encoreEmpty: "아직 희망이 없습니다.", encoreError: "통계를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.", encoreRegion: "지역 선택", encoreCountry: "국가/지역 선택", encoreCity: "도시 선택", encoreFormGroup: "도시 {n}", tabCountdown: "카운트다운", countdownHeading: "나의 콘서트 카운트다운", countdownDaysBefore: "공연까지", countdownDaysAfter: "일 남음", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "BIGBANG과 만날 날까지", secCountdownHint: "참석할 공연을 선택하고 여러 날짜를 추가해 카운트다운을 전환하세요.", countdownDesc: "공연 날짜 선택", countdownChoose: "＋ 공연 추가", countdownAdd: "아직 추가한 공연이 없습니다. 참석할 공연을 선택하세요!", countdownEmpty: "일", countdownDays: "시간", countdownHours: "분", countdownMinutes: "초", countdownSeconds: "공연 당일", countdownToday: "삭제",
     navTour: "투어 지도·일정", navTicket: "기념 티켓", navPassport: "V.I.P 여권", navSetlist: "2026 세트리스트",
     heroBtnMap: "투어 일정 보기 ↘", heroBtnPass: "V.I.P 여권 열기", heroBtnSetlist: "2026 콘서트 세트리스트", heroBtnTicket: "기념 티켓", heroBtnPolaroid: "폴라로이드",
     bNext: "다음 공연", bNow: "오늘 공연", bDate: "날짜", bShows: "완료 공연", bCities: "방문 도시", bPct: "달성률",
@@ -1399,10 +1482,10 @@ const i18n = {
     showsUnit: "회", showsN: "{n}회",
     tourNotice: "도시·공연장·날짜는 YG엔터테인먼트가 발표한 일정과 언론 보도를 바탕으로 정리했습니다(2026-12-13 기준, 총 {c}개 도시 {s}회 공연). 완료 여부는 기기의 오늘 날짜로 자동 계산되며, 예매 및 추가 공연은 공식 공지를 확인해 주세요.",
     secTourKicker: "02 / 월드 투어 지도 및 일정", secTourTitle: "세상은 우리의 무대", secTourHint: "2026–2027 월드 투어 · XX : COSMOS",
-    secTicketKicker: "03 / 나만의 입장 기념품", secTicketTitle: "V.I.P 기념 티켓",
-    secPassKicker: "04 / 나의 콘서트 기록", secPassTitle: "투어 여권",
-    secPolyKicker: "05 / 폴라로이드 만들기", secPolyTitle: "투어 폴라로이드",
-    secSetlistKicker: "07 / XX : COSMOS 세트리스트", secSetlistTitle: "2026 월드 투어 플레이리스트",
+    secTicketKicker: "06 / 나만의 입장 기념품", secTicketTitle: "V.I.P 기념 티켓",
+    secPassKicker: "05 / 나의 콘서트 기록", secPassTitle: "투어 여권",
+    secPolyKicker: "04 / 폴라로이드 만들기", secPolyTitle: "투어 폴라로이드",
+    secSetlistKicker: "08 / XX : COSMOS 세트리스트", secSetlistTitle: "2026 월드 투어 플레이리스트",
     secTicketHint: "도시와 공연 날짜 선택 · PNG 또는 PDF로 저장",
     ticketFormTitle: "나만의 티켓 만들기", ticketFormDesc: "공연 도시와 날짜를 고르면 흑백 기념 티켓이 만들어지고, 이미지나 PDF로 저장할 수 있어요.",
     lblGuestName: "V.I.P 이름", phGuestName: "V.I.P 이름을 입력하세요", lblGuestCity: "공연 도시", lblGuestDate: "공연 날짜", lblGuestSeat: "좌석 / 기념 번호",
@@ -1458,7 +1541,7 @@ const i18n = {
     langName: "한국어"
   },
   ja: {
-    navCountdown: "コンサートカウントダウン", tabCountdown: "カウントダウン", countdownHeading: "マイ・コンサートカウントダウン", countdownDaysBefore: "公演まであと", countdownDaysAfter: "日", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "BIGBANGに会える日まで", secCountdownHint: "参加予定の公演を選択し、複数の日程を追加して切り替えられます。", countdownDesc: "公演を選択", countdownChoose: "＋ 公演を追加", countdownAdd: "まだ公演が追加されていません。参加予定の公演を選択してください。", countdownEmpty: "日", countdownDays: "時間", countdownHours: "分", countdownMinutes: "秒", countdownSeconds: "公演当日", countdownToday: "削除",
+    navCountdown: "コンサートカウントダウン", navEncore: "アンコール希望", navIdentity: "ファンクイズ", tabEncore: "希望", tabPassport: "パスポート", tabTicket: "チケット", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "次はどの街で会いたい？", encoreIntro: "BIGBANGのアンコール公演を希望する都市を最大3つ選択してください。", encoreGroup: "希望する都市", encoreAdd: "＋ 都市を追加", encoreRemove: "削除", encoreSubmit: "希望を送信 ↗", encoreFormNote: "このページから直接送信できます。最大3つの都市を選択してください。", encoreMapTitle: "世界のアンコール希望マップ", encoreMapLegend: "希望都市", encoreMapHint: "点が大きいほど希望数が多い", encoreTopTitle: "希望都市 TOP 10", encoreLoading: "集計データを読み込み中…", encoreEmpty: "まだ希望はありません。", encoreError: "集計データを読み込めません。しばらくしてから再度お試しください。", encoreRegion: "地域を選択", encoreCountry: "国・地域を選択", encoreCity: "都市を選択", encoreFormGroup: "都市 {n}", tabCountdown: "カウントダウン", countdownHeading: "マイ・コンサートカウントダウン", countdownDaysBefore: "公演まであと", countdownDaysAfter: "日", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "BIGBANGに会える日まで", secCountdownHint: "参加予定の公演を選択し、複数の日程を追加して切り替えられます。", countdownDesc: "公演を選択", countdownChoose: "＋ 公演を追加", countdownAdd: "まだ公演が追加されていません。参加予定の公演を選択してください。", countdownEmpty: "日", countdownDays: "時間", countdownHours: "分", countdownMinutes: "秒", countdownSeconds: "公演当日", countdownToday: "削除",
     navTour: "ツアーマップ・日程", navTicket: "記念チケット", navPassport: "V.I.P パスポート", navSetlist: "2026 セットリスト",
     heroBtnMap: "ツアー日程を見る ↘", heroBtnPass: "V.I.P パスポートを開く", heroBtnSetlist: "2026 公演セットリスト", heroBtnTicket: "記念チケット", heroBtnPolaroid: "ポラロイド",
     bNext: "次の公演", bNow: "本日公演", bDate: "日付", bShows: "終了公演", bCities: "訪問都市", bPct: "達成率",
@@ -1475,10 +1558,10 @@ const i18n = {
     showsUnit: "公演", showsN: "{n}公演",
     tourNotice: "都市・会場・日程は YG Entertainment の発表およびメディア報道をもとにまとめています（2026-12-13 時点、全{c}都市{s}公演）。終了状況はお使いの端末の日付から自動で判定します。チケットや追加公演は公式発表をご確認ください。",
     secTourKicker: "02 / ワールドツアーマップ・日程", secTourTitle: "世界は僕たちのステージ", secTourHint: "2026–2027 ワールドツアー · XX : COSMOS",
-    secTicketKicker: "03 / あなただけの入場記念", secTicketTitle: "V.I.P 記念チケット",
-    secPassKicker: "04 / コンサートの記録", secPassTitle: "ツアーパスポート",
-    secPolyKicker: "05 / ポラロイドメーカー", secPolyTitle: "ツアーポラロイド",
-    secSetlistKicker: "07 / XX : COSMOS セットリスト", secSetlistTitle: "2026 ワールドツアープレイリスト",
+    secTicketKicker: "06 / あなただけの入場記念", secTicketTitle: "V.I.P 記念チケット",
+    secPassKicker: "05 / コンサートの記録", secPassTitle: "ツアーパスポート",
+    secPolyKicker: "04 / ポラロイドメーカー", secPolyTitle: "ツアーポラロイド",
+    secSetlistKicker: "08 / XX : COSMOS セットリスト", secSetlistTitle: "2026 ワールドツアープレイリスト",
     secTicketHint: "都市と公演日を選択 · PNG または PDF で保存",
     ticketFormTitle: "あなただけのチケットを作る", ticketFormDesc: "公演都市と日程を選ぶとモノクロの記念チケットができ、画像または PDF で保存できます。",
     lblGuestName: "V.I.P ネーム", phGuestName: "V.I.P ネームを入力", lblGuestCity: "公演都市", lblGuestDate: "公演日", lblGuestSeat: "座席 / 記念番号",
@@ -1836,6 +1919,8 @@ function applyLang() {
   else renderCountdown();
   updateNowPlayingBar();
   if ($("#polySong").options.length) { populatePolySongs(); renderPolyControls(); }
+  if (typeof renderEncoreRows === "function") renderEncoreRows();
+  if (typeof renderEncoreStats === "function") renderEncoreStats();
   vipApplyLanguage();
 }
 
@@ -2281,8 +2366,6 @@ function syncPassportDates() {
   const stop = findStop($("#city").value) || TOUR[0];
   const sel = $("#showDate");
   sel.innerHTML = stop.dates.map((d) => `<option value="${d}">${fmtShowDate(d)}</option>`).join("");
-  const past = stop.dates.filter((d) => d <= todayISO());
-  if (past.length) sel.value = past[past.length - 1];
 }
 /* Ticket outline with real notch cut-outs on the tear line (transparent in exported PNGs). */
 function buildTicketShape() {
@@ -3514,8 +3597,6 @@ function populatePolySongs() {
 function syncPolyDates() {
   const stop = findStop($("#polyCity").value) || TOUR[0];
   $("#polyDate").innerHTML = stop.dates.map((d) => `<option value="${d}">${fmtShowDate(d)}</option>`).join("");
-  const past = stop.dates.filter((d) => d <= todayISO());
-  if (past.length) $("#polyDate").value = past[past.length - 1];
 }
 
 /* on narrow screens the form sits below the card: bring the card back into view after an edit */
@@ -3771,17 +3852,17 @@ function bindTabbar() {
       if (en.isIntersecting) tabs.forEach((a) => a.classList.toggle("active", a.dataset.tab === en.target.id));
     });
   }, { rootMargin: "-40% 0px -55% 0px" });
-  ["tour", "ticket", "passport", "polaroid", "setlist", "vip-identity"].forEach((id) => io.observe(document.getElementById(id)));
+  ["tour", "encore-wish", "polaroid", "passport", "ticket", "vip-identity", "setlist"].forEach((id) => io.observe(document.getElementById(id)));
 }
 
 /* =========================================================
    V.I.P IDENTITY QUIZ — local-only fan feature
    ========================================================= */
 const VIP_TEXT = {
- zh:{kicker:"05 / 認識 BIGBANG",title:"V.I.P 身份測驗",hint:"20 道題目 · 解鎖你的 V.I.P 稱號",intro:"測試你對 BIGBANG 的了解程度，完成 20 道粉絲知識題，解鎖專屬 V.I.P 身份徽章。答對越多，等級越高。",ready:"準備好了嗎？V.I.P 知識測驗",count:"20 道題目",introTitle:"你是真正的 V.I.P 嗎？",introDesc:"每題只有一個正確答案。完成測驗後，系統會依答對題數頒發你的粉絲等級徽章。",start:"開始測驗 ↗",next:"下一題 →",view:"查看我的 V.I.P 等級 ↗",check:"V.I.P 知識測驗",unlocked:"已解鎖身份",completed:"測驗完成",score:"答對 {n} / 20 題",perfect:"滿分！你是真正的 BIGBANG 知識專家！",encourage:"這是你的 V.I.P 身份徽章，繼續累積 BIGBANG 回憶吧！",correct:"✓ 答對了！",wrong:"✕ 正確答案：",download:"下載徽章 · PNG",again:"重新測驗 ↻",failed:"徽章匯出失敗，請稍後再試。",badge:"粉絲自創 V.I.P 身份",foot:"BIGBANG · XX : COSMOS · 粉絲自創",rank:["BIGBANG 專家級","傳奇級 V.I.P","資深 V.I.P","正式 V.I.P","V.I.P 新手級"],rankDesc:["終極 V.I.P","傳奇粉絲","忠實資深粉絲","以 V.I.P 為榮","你的旅程現在開始"],cat:{"BIGBANG HISTORY":"BIGBANG 歷史","FANDOM CULTURE":"粉絲文化","MUSIC":"音樂","MEMBERS":"成員","BIGBANG LEGACY":"BIGBANG 傳承"}},
- en:{kicker:"06 / KNOW YOUR LEGACY",title:"V.I.P IDENTITY TEST",hint:"20 QUESTIONS · ONE V.I.P TITLE",intro:"Test how well you know BIGBANG. Answer 20 fan-knowledge questions to unlock your own V.I.P identity badge. The more correct answers, the higher your rank.",ready:"READY · V.I.P KNOWLEDGE CHECK",count:"20 QUESTIONS",introTitle:"ARE YOU A TRUE V.I.P?",introDesc:"There is only one correct answer per question. Complete the test to earn your fan-rank badge based on your score.",start:"START THE TEST ↗",next:"NEXT QUESTION →",view:"VIEW MY V.I.P RANK ↗",check:"V.I.P KNOWLEDGE CHECK",unlocked:"IDENTITY UNLOCKED",completed:"TEST COMPLETED",score:"{n} / 20 CORRECT",perfect:"Perfect score! You are a true BIGBANG expert!",encourage:"This is your V.I.P identity badge. Keep making BIGBANG memories!",correct:"✓ CORRECT! ",wrong:"✕ CORRECT ANSWER: ",download:"DOWNLOAD BADGE · PNG",again:"TRY AGAIN ↻",failed:"Badge export failed. Please try again.",badge:"FAN-MADE V.I.P IDENTITY",foot:"BIGBANG · XX : COSMOS · FAN-MADE",rank:["BIGBANG MASTER","V.I.P LEGEND","V.I.P ELITE","V.I.P MEMBER","V.I.P ROOKIE"],rankDesc:["THE ULTIMATE V.I.P","A LEGENDARY FAN","A TRUE DEDICATED FAN","PROUD TO BE V.I.P","YOUR JOURNEY STARTS HERE"],cat:{"BIGBANG HISTORY":"BIGBANG HISTORY","FANDOM CULTURE":"FANDOM CULTURE","MUSIC":"MUSIC","MEMBERS":"MEMBERS","BIGBANG LEGACY":"BIGBANG LEGACY"}},
- ko:{kicker:"05 / BIGBANG의 발자취",title:"V.I.P 아이덴티티 테스트",hint:"20문제 · 나만의 V.I.P 타이틀",intro:"BIGBANG에 대해 얼마나 잘 알고 있는지 확인해 보세요. 20개의 팬 지식 퀴즈를 풀고 나만의 V.I.P 배지를 획득하세요. 정답이 많을수록 높은 등급을 받을 수 있어요.",ready:"준비 완료 · V.I.P 지식 테스트",count:"20문제",introTitle:"당신은 진정한 V.I.P인가요?",introDesc:"각 문제에는 정답이 하나뿐입니다. 테스트를 완료하면 정답 수에 따라 팬 등급 배지를 받을 수 있어요.",start:"테스트 시작 ↗",next:"다음 문제 →",view:"내 V.I.P 등급 보기 ↗",check:"V.I.P 지식 테스트",unlocked:"아이덴티티 잠금 해제",completed:"테스트 완료",score:"정답 {n} / 20",perfect:"만점! 당신은 진정한 BIGBANG 지식 전문가예요!",encourage:"나만의 V.I.P 배지입니다. BIGBANG과의 추억을 계속 쌓아 보세요!",correct:"✓ 정답입니다! ",wrong:"✕ 정답: ",download:"배지 다운로드 · PNG",again:"다시 도전 ↻",failed:"배지 내보내기에 실패했습니다. 다시 시도해 주세요.",badge:"팬 메이드 V.I.P 아이덴티티",foot:"BIGBANG · XX : COSMOS · 팬 메이드",rank:["BIGBANG 마스터","V.I.P 레전드","V.I.P 엘리트","V.I.P 멤버","V.I.P 루키"],rankDesc:["최고의 V.I.P","전설적인 팬","열정적인 팬","자랑스러운 V.I.P","여정은 지금부터"],cat:{"BIGBANG HISTORY":"BIGBANG 역사","FANDOM CULTURE":"팬덤 문화","MUSIC":"음악","MEMBERS":"멤버","BIGBANG LEGACY":"BIGBANG의 유산"}},
- ja:{kicker:"05 / BIGBANGの軌跡",title:"V.I.P アイデンティティテスト",hint:"全20問 · あなたのV.I.P称号",intro:"BIGBANGについてどれくらい知っているか試してみましょう。ファン知識クイズ全20問に答えて、あなただけのV.I.Pバッジを手に入れましょう。正解数が多いほどランクが上がります。",ready:"準備完了 · V.I.P知識テスト",count:"全20問",introTitle:"あなたは本物のV.I.P？",introDesc:"各問題の正解は一つ בלבדです。テストを完了すると、正解数に応じたファンランクのバッジを獲得できます。",start:"テストを始める ↗",next:"次の問題 →",view:"V.I.Pランクを見る ↗",check:"V.I.P知識テスト",unlocked:"アイデンティティ解放",completed:"テスト完了",score:"正解 {n} / 20",perfect:"満点！あなたは本物のBIGBANG知識マスターです！",encourage:"あなただけのV.I.Pバッジです。BIGBANGとの思い出を重ねていきましょう！",correct:"✓ 正解！ ",wrong:"✕ 正解：",download:"バッジをダウンロード · PNG",again:"もう一度挑戦 ↻",failed:"バッジの書き出しに失敗しました。もう一度お試しください。",badge:"ファンメイド V.I.P アイデンティティ",foot:"BIGBANG · XX : COSMOS · ファンメイド",rank:["BIGBANGマスター","V.I.Pレジェンド","V.I.Pエリート","V.I.Pメンバー","V.I.Pルーキー"],rankDesc:["究極のV.I.P","伝説のファン","熱心なファン","誇り高きV.I.P","ここから始まる物語"],cat:{"BIGBANG HISTORY":"BIGBANGの歴史","FANDOM CULTURE":"ファン文化","MUSIC":"音楽","MEMBERS":"メンバー","BIGBANG LEGACY":"BIGBANGのレガシー"}}
+ zh:{kicker:"07 / 認識 BIGBANG",title:"V.I.P 身份測驗",hint:"20 道題目 · 解鎖你的 V.I.P 稱號",intro:"測試你對 BIGBANG 的了解程度，完成 20 道粉絲知識題，解鎖專屬 V.I.P 身份徽章。答對越多，等級越高。",ready:"準備好了嗎？V.I.P 知識測驗",count:"20 道題目",introTitle:"你是真正的 V.I.P 嗎？",introDesc:"每題只有一個正確答案。完成測驗後，系統會依答對題數頒發你的粉絲等級徽章。",start:"開始測驗 ↗",next:"下一題 →",view:"查看我的 V.I.P 等級 ↗",check:"V.I.P 知識測驗",unlocked:"已解鎖身份",completed:"測驗完成",score:"答對 {n} / 20 題",perfect:"滿分！你是真正的 BIGBANG 知識專家！",encourage:"這是你的 V.I.P 身份徽章，繼續累積 BIGBANG 回憶吧！",correct:"✓ 答對了！",wrong:"✕ 正確答案：",download:"下載徽章 · PNG",again:"重新測驗 ↻",failed:"徽章匯出失敗，請稍後再試。",badge:"粉絲自創 V.I.P 身份",foot:"BIGBANG · XX : COSMOS · 粉絲自創",rank:["BIGBANG 專家級","傳奇級 V.I.P","資深 V.I.P","正式 V.I.P","V.I.P 新手級"],rankDesc:["終極 V.I.P","傳奇粉絲","忠實資深粉絲","以 V.I.P 為榮","你的旅程現在開始"],cat:{"BIGBANG HISTORY":"BIGBANG 歷史","FANDOM CULTURE":"粉絲文化","MUSIC":"音樂","MEMBERS":"成員","BIGBANG LEGACY":"BIGBANG 傳承"}},
+ en:{kicker:"07 / KNOW YOUR LEGACY",title:"V.I.P IDENTITY TEST",hint:"20 QUESTIONS · ONE V.I.P TITLE",intro:"Test how well you know BIGBANG. Answer 20 fan-knowledge questions to unlock your own V.I.P identity badge. The more correct answers, the higher your rank.",ready:"READY · V.I.P KNOWLEDGE CHECK",count:"20 QUESTIONS",introTitle:"ARE YOU A TRUE V.I.P?",introDesc:"There is only one correct answer per question. Complete the test to earn your fan-rank badge based on your score.",start:"START THE TEST ↗",next:"NEXT QUESTION →",view:"VIEW MY V.I.P RANK ↗",check:"V.I.P KNOWLEDGE CHECK",unlocked:"IDENTITY UNLOCKED",completed:"TEST COMPLETED",score:"{n} / 20 CORRECT",perfect:"Perfect score! You are a true BIGBANG expert!",encourage:"This is your V.I.P identity badge. Keep making BIGBANG memories!",correct:"✓ CORRECT! ",wrong:"✕ CORRECT ANSWER: ",download:"DOWNLOAD BADGE · PNG",again:"TRY AGAIN ↻",failed:"Badge export failed. Please try again.",badge:"FAN-MADE V.I.P IDENTITY",foot:"BIGBANG · XX : COSMOS · FAN-MADE",rank:["BIGBANG MASTER","V.I.P LEGEND","V.I.P ELITE","V.I.P MEMBER","V.I.P ROOKIE"],rankDesc:["THE ULTIMATE V.I.P","A LEGENDARY FAN","A TRUE DEDICATED FAN","PROUD TO BE V.I.P","YOUR JOURNEY STARTS HERE"],cat:{"BIGBANG HISTORY":"BIGBANG HISTORY","FANDOM CULTURE":"FANDOM CULTURE","MUSIC":"MUSIC","MEMBERS":"MEMBERS","BIGBANG LEGACY":"BIGBANG LEGACY"}},
+ ko:{kicker:"07 / BIGBANG의 발자취",title:"V.I.P 아이덴티티 테스트",hint:"20문제 · 나만의 V.I.P 타이틀",intro:"BIGBANG에 대해 얼마나 잘 알고 있는지 확인해 보세요. 20개의 팬 지식 퀴즈를 풀고 나만의 V.I.P 배지를 획득하세요. 정답이 많을수록 높은 등급을 받을 수 있어요.",ready:"준비 완료 · V.I.P 지식 테스트",count:"20문제",introTitle:"당신은 진정한 V.I.P인가요?",introDesc:"각 문제에는 정답이 하나뿐입니다. 테스트를 완료하면 정답 수에 따라 팬 등급 배지를 받을 수 있어요.",start:"테스트 시작 ↗",next:"다음 문제 →",view:"내 V.I.P 등급 보기 ↗",check:"V.I.P 지식 테스트",unlocked:"아이덴티티 잠금 해제",completed:"테스트 완료",score:"정답 {n} / 20",perfect:"만점! 당신은 진정한 BIGBANG 지식 전문가예요!",encourage:"나만의 V.I.P 배지입니다. BIGBANG과의 추억을 계속 쌓아 보세요!",correct:"✓ 정답입니다! ",wrong:"✕ 정답: ",download:"배지 다운로드 · PNG",again:"다시 도전 ↻",failed:"배지 내보내기에 실패했습니다. 다시 시도해 주세요.",badge:"팬 메이드 V.I.P 아이덴티티",foot:"BIGBANG · XX : COSMOS · 팬 메이드",rank:["BIGBANG 마스터","V.I.P 레전드","V.I.P 엘리트","V.I.P 멤버","V.I.P 루키"],rankDesc:["최고의 V.I.P","전설적인 팬","열정적인 팬","자랑스러운 V.I.P","여정은 지금부터"],cat:{"BIGBANG HISTORY":"BIGBANG 역사","FANDOM CULTURE":"팬덤 문화","MUSIC":"음악","MEMBERS":"멤버","BIGBANG LEGACY":"BIGBANG의 유산"}},
+ ja:{kicker:"07 / BIGBANGの軌跡",title:"V.I.P アイデンティティテスト",hint:"全20問 · あなたのV.I.P称号",intro:"BIGBANGについてどれくらい知っているか試してみましょう。ファン知識クイズ全20問に答えて、あなただけのV.I.Pバッジを手に入れましょう。正解数が多いほどランクが上がります。",ready:"準備完了 · V.I.P知識テスト",count:"全20問",introTitle:"あなたは本物のV.I.P？",introDesc:"各問題の正解は一つ בלבדです。テストを完了すると、正解数に応じたファンランクのバッジを獲得できます。",start:"テストを始める ↗",next:"次の問題 →",view:"V.I.Pランクを見る ↗",check:"V.I.P知識テスト",unlocked:"アイデンティティ解放",completed:"テスト完了",score:"正解 {n} / 20",perfect:"満点！あなたは本物のBIGBANG知識マスターです！",encourage:"あなただけのV.I.Pバッジです。BIGBANGとの思い出を重ねていきましょう！",correct:"✓ 正解！ ",wrong:"✕ 正解：",download:"バッジをダウンロード · PNG",again:"もう一度挑戦 ↻",failed:"バッジの書き出しに失敗しました。もう一度お試しください。",badge:"ファンメイド V.I.P アイデンティティ",foot:"BIGBANG · XX : COSMOS · ファンメイド",rank:["BIGBANGマスター","V.I.Pレジェンド","V.I.Pエリート","V.I.Pメンバー","V.I.Pルーキー"],rankDesc:["究極のV.I.P","伝説のファン","熱心なファン","誇り高きV.I.P","ここから始まる物語"],cat:{"BIGBANG HISTORY":"BIGBANGの歴史","FANDOM CULTURE":"ファン文化","MUSIC":"音楽","MEMBERS":"メンバー","BIGBANG LEGACY":"BIGBANGのレガシー"}}
 };
 const VIP_Q_LOCAL = {
  en:[
@@ -4140,6 +4221,137 @@ function initCountdown() {
   countdownTimer = setInterval(renderCountdown, 1000);
 }
 
+
+/* =========================================================
+   ENCORE CITY WISH — Apps Script submission + published aggregate CSV
+   ========================================================= */
+// Paste the deployed Google Apps Script Web App URL here after deployment.
+const ENCORE_SUBMIT_URL = "https://script.google.com/macros/s/AKfycbxjIWaavVe35KQAagGOHPqh1NHfrm1TOFun-KW7Y1t09wROOuxzzJ2ybVohGKXdTLSEgQ/exec";
+const ENCORE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSnJ61JUXiiyEbO3ALb-qnQb5Ppwvw5Xfn_3im31OD7lfkq7tpGGtIlIZWxDN1bLBSYK_M6u3fb-4z-/pub?gid=1088315409&single=true&output=csv";
+const ENCORE_CITIES = [
+  ["Asia","Taiwan","Taipei",25.033,121.5654],["Asia","Taiwan","Kaohsiung",22.6273,120.3014],
+  ["Asia","Japan","Tokyo",35.6762,139.6503],["Asia","Japan","Osaka",34.6937,135.5023],["Asia","Japan","Nagoya",35.1815,136.9066],["Asia","Japan","Fukuoka",33.5902,130.4017],["Asia","Japan","Sapporo",43.0618,141.3545],["Asia","Japan","Kyoto",35.0116,135.7681],
+  ["Asia","South Korea","Seoul",37.5665,126.978],["Asia","South Korea","Busan",35.1796,129.0756],
+  ["Asia","Singapore","Singapore",1.3521,103.8198],["Asia","Hong Kong","Hong Kong",22.3193,114.1694],
+  ["Asia","Thailand","Bangkok",13.7563,100.5018],["Asia","Vietnam","Hanoi",21.0278,105.8342],["Asia","Vietnam","Ho Chi Minh City",10.8231,106.6297],
+  ["Asia","Malaysia","Kuala Lumpur",3.139,101.6869],["Asia","Indonesia","Jakarta",-6.2088,106.8456],["Asia","Philippines","Manila",14.5995,120.9842],
+  ["Asia","China","Shanghai",31.2304,121.4737],["Asia","China","Beijing",39.9042,116.4074],["Asia","China","Guangzhou",23.1291,113.2644],["Asia","India","Mumbai",19.076,72.8777],["Asia","India","New Delhi",28.6139,77.209],
+  ["Oceania","Australia","Melbourne",-37.8136,144.9631],["Oceania","Australia","Sydney",-33.8688,151.2093],["Oceania","Australia","Brisbane",-27.4698,153.0251],["Oceania","Australia","Perth",-31.9505,115.8605],["Oceania","New Zealand","Auckland",-36.8509,174.7645],["Oceania","New Zealand","Wellington",-41.2866,174.7756],
+  ["Europe","UK","London",51.5072,-0.1276],["Europe","UK","Manchester",53.4808,-2.2426],["Europe","France","Paris",48.8566,2.3522],["Europe","Germany","Berlin",52.52,13.405],["Europe","Germany","Frankfurt",50.1109,8.6821],["Europe","Italy","Milan",45.4642,9.19],["Europe","Italy","Rome",41.9028,12.4964],["Europe","Spain","Madrid",40.4168,-3.7038],["Europe","Netherlands","Amsterdam",52.3676,4.9041],["Europe","Sweden","Stockholm",59.3293,18.0686],
+  ["North America","USA","New York",40.7128,-74.006],["North America","USA","Los Angeles",34.0522,-118.2437],["North America","USA","San Francisco",37.7749,-122.4194],["North America","USA","Chicago",41.8781,-87.6298],["North America","USA","Seattle",47.6062,-122.3321],["North America","Canada","Toronto",43.6532,-79.3832],["North America","Canada","Vancouver",49.2827,-123.1207],["North America","Mexico","Mexico City",19.4326,-99.1332],
+  ["South America","Brazil","São Paulo",-23.5505,-46.6333],["South America","Brazil","Rio de Janeiro",-22.9068,-43.1729],["South America","Argentina","Buenos Aires",-34.6037,-58.3816],["South America","Chile","Santiago",-33.4489,-70.6693],
+  ["Africa","South Africa","Johannesburg",-26.2041,28.0473],["Africa","South Africa","Cape Town",-33.9249,18.4241],["Africa","Egypt","Cairo",30.0444,31.2357],["Africa","Morocco","Casablanca",33.5731,-7.5898]
+].map(([region,country,city,lat,lon])=>({region,country,city,lat,lon}));
+const ENCORE_LABELS = {
+ zh: {
+  regions:{Asia:"亞洲",Oceania:"大洋洲",Europe:"歐洲","North America":"北美洲","South America":"南美洲",Africa:"非洲"},
+  countries:{Taiwan:"台灣",Japan:"日本","South Korea":"韓國",Singapore:"新加坡","Hong Kong":"香港",Thailand:"泰國",Vietnam:"越南",Malaysia:"馬來西亞",Indonesia:"印尼",Philippines:"菲律賓",China:"中國",India:"印度",Australia:"澳洲","New Zealand":"紐西蘭",UK:"英國",France:"法國",Germany:"德國",Italy:"義大利",Spain:"西班牙",Netherlands:"荷蘭",Sweden:"瑞典",USA:"美國",Canada:"加拿大",Mexico:"墨西哥",Brazil:"巴西",Argentina:"阿根廷",Chile:"智利","South Africa":"南非",Egypt:"埃及",Morocco:"摩洛哥"},
+  cities:{Taipei:"台北",Kaohsiung:"高雄",Tokyo:"東京",Osaka:"大阪",Nagoya:"名古屋",Fukuoka:"福岡",Sapporo:"札幌",Kyoto:"京都",Seoul:"首爾",Busan:"釜山",Singapore:"新加坡","Hong Kong":"香港",Bangkok:"曼谷",Hanoi:"河內","Ho Chi Minh City":"胡志明市","Kuala Lumpur":"吉隆坡",Jakarta:"雅加達",Manila:"馬尼拉",Shanghai:"上海",Beijing:"北京",Guangzhou:"廣州",Mumbai:"孟買","New Delhi":"新德里",Melbourne:"墨爾本",Sydney:"雪梨",Brisbane:"布里斯本",Perth:"伯斯",Auckland:"奧克蘭",Wellington:"威靈頓",London:"倫敦",Manchester:"曼徹斯特",Paris:"巴黎",Berlin:"柏林",Frankfurt:"法蘭克福",Milan:"米蘭",Rome:"羅馬",Madrid:"馬德里",Amsterdam:"阿姆斯特丹",Stockholm:"斯德哥爾摩","New York":"紐約","Los Angeles":"洛杉磯","San Francisco":"舊金山",Chicago:"芝加哥",Seattle:"西雅圖",Toronto:"多倫多",Vancouver:"溫哥華","Mexico City":"墨西哥城","São Paulo":"聖保羅","Rio de Janeiro":"里約熱內盧","Buenos Aires":"布宜諾斯艾利斯",Santiago:"聖地牙哥",Johannesburg:"約翰尼斯堡","Cape Town":"開普敦",Cairo:"開羅",Casablanca:"卡薩布蘭卡"}
+ },
+ ko: {
+  regions:{Asia:"아시아",Oceania:"오세아니아",Europe:"유럽","North America":"북아메리카","South America":"남아메리카",Africa:"아프리카"},
+  countries:{Taiwan:"대만",Japan:"일본","South Korea":"대한민국",Singapore:"싱가포르","Hong Kong":"홍콩",Thailand:"태국",Vietnam:"베트남",Malaysia:"말레이시아",Indonesia:"인도네시아",Philippines:"필리핀",China:"중국",India:"인도",Australia:"호주","New Zealand":"뉴질랜드",UK:"영국",France:"프랑스",Germany:"독일",Italy:"이탈리아",Spain:"스페인",Netherlands:"네덜란드",Sweden:"스웨덴",USA:"미국",Canada:"캐나다",Mexico:"멕시코",Brazil:"브라질",Argentina:"아르헨티나",Chile:"칠레","South Africa":"남아프리카 공화국",Egypt:"이집트",Morocco:"모로코"},
+  cities:{Taipei:"타이베이",Kaohsiung:"가오슝",Tokyo:"도쿄",Osaka:"오사카",Nagoya:"나고야",Fukuoka:"후쿠오카",Sapporo:"삿포로",Kyoto:"교토",Seoul:"서울",Busan:"부산",Singapore:"싱가포르","Hong Kong":"홍콩",Bangkok:"방콕",Hanoi:"하노이","Ho Chi Minh City":"호찌민", "Kuala Lumpur":"쿠알라룸푸르",Jakarta:"자카르타",Manila:"마닐라",Shanghai:"상하이",Beijing:"베이징",Guangzhou:"광저우",Mumbai:"뭄바이","New Delhi":"뉴델리",Melbourne:"멜버른",Sydney:"시드니",Brisbane:"브리즈번",Perth:"퍼스",Auckland:"오클랜드",Wellington:"웰링턴",London:"런던",Manchester:"맨체스터",Paris:"파리",Berlin:"베를린",Frankfurt:"프랑크푸르트",Milan:"밀라노",Rome:"로마",Madrid:"마드리드",Amsterdam:"암스테르담",Stockholm:"스톡홀름","New York":"뉴욕","Los Angeles":"로스앤젤레스","San Francisco":"샌프란시스코",Chicago:"시카고",Seattle:"시애틀",Toronto:"토론토",Vancouver:"밴쿠버","Mexico City":"멕시코시티","São Paulo":"상파울루","Rio de Janeiro":"리우데자네이루","Buenos Aires":"부에노스아이레스",Santiago:"산티아고",Johannesburg:"요하네스버그","Cape Town":"케이프타운",Cairo:"카이로",Casablanca:"카사블랑카"}
+ },
+ ja: {
+  regions:{Asia:"アジア",Oceania:"オセアニア",Europe:"ヨーロッパ","North America":"北アメリカ","South America":"南アメリカ",Africa:"アフリカ"},
+  countries:{Taiwan:"台湾",Japan:"日本","South Korea":"韓国",Singapore:"シンガポール","Hong Kong":"香港",Thailand:"タイ",Vietnam:"ベトナム",Malaysia:"マレーシア",Indonesia:"インドネシア",Philippines:"フィリピン",China:"中国",India:"インド",Australia:"オーストラリア","New Zealand":"ニュージーランド",UK:"イギリス",France:"フランス",Germany:"ドイツ",Italy:"イタリア",Spain:"スペイン",Netherlands:"オランダ",Sweden:"スウェーデン",USA:"アメリカ",Canada:"カナダ",Mexico:"メキシコ",Brazil:"ブラジル",Argentina:"アルゼンチン",Chile:"チリ","South Africa":"南アフリカ",Egypt:"エジプト",Morocco:"モロッコ"},
+  cities:{Taipei:"台北",Kaohsiung:"高雄",Tokyo:"東京",Osaka:"大阪",Nagoya:"名古屋",Fukuoka:"福岡",Sapporo:"札幌",Kyoto:"京都",Seoul:"ソウル",Busan:"釜山",Singapore:"シンガポール","Hong Kong":"香港",Bangkok:"バンコク",Hanoi:"ハノイ","Ho Chi Minh City":"ホーチミン", "Kuala Lumpur":"クアラルンプール",Jakarta:"ジャカルタ",Manila:"マニラ",Shanghai:"上海",Beijing:"北京",Guangzhou:"広州",Mumbai:"ムンバイ","New Delhi":"ニューデリー",Melbourne:"メルボルン",Sydney:"シドニー",Brisbane:"ブリスベン",Perth:"パース",Auckland:"オークランド",Wellington:"ウェリントン",London:"ロンドン",Manchester:"マンチェスター",Paris:"パリ",Berlin:"ベルリン",Frankfurt:"フランクフルト",Milan:"ミラノ",Rome:"ローマ",Madrid:"マドリード",Amsterdam:"アムステルダム",Stockholm:"ストックホルム","New York":"ニューヨーク","Los Angeles":"ロサンゼルス","San Francisco":"サンフランシスコ",Chicago:"シカゴ",Seattle:"シアトル",Toronto:"トロント",Vancouver:"バンクーバー","Mexico City":"メキシコシティ","São Paulo":"サンパウロ","Rio de Janeiro":"リオデジャネイロ","Buenos Aires":"ブエノスアイレス",Santiago:"サンティアゴ",Johannesburg:"ヨハネスブルグ","Cape Town":"ケープタウン",Cairo:"カイロ",Casablanca:"カサブランカ"}
+ }
+};
+function encoreLabel(type,value){const lang=ENCORE_LABELS[currentLang]||{};return (lang[type]&&lang[type][value])||value;}
+let encoreRows = [{region:"",country:"",city:""}];
+let encoreStats = [];
+let encoreSubmitted = false;
+function encoreSuccessText(){return ({
+ zh:"許願成功！你的心願已經送出 💛",
+ en:"Your wish has been submitted! 💛",
+ ko:"소원이 성공적으로 접수되었습니다! 💛",
+ ja:"願いが送信されました！💛"
+})[currentLang]||"Your wish has been submitted! 💛";}
+function encoreAnotherWishText(){return ({zh:"再次許願 ↗",en:"SUBMIT ANOTHER WISH ↗",ko:"다시 희망 보내기 ↗",ja:"もう一度希望を送る ↗"})[currentLang]||"SUBMIT ANOTHER WISH ↗";}
+function wishText(key, vars){return t(key,vars);}
+function wishOptions(items, selected, placeholder, type){return `<option value="">${escapeHtml(placeholder)}</option>`+items.map(v=>`<option value="${escapeHtml(v)}" ${v===selected?'selected':''}>${escapeHtml(type?encoreLabel(type,v):v)}</option>`).join('');}
+function wishRegions(){return [...new Set(ENCORE_CITIES.map(c=>c.region))];}
+function wishCountries(region){return [...new Set(ENCORE_CITIES.filter(c=>c.region===region).map(c=>c.country))];}
+function wishCities(region,country){return ENCORE_CITIES.filter(c=>c.region===region&&c.country===country).map(c=>c.city);}
+function renderEncoreRows(){
+ const host=document.getElementById('encoreRows'); if(!host)return;
+ host.innerHTML=encoreRows.map((r,i)=>`<div class="encore-row" data-wish-row="${i}">
+  <div class="encore-row-head"><span>${escapeHtml(wishText('encoreFormGroup',{n:i+1}))}</span>${i&&!encoreSubmitted?`<button class="btn sm ghost" type="button" data-wish-remove="${i}">${escapeHtml(wishText('encoreRemove'))}</button>`:''}</div>
+  <div><label>${escapeHtml(wishText('encoreRegion'))}</label><select data-wish-region="${i}" ${encoreSubmitted?'disabled':''}>${wishOptions(wishRegions(),r.region,wishText('encoreRegion'),'regions')}</select></div>
+  <div><label>${escapeHtml(wishText('encoreCountry'))}</label><select data-wish-country="${i}" ${r.region&&!encoreSubmitted?'':'disabled'}>${wishOptions(r.region?wishCountries(r.region):[],r.country,wishText('encoreCountry'),'countries')}</select></div>
+  <div class="encore-city-field"><label>${escapeHtml(wishText('encoreCity'))}</label><select data-wish-city="${i}" ${r.country&&!encoreSubmitted?'':'disabled'}>${wishOptions(r.country?wishCities(r.region,r.country):[],r.city,wishText('encoreCity'),'cities')}</select></div>
+ </div>`).join('');
+ document.getElementById('encoreCount').textContent=`${encoreRows.length} / 3`;
+ document.getElementById('encoreAddBtn').disabled=encoreRows.length>=3||encoreSubmitted;
+ document.getElementById('encoreAddBtn').hidden=encoreSubmitted;
+ document.getElementById('encoreSubmitBtn').hidden=encoreSubmitted;
+ const another=document.getElementById('encoreAnotherWishBtn');if(another){another.hidden=!encoreSubmitted;another.textContent=encoreAnotherWishText();}
+}
+function csvRows(text){
+ const rows=[]; let row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'&&quoted&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"'){quoted=!quoted;}else if(c===','&&!quoted){row.push(cell);cell='';}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell='';}else cell+=c;}
+ row.push(cell);if(row.some(v=>v.trim()))rows.push(row);return rows;
+}
+function renderEncoreStats(){
+ const total=encoreStats.reduce((n,r)=>n+r.wishes,0);
+ document.getElementById('encoreTotal').textContent=`${total.toLocaleString()} ${currentLang==='zh'?'份許願':'WISHES'}`;
+ const list=document.getElementById('encoreTopList');
+ const sorted=[...encoreStats].sort((a,b)=>b.wishes-a.wishes||a.city.localeCompare(b.city)).slice(0,10);
+ list.innerHTML=sorted.length?sorted.map(r=>`<li><span class="encore-top-city">${escapeHtml(encoreLabel("cities",r.city))}, ${escapeHtml(encoreLabel("countries",r.country))}</span><span class="encore-top-count">${r.wishes}</span></li>`).join(''):`<li>${escapeHtml(wishText('encoreEmpty'))}</li>`;
+ const land=document.getElementById('encoreLand'); if(land)land.setAttribute('d',MAP.land);
+ const pins=document.getElementById('encoreMapPins'); if(!pins)return;
+ const max=Math.max(1,...encoreStats.map(r=>r.wishes));
+ // ENCORE_CITIES entries are [region, country, city, latitude, longitude].
+ pins.innerHTML=encoreStats.map(r=>{const c=ENCORE_CITIES.find(x=>x[2].toLowerCase()===r.city.toLowerCase()&&x[1].toLowerCase()===r.country.toLowerCase())||ENCORE_CITIES.find(x=>x[2].toLowerCase()===r.city.toLowerCase());if(!c)return '';const lat=c[3],lon=c[4],x=(lon+180)/360*900,y=(90-lat)/180*403,rad=3+Math.sqrt(r.wishes/max)*9;return `<circle class="encore-pin" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}"><title>${escapeHtml(encoreLabel("cities",r.city))}, ${escapeHtml(encoreLabel("countries",r.country))} · ${r.wishes}</title></circle>`;}).join('');
+}
+function loadEncoreStats(){
+ const status=document.getElementById('encoreDataStatus');
+ if(!ENCORE_SUBMIT_URL||ENCORE_SUBMIT_URL.includes('PASTE_APPS_SCRIPT')){status.textContent=wishText('encoreError');return;}
+ const callback='__encoreStatsCallback_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+ const params=new URLSearchParams({action:'stats',callback,ts:String(Date.now())});
+ const script=document.createElement('script');let finished=false;
+ const cleanup=()=>{if(finished)return;finished=true;delete window[callback];script.remove();clearTimeout(timer);};
+ window[callback]=(result)=>{cleanup();if(result&&result.ok&&Array.isArray(result.rows)){
+   encoreStats=result.rows.map(r=>({region:String(r.region||'').trim(),country:String(r.country||'').trim(),city:String(r.city||'').trim(),wishes:Number(r.wishes)||0})).filter(r=>r.city&&r.wishes>0);
+   status.textContent='';renderEncoreStats();
+  }else{console.warn('Encore wish stats response was invalid:',result);status.textContent=wishText('encoreError');renderEncoreStats();}};
+ script.onerror=()=>{cleanup();console.warn('Encore wish stats JSONP request failed.');status.textContent=wishText('encoreError');renderEncoreStats();};
+ script.src=ENCORE_SUBMIT_URL+'?'+params.toString();document.head.appendChild(script);
+ const timer=setTimeout(()=>{if(!finished){cleanup();console.warn('Encore wish stats request timed out.');status.textContent=wishText('encoreError');renderEncoreStats();}},15000);
+}
+function submitEncoreWish(){
+ if(encoreRows.some(r=>!r.region||!r.country||!r.city)){showToast(currentLang==='zh'?'請完成每個城市的選擇。':'Please complete each city selection.');return;}
+ const keys=encoreRows.map(r=>r.city.toLowerCase());if(new Set(keys).size!==keys.length){showToast(currentLang==='zh'?'請勿重複選擇相同城市。':'Please choose different cities.');return;}
+ if(!ENCORE_SUBMIT_URL || ENCORE_SUBMIT_URL.includes('PASTE_APPS_SCRIPT')){showToast(currentLang==='zh'?'提交功能尚未完成設定，請稍後再試。':'Submission is not configured yet.');return;}
+ const btn=document.getElementById('encoreSubmitBtn'),status=document.getElementById('encoreSubmitStatus');
+ btn.disabled=true;status.textContent=currentLang==='zh'?'正在送出許願…':'Submitting your wish…';
+ const callback='__encoreWishCallback_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+ const params=new URLSearchParams();params.set('callback',callback);
+ encoreRows.forEach((r,i)=>{const n=i+1;params.set('region'+n,r.region);params.set('country'+n,r.country);params.set('city'+n,r.city);});
+ const script=document.createElement('script');let finished=false;
+ const cleanup=()=>{if(finished)return;finished=true;delete window[callback];script.remove();btn.disabled=false;};
+ window[callback]=(result)=>{cleanup();if(result&&result.ok){encoreSubmitted=true;status.textContent=encoreSuccessText();status.classList.add('encore-success');renderEncoreRows();showToast(currentLang==='zh'?'許願成功！':currentLang==='ko'?'희망이 접수되었습니다!':currentLang==='ja'?'希望を送信しました！':'Wish submitted!');setTimeout(loadEncoreStats,1200);}else{status.textContent=(result&&result.message)||wishText('encoreError');}};
+ script.onerror=()=>{cleanup();status.textContent=currentLang==='zh'?'送出失敗，請稍後再試。':'Submission failed. Please try again.';};
+ script.src=ENCORE_SUBMIT_URL+'?'+params.toString();document.head.appendChild(script);
+ setTimeout(()=>{if(!finished){cleanup();status.textContent=currentLang==='zh'?'送出逾時，請稍後確認統計資料。':'Request timed out. Please check the stats shortly.';}},20000);
+}
+function initEncoreWish(){
+ renderEncoreRows();loadEncoreStats();
+ document.getElementById('encoreRows').addEventListener('change',e=>{
+  const region=e.target.dataset.wishRegion,country=e.target.dataset.wishCountry,city=e.target.dataset.wishCity;
+  if(region!==undefined){const r=encoreRows[Number(region)];r.region=e.target.value;r.country='';r.city='';}
+  if(country!==undefined){const r=encoreRows[Number(country)];r.country=e.target.value;r.city='';}
+  if(city!==undefined)encoreRows[Number(city)].city=e.target.value;
+  renderEncoreRows();
+ });
+ document.getElementById('encoreRows').addEventListener('click',e=>{const b=e.target.closest('[data-wish-remove]');if(b){encoreRows.splice(Number(b.dataset.wishRemove),1);renderEncoreRows();}});
+ document.getElementById('encoreAddBtn').addEventListener('click',()=>{if(encoreRows.length<3){encoreRows.push({region:'',country:'',city:''});renderEncoreRows();}});
+ document.getElementById('encoreSubmitBtn').addEventListener('click',submitEncoreWish);
+ document.getElementById('encoreAnotherWishBtn').addEventListener('click',()=>{encoreSubmitted=false;encoreRows=[{region:'',country:'',city:''}];const status=document.getElementById('encoreSubmitStatus');status.textContent='';status.classList.remove('encore-success');renderEncoreRows();});
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   mountImages();
   populateCitySelects();
@@ -4159,6 +4371,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if ("ResizeObserver" in window) new ResizeObserver(() => buildTicketShape()).observe($("#ticketPreview"));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildTicketShape);
   bindTabbar();
+  initEncoreWish();
   initPolaroid();
   bindVipQuiz();
 
