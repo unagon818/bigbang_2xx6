@@ -665,6 +665,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .encore-top-list li{counter-increment:wish;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:12px}
   .encore-top-list li::before{content:counter(wish,decimal-leading-zero);font-family:var(--mono);font-size:10px;color:var(--muted);margin-right:3px}
   .encore-top-city{flex:1}.encore-top-count{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .encore-song-field{margin:16px 0 4px;padding-top:15px;border-top:1px solid var(--line)}.encore-song-field label{display:block;margin-bottom:8px;font-size:11px;letter-spacing:.08em;color:var(--muted)}.encore-song-field select{width:100%;min-height:44px;padding:10px 12px;background:#09090d;border:1px solid var(--line-strong);color:var(--ink);font:inherit}.encore-song-field select:focus{outline:none;border-color:var(--ink)}.encore-song-field .encore-note{margin:7px 0 0}.encore-song-ranking-head{margin-top:18px}
   @media(max-width:900px){.encore-layout{grid-template-columns:1fr}}
   @media(max-width:600px){.encore-form-panel,.encore-stats-panel{padding:14px}.encore-row{grid-template-columns:1fr}.encore-row .encore-city-field{grid-column:auto}.encore-top-list{grid-template-columns:1fr}}
 
@@ -872,6 +873,11 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
           <div id="encoreQuotaInfo" class="encore-note" aria-live="polite">每天最多許願 3 個不同城市</div>
           <div id="encoreResetCountdown" class="encore-note" aria-live="polite" hidden></div>
           <div id="encoreRows" class="encore-rows"></div>
+          <div class="encore-song-field">
+            <label for="encoreSongSelect" data-i18n="encoreSongLabel">想聽到的歌曲（選一首）</label>
+            <select id="encoreSongSelect" aria-label="Encore song wish"><option value="" data-i18n="encoreSongPlaceholder">選擇一首 BIGBANG 歌曲</option></select>
+            <p class="encore-note" data-i18n="encoreSongNote">歌曲許願獨立統計，不佔城市許願名額。</p>
+          </div>
           <div class="encore-actions">
             <button class="btn primary" type="button" id="encoreSubmitBtn" data-i18n="encoreSubmit">送出許願 ↗</button>
             <button class="btn" type="button" id="encoreHistoryBtn" aria-expanded="false">已許過願的城市</button>
@@ -898,8 +904,10 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
             </div>
             <div class="encore-map-legend"><span><i></i><span data-i18n="encoreMapLegend">許願城市</span></span><small data-i18n="encoreMapHint">圓點越大，許願越多</small></div>
           </div>
-          <div class="encore-ranking-head" data-i18n="encoreTopTitle">TOP 10 WISH CITIES</div>
+          <div class="encore-ranking-head" data-i18n="encoreTopTitle">TOP 5 WISH CITIES</div>
           <ol id="encoreTopList" class="encore-top-list"><li data-i18n="encoreLoading">載入統計資料中…</li></ol>
+          <div class="encore-ranking-head encore-song-ranking-head" data-i18n="encoreSongTopTitle">最想聽到的歌曲 TOP 5</div>
+          <ol id="encoreSongTopList" class="encore-top-list"><li data-i18n="encoreLoading">載入統計資料中…</li></ol>
           <div id="encoreDataStatus" class="encore-data-status" aria-live="polite"></div>
           <div class="encore-story-share">
             <button class="btn primary" type="button" id="encoreStoryGenerate">SHARE TO INSTAGRAM STORY ↗</button>
@@ -1352,7 +1360,7 @@ const IMG = {"lockupWhite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABwgAA
 
 const i18n = {
   zh: {
-    navCountdown: "演唱會倒數", navEncore: "安可場許願", navIdentity: "身份測驗", tabEncore: "許願", tabPassport: "護照", tabTicket: "票券", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "希望下一站在哪裡？", encoreIntro: "選擇你希望 BIGBANG 加開演出的城市，可許願最多 3 個城市。", encoreGroup: "你的許願城市", encoreAdd: "＋ 新增城市", encoreRemove: "移除", encoreSubmit: "送出許願 ↗", encoreFormNote: "直接在本頁送出，最多可選擇 3 個不同城市。", encoreMapTitle: "全球安可場許願地圖", encoreMapLegend: "許願城市", encoreMapHint: "圓點越大，許願越多", encoreTopTitle: "許願城市 TOP 10", encoreLoading: "載入統計資料中…", encoreEmpty: "目前還沒有許願紀錄。", encoreError: "目前無法載入統計資料，請稍後再試。", encoreRegion: "選擇洲別", encoreCountry: "選擇國家／地區", encoreCity: "選擇城市", encoreFormGroup: "第 {n} 個城市", tabCountdown: "倒數", countdownHeading: "我的演唱會倒數", countdownDaysBefore: "距離演唱會還有", countdownDaysAfter: "天", secCountdownKicker: "01 / 演唱會倒數", secCountdownTitle: "倒數 BIGBANG 的重逢時刻", secCountdownHint: "選擇你即將參加的演唱會場次，收藏多場並切換倒數。", countdownDesc: "選擇演唱會場次", countdownChoose: "＋ 新增場次", countdownAdd: "尚未加入場次，先選擇一場你即將參加的演唱會吧！", countdownEmpty: "天", countdownDays: "時", countdownHours: "分", countdownMinutes: "秒", countdownSeconds: "演出日", countdownToday: "移除",
+    navCountdown: "演唱會倒數", navEncore: "安可場許願", navIdentity: "身份測驗", tabEncore: "許願", tabPassport: "護照", tabTicket: "票券", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "希望下一站在哪裡？", encoreIntro: "選擇你希望 BIGBANG 加開演出的城市，可許願最多 3 個城市。", encoreGroup: "你的許願城市", encoreAdd: "＋ 新增城市", encoreRemove: "移除", encoreSubmit: "送出許願 ↗", encoreFormNote: "直接在本頁送出，最多可選擇 3 個不同城市。", encoreMapTitle: "全球安可場許願地圖", encoreMapLegend: "許願城市", encoreMapHint: "圓點越大，許願越多", encoreTopTitle: "許願城市 TOP 5", encoreSongLabel: "想聽到的歌曲（選一首）", encoreSongPlaceholder: "選擇一首 BIGBANG 歌曲", encoreSongNote: "歌曲許願獨立統計，不佔城市許願名額。", encoreSongTopTitle: "最想聽到的歌曲 TOP 5", encoreLoading: "載入統計資料中…", encoreEmpty: "目前還沒有許願紀錄。", encoreError: "目前無法載入統計資料，請稍後再試。", encoreRegion: "選擇洲別", encoreCountry: "選擇國家／地區", encoreCity: "選擇城市", encoreFormGroup: "第 {n} 個城市", tabCountdown: "倒數", countdownHeading: "我的演唱會倒數", countdownDaysBefore: "距離演唱會還有", countdownDaysAfter: "天", secCountdownKicker: "01 / 演唱會倒數", secCountdownTitle: "倒數 BIGBANG 的重逢時刻", secCountdownHint: "選擇你即將參加的演唱會場次，收藏多場並切換倒數。", countdownDesc: "選擇演唱會場次", countdownChoose: "＋ 新增場次", countdownAdd: "尚未加入場次，先選擇一場你即將參加的演唱會吧！", countdownEmpty: "天", countdownDays: "時", countdownHours: "分", countdownMinutes: "秒", countdownSeconds: "演出日", countdownToday: "移除",
     navTour: "巡演地圖與場次", navTicket: "紀念票券", navPassport: "V.I.P 護照", navSetlist: "2026 歌單",
     heroIntro: "從 2006 到 2026。以純粹的黑與白映照二十週年宇宙軌跡，把每一座城市與舞台印記收進專屬護照。",
     heroBtnMap: "探索巡演場次 ↘", heroBtnPass: "開啟 V.I.P 護照", heroBtnSetlist: "2026 演唱會歌單", heroBtnTicket: "紀念票券", heroBtnPolaroid: "拍立得",
@@ -1431,7 +1439,7 @@ const i18n = {
     langName: "中文"
   },
   en: {
-    navCountdown: "COUNTDOWN", navEncore: "ENCORE WISH", navIdentity: "VIP QUIZ", tabEncore: "WISH", tabPassport: "PASSPORT", tabTicket: "TICKET", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "WHERE SHOULD WE MEET AGAIN?", encoreIntro: "Choose up to three cities where you hope BIGBANG will add encore shows.", encoreGroup: "YOUR WISH CITIES", encoreAdd: "＋ ADD CITY", encoreRemove: "REMOVE", encoreSubmit: "SUBMIT WISH ↗", encoreFormNote: "Submit your wishes directly on this page. Choose up to three different cities.", encoreMapTitle: "WORLDWIDE ENCORE WISH MAP", encoreMapLegend: "Wish cities", encoreMapHint: "Larger dots mean more wishes", encoreTopTitle: "TOP 10 WISH CITIES", encoreLoading: "Loading wish statistics…", encoreEmpty: "No wishes yet.", encoreError: "Wish statistics are temporarily unavailable.", encoreRegion: "SELECT REGION", encoreCountry: "SELECT COUNTRY", encoreCity: "SELECT CITY", encoreFormGroup: "CITY {n}", tabCountdown: "COUNTDOWN", countdownHeading: "MY CONCERT COUNTDOWN", countdownDaysBefore: "ONLY", countdownDaysAfter: "DAYS TO GO", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "COUNTING DOWN TO BIGBANG", secCountdownHint: "Choose your upcoming show, add multiple dates and switch between countdowns.", countdownDesc: "Select a concert show", countdownChoose: "＋ ADD A SHOW", countdownAdd: "No shows added yet. Choose a concert you are going to!", countdownEmpty: "DAYS", countdownDays: "HRS", countdownHours: "MINS", countdownMinutes: "SECS", countdownSeconds: "SHOW DAY", countdownToday: "REMOVE",
+    navCountdown: "COUNTDOWN", navEncore: "ENCORE WISH", navIdentity: "VIP QUIZ", tabEncore: "WISH", tabPassport: "PASSPORT", tabTicket: "TICKET", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "WHERE SHOULD WE MEET AGAIN?", encoreIntro: "Choose up to three cities where you hope BIGBANG will add encore shows.", encoreGroup: "YOUR WISH CITIES", encoreAdd: "＋ ADD CITY", encoreRemove: "REMOVE", encoreSubmit: "SUBMIT WISH ↗", encoreFormNote: "Submit your wishes directly on this page. Choose up to three different cities.", encoreMapTitle: "WORLDWIDE ENCORE WISH MAP", encoreMapLegend: "Wish cities", encoreMapHint: "Larger dots mean more wishes", encoreTopTitle: "TOP 5 WISH CITIES", encoreSongLabel: "SONG WISH (CHOOSE ONE)", encoreSongPlaceholder: "SELECT A BIGBANG SONG", encoreSongNote: "Song wishes are counted separately and do not use a city wish. ", encoreSongTopTitle: "TOP 5 MOST WISHED SONGS", encoreLoading: "Loading wish statistics…", encoreEmpty: "No wishes yet.", encoreError: "Wish statistics are temporarily unavailable.", encoreRegion: "SELECT REGION", encoreCountry: "SELECT COUNTRY", encoreCity: "SELECT CITY", encoreFormGroup: "CITY {n}", tabCountdown: "COUNTDOWN", countdownHeading: "MY CONCERT COUNTDOWN", countdownDaysBefore: "ONLY", countdownDaysAfter: "DAYS TO GO", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "COUNTING DOWN TO BIGBANG", secCountdownHint: "Choose your upcoming show, add multiple dates and switch between countdowns.", countdownDesc: "Select a concert show", countdownChoose: "＋ ADD A SHOW", countdownAdd: "No shows added yet. Choose a concert you are going to!", countdownEmpty: "DAYS", countdownDays: "HRS", countdownHours: "MINS", countdownMinutes: "SECS", countdownSeconds: "SHOW DAY", countdownToday: "REMOVE",
     navTour: "TOUR & DATES", navTicket: "TICKET", navPassport: "PASSPORT", navSetlist: "2026 SETLIST",
     heroIntro: "From 2006 to 2026. Monochrome cosmos celebrating 20 years—collect every city stamp in your V.I.P passport.",
     heroBtnMap: "EXPLORE TOUR DATES ↘", heroBtnPass: "OPEN V.I.P PASSPORT", heroBtnSetlist: "2026 SETLIST", heroBtnTicket: "COMMEMORATIVE TICKET", heroBtnPolaroid: "POLAROID",
@@ -1510,7 +1518,7 @@ const i18n = {
     langName: "English"
   },
   ko: {
-    navCountdown: "콘서트 카운트다운", navEncore: "앙코르 희망", navIdentity: "팬 퀴즈", tabEncore: "희망", tabPassport: "여권", tabTicket: "티켓", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "다시 만나고 싶은 도시는?", encoreIntro: "BIGBANG의 앙코르 공연을 바라는 도시를 최대 3곳 선택하세요.", encoreGroup: "희망 도시", encoreAdd: "＋ 도시 추가", encoreRemove: "삭제", encoreSubmit: "희망 보내기 ↗", encoreFormNote: "이 페이지에서 바로 희망 도시를 제출할 수 있습니다. 최대 3개 도시를 선택하세요.", encoreMapTitle: "전 세계 앙코르 희망 지도", encoreMapLegend: "희망 도시", encoreMapHint: "점이 클수록 희망 수가 많습니다", encoreTopTitle: "희망 도시 TOP 10", encoreLoading: "통계를 불러오는 중…", encoreEmpty: "아직 희망이 없습니다.", encoreError: "통계를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.", encoreRegion: "지역 선택", encoreCountry: "국가/지역 선택", encoreCity: "도시 선택", encoreFormGroup: "도시 {n}", tabCountdown: "카운트다운", countdownHeading: "나의 콘서트 카운트다운", countdownDaysBefore: "공연까지", countdownDaysAfter: "일 남음", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "BIGBANG과 만날 날까지", secCountdownHint: "참석할 공연을 선택하고 여러 날짜를 추가해 카운트다운을 전환하세요.", countdownDesc: "공연 날짜 선택", countdownChoose: "＋ 공연 추가", countdownAdd: "아직 추가한 공연이 없습니다. 참석할 공연을 선택하세요!", countdownEmpty: "일", countdownDays: "시간", countdownHours: "분", countdownMinutes: "초", countdownSeconds: "공연 당일", countdownToday: "삭제",
+    navCountdown: "콘서트 카운트다운", navEncore: "앙코르 희망", navIdentity: "팬 퀴즈", tabEncore: "희망", tabPassport: "여권", tabTicket: "티켓", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "다시 만나고 싶은 도시는?", encoreIntro: "BIGBANG의 앙코르 공연을 바라는 도시를 최대 3곳 선택하세요.", encoreGroup: "희망 도시", encoreAdd: "＋ 도시 추가", encoreRemove: "삭제", encoreSubmit: "희망 보내기 ↗", encoreFormNote: "이 페이지에서 바로 희망 도시를 제출할 수 있습니다. 최대 3개 도시를 선택하세요.", encoreMapTitle: "전 세계 앙코르 희망 지도", encoreMapLegend: "희망 도시", encoreMapHint: "점이 클수록 희망 수가 많습니다", encoreTopTitle: "희망 도시 TOP 5", encoreSongLabel: "듣고 싶은 노래 (한 곡 선택)", encoreSongPlaceholder: "BIGBANG 노래 선택", encoreSongNote: "노래 희망은 도시 희망과 별도로 집계됩니다.", encoreSongTopTitle: "가장 듣고 싶은 노래 TOP 5", encoreLoading: "통계를 불러오는 중…", encoreEmpty: "아직 희망이 없습니다.", encoreError: "통계를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.", encoreRegion: "지역 선택", encoreCountry: "국가/지역 선택", encoreCity: "도시 선택", encoreFormGroup: "도시 {n}", tabCountdown: "카운트다운", countdownHeading: "나의 콘서트 카운트다운", countdownDaysBefore: "공연까지", countdownDaysAfter: "일 남음", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "BIGBANG과 만날 날까지", secCountdownHint: "참석할 공연을 선택하고 여러 날짜를 추가해 카운트다운을 전환하세요.", countdownDesc: "공연 날짜 선택", countdownChoose: "＋ 공연 추가", countdownAdd: "아직 추가한 공연이 없습니다. 참석할 공연을 선택하세요!", countdownEmpty: "일", countdownDays: "시간", countdownHours: "분", countdownMinutes: "초", countdownSeconds: "공연 당일", countdownToday: "삭제",
     navTour: "투어 지도·일정", navTicket: "기념 티켓", navPassport: "V.I.P 여권", navSetlist: "2026 세트리스트",
     heroBtnMap: "투어 일정 보기 ↘", heroBtnPass: "V.I.P 여권 열기", heroBtnSetlist: "2026 콘서트 세트리스트", heroBtnTicket: "기념 티켓", heroBtnPolaroid: "폴라로이드",
     bNext: "다음 공연", bNow: "오늘 공연", bDate: "날짜", bShows: "완료 공연", bCities: "방문 도시", bPct: "달성률",
@@ -1586,7 +1594,7 @@ const i18n = {
     langName: "한국어"
   },
   ja: {
-    navCountdown: "コンサートカウントダウン", navEncore: "アンコール希望", navIdentity: "ファンクイズ", tabEncore: "希望", tabPassport: "パスポート", tabTicket: "チケット", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "次はどの街で会いたい？", encoreIntro: "BIGBANGのアンコール公演を希望する都市を最大3つ選択してください。", encoreGroup: "希望する都市", encoreAdd: "＋ 都市を追加", encoreRemove: "削除", encoreSubmit: "希望を送信 ↗", encoreFormNote: "このページから直接送信できます。最大3つの都市を選択してください。", encoreMapTitle: "世界のアンコール希望マップ", encoreMapLegend: "希望都市", encoreMapHint: "点が大きいほど希望数が多い", encoreTopTitle: "希望都市 TOP 10", encoreLoading: "集計データを読み込み中…", encoreEmpty: "まだ希望はありません。", encoreError: "集計データを読み込めません。しばらくしてから再度お試しください。", encoreRegion: "地域を選択", encoreCountry: "国・地域を選択", encoreCity: "都市を選択", encoreFormGroup: "都市 {n}", tabCountdown: "カウントダウン", countdownHeading: "マイ・コンサートカウントダウン", countdownDaysBefore: "公演まであと", countdownDaysAfter: "日", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "BIGBANGに会える日まで", secCountdownHint: "参加予定の公演を選択し、複数の日程を追加して切り替えられます。", countdownDesc: "公演を選択", countdownChoose: "＋ 公演を追加", countdownAdd: "まだ公演が追加されていません。参加予定の公演を選択してください。", countdownEmpty: "日", countdownDays: "時間", countdownHours: "分", countdownMinutes: "秒", countdownSeconds: "公演当日", countdownToday: "削除",
+    navCountdown: "コンサートカウントダウン", navEncore: "アンコール希望", navIdentity: "ファンクイズ", tabEncore: "希望", tabPassport: "パスポート", tabTicket: "チケット", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "次はどの街で会いたい？", encoreIntro: "BIGBANGのアンコール公演を希望する都市を最大3つ選択してください。", encoreGroup: "希望する都市", encoreAdd: "＋ 都市を追加", encoreRemove: "削除", encoreSubmit: "希望を送信 ↗", encoreFormNote: "このページから直接送信できます。最大3つの都市を選択してください。", encoreMapTitle: "世界のアンコール希望マップ", encoreMapLegend: "希望都市", encoreMapHint: "点が大きいほど希望数が多い", encoreTopTitle: "希望都市 TOP 5", encoreSongLabel: "聴きたい曲（1曲選択）", encoreSongPlaceholder: "BIGBANGの曲を選択", encoreSongNote: "曲の希望は都市とは別に集計されます。", encoreSongTopTitle: "聴きたい曲 TOP 5", encoreLoading: "集計データを読み込み中…", encoreEmpty: "まだ希望はありません。", encoreError: "集計データを読み込めません。しばらくしてから再度お試しください。", encoreRegion: "地域を選択", encoreCountry: "国・地域を選択", encoreCity: "都市を選択", encoreFormGroup: "都市 {n}", tabCountdown: "カウントダウン", countdownHeading: "マイ・コンサートカウントダウン", countdownDaysBefore: "公演まであと", countdownDaysAfter: "日", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "BIGBANGに会える日まで", secCountdownHint: "参加予定の公演を選択し、複数の日程を追加して切り替えられます。", countdownDesc: "公演を選択", countdownChoose: "＋ 公演を追加", countdownAdd: "まだ公演が追加されていません。参加予定の公演を選択してください。", countdownEmpty: "日", countdownDays: "時間", countdownHours: "分", countdownMinutes: "秒", countdownSeconds: "公演当日", countdownToday: "削除",
     navTour: "ツアーマップ・日程", navTicket: "記念チケット", navPassport: "V.I.P パスポート", navSetlist: "2026 セットリスト",
     heroBtnMap: "ツアー日程を見る ↘", heroBtnPass: "V.I.P パスポートを開く", heroBtnSetlist: "2026 公演セットリスト", heroBtnTicket: "記念チケット", heroBtnPolaroid: "ポラロイド",
     bNext: "次の公演", bNow: "本日公演", bDate: "日付", bShows: "終了公演", bCities: "訪問都市", bPct: "達成率",
@@ -1967,6 +1975,7 @@ function applyLang() {
   updateNowPlayingBar();
   if ($("#polySong").options.length) { populatePolySongs(); renderPolyControls(); }
   if (typeof renderEncoreRows === "function") renderEncoreRows();
+  if (typeof renderEncoreSongOptions === "function") renderEncoreSongOptions();
   if (typeof renderEncoreStats === "function") renderEncoreStats();
   vipApplyLanguage();
 }
@@ -4333,8 +4342,17 @@ const ENCORE_LABELS = {
  }
 };
 function encoreLabel(type,value){const lang=ENCORE_LABELS[currentLang]||{};return (lang[type]&&lang[type][value])||value;}
+const ENCORE_SONGS = [
+ 'A FOOL OF TEARS','ALWAYS','A GOOD MAN','A FOOL','BABY GOOD NIGHT','BAD BOY','BUBBLE BUTT','CAFE','DANCING ON THE FLOOR','DIRTY CASH','EGO','FEELING','FOOL','FOREVER WITH U','GOODBYE BABY','GIRLFRIEND','HANDS UP','HOW GEE','I DON’T UNDERSTAND','I NEED A GIRL','LA LA LA','LET’S NOT FALL IN LOVE','LOVE SONG','MA GIRL','MAKE LOVE','MISSING YOU','MONSTER','MY GIRL','OH MY FRIEND','REMEMBER','SHAKE IT','SOMEBODY TO LOVE','STAY','STAY WITH ME','STRONG BABY','TELL ME GOODBYE','THIS LOVE','TOP OF THE WORLD','UNTIL WHENEVER','WE BELONG TOGETHER','WONDERFUL','WITH U','GOOD BOY','LAST DANCE'
+];
+const ENCORE_SONG_EXCEPTIONS = new Set(['UNTIL WHENEVER','LAST DANCE','GOOD BOY','A FOOL OF TEARS']);
+const ENCORE_SONG_EXCLUSIONS = new Set(setlist2026.map(x=>x.title.replace(/\s*\([^)]*\)/g,'').trim().toUpperCase()).filter(x=>!ENCORE_SONG_EXCEPTIONS.has(x)));
+const ENCORE_SONG_OPTIONS = [...new Set(ENCORE_SONGS)].filter(song=>ENCORE_SONG_EXCEPTIONS.has(song)||!ENCORE_SONG_EXCLUSIONS.has(song)).sort((a,b)=>a.localeCompare(b));
+let encoreSelectedSong = '';
+function renderEncoreSongOptions(){const el=document.getElementById('encoreSongSelect');if(!el)return;const selected=encoreSelectedSong;el.innerHTML=`<option value="">${escapeHtml(wishText('encoreSongPlaceholder'))}</option>`+ENCORE_SONG_OPTIONS.map(song=>`<option value="${escapeHtml(song)}" ${song===selected?'selected':''}>${escapeHtml(song)}</option>`).join('');}
 let encoreRows = [{region:"",country:"",city:""}];
 let encoreStats = [];
+let encoreSongStats = [];
 let encoreSubmitted = false;
 let encoreQuota = {cities:[],remaining:3,localDate:""};
 let encoreLastSuccess = {added:[],remaining:3};
@@ -4372,7 +4390,7 @@ function renderEncoreQuota(){
  const info=document.getElementById('encoreQuotaInfo');if(info)info.textContent=encoreQuotaText();
  const count=document.getElementById('encoreCount');if(count)count.textContent=`${encoreQuota.cities.length} / 3`;
  const exhausted=encoreQuota.remaining<=0;
- const submit=document.getElementById('encoreSubmitBtn');if(submit)submit.disabled=exhausted||!encoreRows[0]?.city;
+ const submit=document.getElementById('encoreSubmitBtn');if(submit)submit.disabled=!(encoreSelectedSong||(encoreRows[0]?.city&&!exhausted));
  const actions=document.getElementById('encoreSuccessActions');if(actions)actions.hidden=!encoreSubmitted;
  const history=document.getElementById('encoreHistoryBtn');if(history){history.textContent=encoreHistoryLabel();history.disabled=!encoreQuota.cities.length;}
  renderEncoreHistory();
@@ -4418,8 +4436,9 @@ function renderEncoreStats(){
  const total=encoreStats.reduce((n,r)=>n+r.wishes,0);
  document.getElementById('encoreTotal').textContent=`${total.toLocaleString()} ${currentLang==='zh'?'份許願':'WISHES'}`;
  const list=document.getElementById('encoreTopList');
- const sorted=[...encoreStats].sort((a,b)=>b.wishes-a.wishes||a.city.localeCompare(b.city)).slice(0,10);
+ const sorted=[...encoreStats].sort((a,b)=>b.wishes-a.wishes||a.city.localeCompare(b.city)).slice(0,5);
  list.innerHTML=sorted.length?sorted.map(r=>`<li><span class="encore-top-city">${escapeHtml(encoreLabel("cities",r.city))}, ${escapeHtml(encoreLabel("countries",r.country))}</span><span class="encore-top-count">${r.wishes}</span></li>`).join(''):`<li>${escapeHtml(wishText('encoreEmpty'))}</li>`;
+ const songList=document.getElementById('encoreSongTopList');if(songList){const songs=[...(encoreSongStats||[])].sort((a,b)=>b.wishes-a.wishes||a.song.localeCompare(b.song)).slice(0,5);songList.innerHTML=songs.length?songs.map(r=>`<li><span class="encore-top-city">${escapeHtml(r.song)}</span><span class="encore-top-count">${r.wishes}</span></li>`).join(''):`<li>${escapeHtml(wishText('encoreEmpty'))}</li>`;}
  const land=document.getElementById('encoreLand'); if(land)land.setAttribute('d',MAP.land);
  const pins=document.getElementById('encoreMapPins'); if(!pins)return;
  const max=Math.max(1,...encoreStats.map(r=>r.wishes));
@@ -4484,10 +4503,10 @@ function initEncoreMapControls(){
  svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);svg.addEventListener('lostpointercapture',stop);
 }
 const ENCORE_STORY_COPY={
- zh:{button:'分享到 Instagram Story ↗',note:'產生 9:16 許願圖片，可儲存或使用手機分享。',top:'全球安可場許願榜',myWish:'我的安可場許願',cityLabel:'我的許願城市',personalHint:'送出許願後，這裡就會顯示你選擇的城市。',total:'全球許願總數',ranking:'全球許願城市 TOP 5',footer:'LET’S MEET AGAIN.',sub:'V.I.Ps AROUND THE WORLD ARE WAITING.',share:'儲存及分享 ↗',unsupported:'此裝置不支援直接分享，圖片已準備儲存，請從裝置的下載項目上傳至 Instagram Story。',empty:'目前尚無許願統計資料。'},
- en:{button:'SHARE TO INSTAGRAM STORY ↗',note:'Create a 9:16 wish image to save or share from your phone.',top:'GLOBAL ENCORE WISH',myWish:'MY ENCORE WISH',cityLabel:'MY WISH CITIES',personalHint:'YOUR CITIES WILL APPEAR HERE AFTER YOU SUBMIT A WISH.',total:'TOTAL GLOBAL WISHES',ranking:'TOP 5 WISH CITIES',footer:'LET’S MEET AGAIN.',sub:'V.I.Ps AROUND THE WORLD ARE WAITING.',share:'SAVE & SHARE ↗',unsupported:'Direct sharing is unavailable on this device. The image has been prepared for saving; upload it to Instagram Story from your downloads.',empty:'No wish statistics are available yet.'},
- ko:{button:'인스타그램 스토리에 공유 ↗',note:'저장하거나 휴대폰에서 공유할 수 있는 9:16 포스터를 만듭니다.',top:'글로벌 앙코르 희망',myWish:'나의 앙코르 희망',cityLabel:'내가 희망하는 도시',personalHint:'희망을 제출하면 선택한 도시가 여기에 표시됩니다.',total:'전 세계 희망 수',ranking:'앙코르 희망 도시 TOP 5',footer:'다시 만나요.',sub:'전 세계 V.I.P가 기다리고 있어요.',share:'저장 및 공유 ↗',unsupported:'이 기기에서는 바로 공유할 수 없습니다. 이미지를 저장한 후 인스타그램 스토리에 올려 주세요.',empty:'아직 희망 통계가 없습니다.'},
- ja:{button:'Instagramストーリーズでシェア ↗',note:'保存・共有できる9:16のウィッシュポスターを作成します。',top:'世界アンコール希望ランキング',myWish:'私のアンコール希望',cityLabel:'私が希望する都市',personalHint:'希望を送信すると、選んだ都市がここに表示されます。',total:'世界の希望総数',ranking:'希望都市 TOP 5',footer:'また会いましょう。',sub:'世界中のV.I.Pが待っています。',share:'保存してシェア ↗',unsupported:'この端末では直接共有できません。画像を保存してInstagramストーリーズに投稿してください。',empty:'現在、希望の統計データはありません。'}
+ zh:{button:'分享到 Instagram Story ↗',note:'產生 9:16 許願圖片，可儲存或使用手機分享。',top:'全球安可場許願榜',myWish:'我的安可場許願',cityLabel:'我的許願城市',personalHint:'送出許願後，這裡就會顯示你選擇的城市。',total:'全球許願總數',ranking:'全球許願城市 TOP 5',footer:'許願的歌',sub:'V.I.Ps AROUND THE WORLD ARE WAITING.',share:'儲存及分享 ↗',unsupported:'此裝置不支援直接分享，圖片已準備儲存，請從裝置的下載項目上傳至 Instagram Story。',empty:'目前尚無許願統計資料。'},
+ en:{button:'SHARE TO INSTAGRAM STORY ↗',note:'Create a 9:16 wish image to save or share from your phone.',top:'GLOBAL ENCORE WISH',myWish:'MY ENCORE WISH',cityLabel:'MY WISH CITIES',personalHint:'YOUR CITIES WILL APPEAR HERE AFTER YOU SUBMIT A WISH.',total:'TOTAL GLOBAL WISHES',ranking:'TOP 5 WISH CITIES',footer:'MY ENCORE SONG WISH',sub:'V.I.Ps AROUND THE WORLD ARE WAITING.',share:'SAVE & SHARE ↗',unsupported:'Direct sharing is unavailable on this device. The image has been prepared for saving; upload it to Instagram Story from your downloads.',empty:'No wish statistics are available yet.'},
+ ko:{button:'인스타그램 스토리에 공유 ↗',note:'저장하거나 휴대폰에서 공유할 수 있는 9:16 포스터를 만듭니다.',top:'글로벌 앙코르 희망',myWish:'나의 앙코르 희망',cityLabel:'내가 희망하는 도시',personalHint:'희망을 제출하면 선택한 도시가 여기에 표시됩니다.',total:'전 세계 희망 수',ranking:'앙코르 희망 도시 TOP 5',footer:'듣고 싶은 노래',sub:'전 세계 V.I.P가 기다리고 있어요.',share:'저장 및 공유 ↗',unsupported:'이 기기에서는 바로 공유할 수 없습니다. 이미지를 저장한 후 인스타그램 스토리에 올려 주세요.',empty:'아직 희망 통계가 없습니다.'},
+ ja:{button:'Instagramストーリーズでシェア ↗',note:'保存・共有できる9:16のウィッシュポスターを作成します。',top:'世界アンコール希望ランキング',myWish:'私のアンコール希望',cityLabel:'私が希望する都市',personalHint:'希望を送信すると、選んだ都市がここに表示されます。',total:'世界の希望総数',ranking:'希望都市 TOP 5',footer:'聴きたい曲',sub:'世界中のV.I.Pが待っています。',share:'保存してシェア ↗',unsupported:'この端末では直接共有できません。画像を保存してInstagramストーリーズに投稿してください。',empty:'現在、希望の統計データはありません。'}
 };
 let encoreStoryBlob=null,encoreStoryUrl=null;
 function encoreStoryText(){return ENCORE_STORY_COPY[currentLang]||ENCORE_STORY_COPY.en;}
@@ -4526,9 +4545,10 @@ async function createEncoreStoryPoster(){
  ctx.strokeStyle='#514e55';ctx.beginPath();ctx.moveTo(130,990);ctx.lineTo(950,990);ctx.stroke();
  ctx.fillStyle='#c9bfae';ctx.textAlign='left';ctx.font='500 23px Arial,sans-serif';ctx.fillText(copy.ranking.toUpperCase(),130,1045);
  sorted.slice(0,5).forEach((r,i)=>{const y=1150+i*105;ctx.fillStyle=i===0?'#e3d1b7':'#c9c4bc';ctx.font='600 27px Arial,sans-serif';ctx.fillText(String(i+1).padStart(2,'0'),135,y);ctx.fillStyle='#f3eee6';ctx.font='600 30px Arial,sans-serif';ctx.fillText(r.city.toUpperCase(),220,y,570);ctx.textAlign='right';ctx.fillStyle='#d9cbb7';ctx.font='500 27px Arial,sans-serif';ctx.fillText(r.wishes.toLocaleString(),940,y);ctx.textAlign='left';ctx.strokeStyle='#34333a';ctx.beginPath();ctx.moveTo(130,y+32);ctx.lineTo(950,y+32);ctx.stroke();});
- ctx.textAlign='center';ctx.fillStyle='#f3eee6';ctx.font='600 46px Arial,sans-serif';ctx.fillText(copy.footer.toUpperCase(),540,1700);
- ctx.fillStyle='#aaa39a';ctx.font='20px Arial,sans-serif';ctx.fillText(copy.sub.toUpperCase(),540,1745);
- ctx.fillStyle='#77727a';ctx.font='16px Arial,sans-serif';ctx.fillText('XX : COSMOS  ·  GLOBAL ENCORE WISH PROJECT',540,1780);
+ let mySong='';try{mySong=String(localStorage.getItem('xxcosmos_last_encore_song')||'').trim();}catch(e){}
+ if(mySong){ctx.textAlign='center';ctx.fillStyle='#f3eee6';ctx.font=`600 ${Math.min(44,Math.max(26,760/Math.max(1,mySong.length)))}px Arial,sans-serif`;ctx.fillText(copy.footer.toUpperCase(),540,1685);ctx.fillStyle='#dfc9a9';ctx.font=`600 ${Math.min(38,Math.max(22,850/Math.max(1,mySong.length)))}px Arial,sans-serif`;ctx.fillText(mySong.toUpperCase(),540,1750,850);}
+ ctx.fillStyle='#aaa39a';ctx.font='20px Arial,sans-serif';ctx.fillText(copy.sub.toUpperCase(),540,1810);
+ ctx.fillStyle='#77727a';ctx.font='16px Arial,sans-serif';ctx.fillText('XX : COSMOS  ·  GLOBAL ENCORE WISH PROJECT',540,1845);
  return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG export failed')),'image/png'));
 }
 function initEncoreStoryShare(){
@@ -4549,6 +4569,7 @@ function loadEncoreStats(){
  const cleanup=()=>{if(finished)return;finished=true;delete window[callback];script.remove();clearTimeout(timer);};
  window[callback]=(result)=>{cleanup();if(result&&result.ok&&Array.isArray(result.rows)){
    encoreStats=result.rows.map(r=>({region:String(r.region||'').trim(),country:String(r.country||'').trim(),city:String(r.city||'').trim(),wishes:Number(r.wishes)||0})).filter(r=>r.city&&r.wishes>0);
+   encoreSongStats=Array.isArray(result.songRows)?result.songRows.map(r=>({song:String(r.song||'').trim(),wishes:Number(r.wishes)||0})).filter(r=>r.song&&r.wishes>0):[];
    status.textContent='';renderEncoreStats();
   }else{console.warn('Encore wish stats response was invalid:',result);status.textContent=wishText('encoreError');renderEncoreStats();}};
  script.onerror=()=>{cleanup();console.warn('Encore wish stats JSONP request failed.');status.textContent=wishText('encoreError');renderEncoreStats();};
@@ -4580,35 +4601,31 @@ function loadEncoreQuota(onDone){
  });
 }
 function submitEncoreWish(){
- const selected=encoreRows[0];
- if(!selected||!selected.region||!selected.country||!selected.city){showToast(currentLang==='zh'?'請先選擇想許願的城市。':'Please select a city first.');return;}
- if(encoreQuota.cities.some(v=>String(v).toLocaleLowerCase()===selected.city.toLocaleLowerCase())){showToast(currentLang==='zh'?'這個城市今天已經許願過囉！':'You have already wished for this city today.');loadEncoreQuota();return;}
- if(encoreQuota.remaining<=0){showToast(currentLang==='zh'?'今天的許願次數已用完，請等候當地時間午夜重置。':'Today’s wishes are complete. Please wait until midnight local time.');return;}
+ const selected=encoreRows[0]||{};const song=String(document.getElementById('encoreSongSelect')?.value||'').trim();encoreSelectedSong=song;
+ const hasCity=!!(selected.region&&selected.country&&selected.city&&encoreQuota.remaining>0);
+ if(!hasCity&&!song){showToast(currentLang==='zh'?'請選擇許願城市或歌曲。':'Please choose a city or a song.');return;}
+ if(hasCity&&encoreQuota.cities.some(v=>String(v).toLocaleLowerCase()===selected.city.toLocaleLowerCase())){showToast(currentLang==='zh'?'這個城市今天已經許願過囉！':'You have already wished for this city today.');loadEncoreQuota();return;}
  if(!ENCORE_SUBMIT_URL||ENCORE_SUBMIT_URL.includes('PASTE_APPS_SCRIPT')){showToast(currentLang==='zh'?'提交功能尚未完成設定，請稍後再試。':'Submission is not configured yet.');return;}
- const btn=document.getElementById('encoreSubmitBtn'),status=document.getElementById('encoreSubmitStatus');btn.disabled=true;
- status.textContent=currentLang==='zh'?'正在送出許願…':'Submitting your wish…';
- const params=new URLSearchParams({deviceId:encoreDeviceId(),timezone:encoreTimezone(),region1:selected.region,country1:selected.country,city1:selected.city});
+ const btn=document.getElementById('encoreSubmitBtn'),status=document.getElementById('encoreSubmitStatus');btn.disabled=true;status.textContent=currentLang==='zh'?'正在送出許願…':'Submitting your wish…';
+ const params=new URLSearchParams({deviceId:encoreDeviceId(),timezone:encoreTimezone(),song});
+ if(hasCity){params.set('region1',selected.region);params.set('country1',selected.country);params.set('city1',selected.city);}
  encoreJsonp(params,'__encoreWishCallback_',result=>{
    btn.disabled=false;
    if(result&&result.ok){
-     const returnedCities=Array.isArray(result.cities)?result.cities:encoreQuota.cities.concat([selected.city]);
+     const returnedCities=Array.isArray(result.cities)?result.cities:encoreQuota.cities.concat(hasCity?[selected.city]:[]);
      const uniqueCities=[...new Map(returnedCities.map(city=>[String(city).trim().toLocaleLowerCase(),String(city).trim()])).values()].filter(Boolean);
-     encoreQuota={cities:uniqueCities,remaining:Math.max(0,3-uniqueCities.length),localDate:result.localDate||encoreQuota.localDate};
-     refreshEncorePersonalCities();encoreLastSuccess={added:[selected.city],remaining:encoreQuota.remaining};encoreSubmitted=true;
-     status.textContent=encoreSuccessText(encoreLastSuccess.added,encoreLastSuccess.remaining);status.classList.add('encore-success');
-     encoreRows=[{region:'',country:'',city:''}];renderEncoreRows();
-     const actions=document.getElementById('encoreSuccessActions');if(actions)actions.hidden=false;
-     showToast(currentLang==='zh'?'許願成功！💛':'Wish submitted! 💛');setTimeout(loadEncoreStats,1000);updateEncoreMidnightCountdown();
-     // Re-read the server's merged daily records to keep the UI and saved quota in sync.
-     loadEncoreQuota();
-   }else{
-     status.textContent=(result&&result.message)||wishText('encoreError');
-     if(result&&(result.code==='DAILY_LIMIT'||result.code==='DUPLICATE_CITY'))loadEncoreQuota();
-   }
+     encoreQuota={cities:uniqueCities,remaining:Math.max(0,3-uniqueCities.length),localDate:result.localDate||encoreQuota.localDate};refreshEncorePersonalCities();
+     try{if(song)localStorage.setItem('xxcosmos_last_encore_song',song);else localStorage.removeItem('xxcosmos_last_encore_song');}catch(e){}
+     encoreLastSuccess={added:hasCity?[selected.city]:[],remaining:encoreQuota.remaining};encoreSubmitted=true;
+     status.textContent=currentLang==='zh'?`許願成功！💛${hasCity?' 城市：'+selected.city:''}${song?' 歌曲：'+song:''}`: `Wish submitted! 💛${hasCity?' City: '+selected.city:''}${song?' Song: '+song:''}`;status.classList.add('encore-success');
+     encoreRows=[{region:'',country:'',city:''}];encoreSelectedSong='';const songSelect=document.getElementById('encoreSongSelect');if(songSelect)songSelect.value='';renderEncoreRows();renderEncoreSongOptions();
+     const actions=document.getElementById('encoreSuccessActions');if(actions)actions.hidden=false;showToast(currentLang==='zh'?'許願成功！💛':'Wish submitted! 💛');setTimeout(loadEncoreStats,1000);updateEncoreMidnightCountdown();loadEncoreQuota();
+   }else{status.textContent=(result&&result.message)||wishText('encoreError');if(result&&(result.code==='DAILY_LIMIT'||result.code==='DUPLICATE_CITY'))loadEncoreQuota();}
  });
 }
 function initEncoreWish(){
- renderEncoreRows();loadEncoreQuota();loadEncoreStats();startEncoreMidnightCountdown();
+ renderEncoreRows();renderEncoreSongOptions();loadEncoreQuota();loadEncoreStats();startEncoreMidnightCountdown();
+ document.getElementById('encoreSongSelect')?.addEventListener('change',e=>{encoreSelectedSong=e.target.value;renderEncoreQuota();});
  document.getElementById('encoreRows').addEventListener('change',e=>{
   const region=e.target.dataset.wishRegion,country=e.target.dataset.wishCountry,city=e.target.dataset.wishCity;
   if(region!==undefined){const r=encoreRows[0];r.region=e.target.value;r.country='';r.city='';}
