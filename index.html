@@ -871,21 +871,17 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
       <div class="encore-layout">
         <div class="panel encore-form-panel">
           <div class="encore-wish-block encore-city-wish-block">
-            <div class="encore-form-head"><span data-i18n="encoreGroup">YOUR WISH CITIES</span><span id="encoreCount">0 / 3</span></div>
+            <div class="encore-form-head"><span data-i18n="encoreGroup">YOUR WISH</span><span id="encoreCount">0 / 3</span></div>
             <div id="encoreQuotaInfo" class="encore-note" aria-live="polite">每天最多許願 3 個不同城市</div>
             <div id="encoreResetCountdown" class="encore-note" aria-live="polite" hidden></div>
             <div id="encoreRows" class="encore-rows"></div>
-            <div class="encore-actions encore-submit-actions"><button class="btn primary" type="button" id="encoreCitySubmitBtn" data-i18n="encoreCitySubmit">送出城市許願 ↗</button></div>
-            <div class="encore-actions"><button class="btn" type="button" id="encoreHistoryBtn" aria-expanded="false">已許過願的城市</button></div>
-          </div>
-          <div class="encore-wish-block encore-song-wish-block">
-            <div class="encore-form-head"><span data-i18n="encoreSongLabel">SONG WISH</span><span data-i18n="encoreSongOne">ONE SONG</span></div>
             <div class="encore-song-field">
               <label for="encoreSongSelect" data-i18n="encoreSongPrompt">想聽到哪一首歌？</label>
               <select id="encoreSongSelect" aria-label="Encore song wish"><option value="" data-i18n="encoreSongPlaceholder">選擇一首 BIGBANG 歌曲</option></select>
-              <p class="encore-note" data-i18n="encoreSongNote">歌曲許願獨立統計，不佔城市許願名額。</p>
+              <p class="encore-note" data-i18n="encoreSongNote">每筆城市許願可選一首歌；歌曲可以重複許願。</p>
             </div>
-            <div class="encore-actions encore-submit-actions"><button class="btn primary" type="button" id="encoreSongSubmitBtn" data-i18n="encoreSongSubmit">送出歌曲許願 ↗</button></div>
+            <div class="encore-actions encore-submit-actions"><button class="btn primary" type="button" id="encoreWishSubmitBtn" data-i18n="encoreCitySubmit">送出許願 ↗</button></div>
+            <div class="encore-actions"><button class="btn" type="button" id="encoreHistoryBtn" aria-expanded="false">已許過願的城市</button></div>
           </div>
           <div id="encoreHistoryList" class="encore-note" hidden></div>
           <p class="encore-note" data-i18n="encoreFormNote">每次選擇一個城市並送出，每天最多許願 3 個不同城市。</p>
@@ -911,8 +907,8 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
           </div>
           <div class="encore-ranking-head" data-i18n="encoreTopTitle">TOP 5 WISH CITIES</div>
           <ol id="encoreTopList" class="encore-top-list"><li data-i18n="encoreLoading">載入統計資料中…</li></ol>
-          <div class="encore-ranking-head encore-song-ranking-head" data-i18n="encoreSongTopTitle">最想聽到的歌曲 TOP 5</div>
-          <ol id="encoreSongTopList" class="encore-top-list"><li data-i18n="encoreLoading">載入統計資料中…</li></ol>
+          <div class="encore-ranking-head encore-song-ranking-head" data-i18n="encoreSongTopTitle">SONG WISHES</div>
+          <div id="encoreSongTopList" class="encore-song-wish-list" aria-live="polite">載入統計資料中…</div>
           <div id="encoreDataStatus" class="encore-data-status" aria-live="polite"></div>
           <div class="encore-story-share">
             <button class="btn primary" type="button" id="encoreStoryGenerate">SHARE TO INSTAGRAM STORY ↗</button>
@@ -1365,7 +1361,7 @@ const IMG = {"lockupWhite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABwgAA
 
 const i18n = {
   zh: {
-    navCountdown: "演唱會倒數", navEncore: "安可場許願", navIdentity: "身份測驗", tabEncore: "許願", tabPassport: "護照", tabTicket: "票券", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "希望下一站在哪裡？", encoreIntro: "選擇你希望 BIGBANG 加開演出的城市，可許願最多 3 個城市。", encoreGroup: "你的許願城市", encoreAdd: "＋ 新增城市", encoreRemove: "移除", encoreSubmit: "送出許願 ↗", encoreCitySubmit: "送出城市許願 ↗", encoreSongSubmit: "送出歌曲許願 ↗", encoreCityOther: "其他城市", encoreCityCustomPlaceholder: "選擇其他城市", encoreCityRequired: "請選擇想許願的城市。", encoreCityInvalid: "無法確認這個城市，請檢查拼字或選擇其他城市。", encoreCityLimit: "今天的城市許願名額已用完。", encoreDuplicateCity: "這個城市今天已經許願過囉！", encoreSongRequired: "請先選擇想許願的歌曲。", encoreSubmitting: "正在送出…", encoreCitySuccess: "城市許願成功！💛 {city}", encoreSongSuccess: "歌曲許願成功！💛 {song}", encoreWishSuccess: "許願成功！💛",  encoreFormNote: "直接在本頁送出，最多可選擇 3 個不同城市。", encoreMapTitle: "全球安可場許願地圖", encoreMapLegend: "許願城市", encoreMapHint: "圓點越大，許願越多", encoreTopTitle: "許願城市 TOP 5", encoreSongLabel: "歌曲許願", encoreSongOne: "選一首", encoreSongPrompt: "想聽到哪一首歌？", encoreSongPlaceholder: "選擇一首 BIGBANG 歌曲", encoreSongNote: "歌曲許願獨立統計，不佔城市許願名額。", encoreSongTopTitle: "最想聽到的歌曲 TOP 5", encoreLoading: "載入統計資料中…", encoreEmpty: "目前還沒有許願紀錄。", encoreError: "目前無法載入統計資料，請稍後再試。", encoreRegion: "選擇洲別", encoreCountry: "選擇國家／地區", encoreCity: "選擇城市", encoreFormGroup: "第 {n} 個城市", tabCountdown: "倒數", countdownHeading: "我的演唱會倒數", countdownDaysBefore: "距離演唱會還有", countdownDaysAfter: "天", secCountdownKicker: "01 / 演唱會倒數", secCountdownTitle: "倒數 BIGBANG 的重逢時刻", secCountdownHint: "選擇你即將參加的演唱會場次，收藏多場並切換倒數。", countdownDesc: "選擇演唱會場次", countdownChoose: "＋ 新增場次", countdownAdd: "尚未加入場次，先選擇一場你即將參加的演唱會吧！", countdownEmpty: "天", countdownDays: "時", countdownHours: "分", countdownMinutes: "秒", countdownSeconds: "演出日", countdownToday: "移除",
+    navCountdown: "演唱會倒數", navEncore: "安可場許願", navIdentity: "身份測驗", tabEncore: "許願", tabPassport: "護照", tabTicket: "票券", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "希望下一站在哪裡？", encoreIntro: "選擇你希望 BIGBANG 加開演出的城市，可許願最多 3 個城市。", encoreGroup: "你的許願城市", encoreAdd: "＋ 新增城市", encoreRemove: "移除", encoreSubmit: "送出許願 ↗", encoreCitySubmit: "送出許願 ↗", encoreSongSubmit: "送出歌曲許願 ↗", encoreCityOther: "其他城市", encoreCityCustomPlaceholder: "選擇其他城市", encoreCityRequired: "請選擇想許願的城市。", encoreCityInvalid: "無法確認這個城市，請檢查拼字或選擇其他城市。", encoreCityLimit: "今天的城市許願名額已用完。", encoreDuplicateCity: "這個城市今天已經許願過囉！", encoreSongRequired: "請先選擇想許願的歌曲。", encoreSubmitting: "正在送出…", encoreCitySuccess: "城市許願成功！💛 {city}", encoreSongSuccess: "歌曲許願成功！💛 {song}", encoreWishSuccess: "許願成功！💛",  encoreFormNote: "每筆許願需同時選擇一個城市和一首歌曲；每天最多許願 3 個不同城市。", encoreMapTitle: "全球安可場許願地圖", encoreMapLegend: "許願城市", encoreMapHint: "圓點越大，許願越多", encoreTopTitle: "許願城市 TOP 5", encoreSongLabel: "歌曲許願", encoreSongOne: "選一首", encoreSongPrompt: "想聽到哪一首歌？", encoreSongPlaceholder: "選擇一首 BIGBANG 歌曲", encoreSongNote: "每筆城市許願選一首歌；不同城市可以許願同一首歌。", encoreSongTopTitle: 'SONG WISHES', encoreLoading: "載入統計資料中…", encoreEmpty: "目前還沒有許願紀錄。", encoreError: "目前無法載入統計資料，請稍後再試。", encoreRegion: "選擇洲別", encoreCountry: "選擇國家／地區", encoreCity: "選擇城市", encoreFormGroup: "第 {n} 個城市", tabCountdown: "倒數", countdownHeading: "我的演唱會倒數", countdownDaysBefore: "距離演唱會還有", countdownDaysAfter: "天", secCountdownKicker: "01 / 演唱會倒數", secCountdownTitle: "倒數 BIGBANG 的重逢時刻", secCountdownHint: "選擇你即將參加的演唱會場次，收藏多場並切換倒數。", countdownDesc: "選擇演唱會場次", countdownChoose: "＋ 新增場次", countdownAdd: "尚未加入場次，先選擇一場你即將參加的演唱會吧！", countdownEmpty: "天", countdownDays: "時", countdownHours: "分", countdownMinutes: "秒", countdownSeconds: "演出日", countdownToday: "移除",
     navTour: "巡演地圖與場次", navTicket: "紀念票券", navPassport: "V.I.P 護照", navSetlist: "2026 歌單",
     heroIntro: "從 2006 到 2026。以純粹的黑與白映照二十週年宇宙軌跡，把每一座城市與舞台印記收進專屬護照。",
     heroBtnMap: "探索巡演場次 ↘", heroBtnPass: "開啟 V.I.P 護照", heroBtnSetlist: "2026 演唱會歌單", heroBtnTicket: "紀念票券", heroBtnPolaroid: "拍立得",
@@ -1444,7 +1440,7 @@ const i18n = {
     langName: "中文"
   },
   en: {
-    navCountdown: "COUNTDOWN", navEncore: "ENCORE WISH", navIdentity: "VIP QUIZ", tabEncore: "WISH", tabPassport: "PASSPORT", tabTicket: "TICKET", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "WHERE SHOULD WE MEET AGAIN?", encoreIntro: "Choose up to three cities where you hope BIGBANG will add encore shows.", encoreGroup: "YOUR WISH CITIES", encoreAdd: "＋ ADD CITY", encoreRemove: "REMOVE", encoreSubmit: "SUBMIT WISH ↗", encoreCitySubmit: "SUBMIT CITY WISH ↗", encoreSongSubmit: "SUBMIT SONG WISH ↗", encoreCityOther: "OTHER CITIES", encoreCityCustomPlaceholder: "Select another city", encoreCityRequired: "Please select a city.", encoreCityInvalid: "We could not verify this city. Check the spelling or choose another city.", encoreCityLimit: "You have used all city wishes for today.", encoreDuplicateCity: "You have already wished for this city today.", encoreSongRequired: "Please choose a song first.", encoreSubmitting: "Submitting…", encoreCitySuccess: "City wish submitted! 💛 {city}", encoreSongSuccess: "Song wish submitted! 💛 {song}", encoreWishSuccess: "Wish submitted! 💛",  encoreFormNote: "Submit your wishes directly on this page. Choose up to three different cities.", encoreMapTitle: "WORLDWIDE ENCORE WISH MAP", encoreMapLegend: "Wish cities", encoreMapHint: "Larger dots mean more wishes", encoreTopTitle: "TOP 5 WISH CITIES", encoreSongLabel: "SONG WISH", encoreSongOne: "CHOOSE ONE", encoreSongPrompt: "Which song would you like to hear?", encoreSongPlaceholder: "SELECT A BIGBANG SONG", encoreSongNote: "Song wishes are counted separately and do not use a city wish. ", encoreSongTopTitle: "TOP 5 MOST WISHED SONGS", encoreLoading: "Loading wish statistics…", encoreEmpty: "No wishes yet.", encoreError: "Wish statistics are temporarily unavailable.", encoreRegion: "SELECT REGION", encoreCountry: "SELECT COUNTRY", encoreCity: "SELECT CITY", encoreFormGroup: "CITY {n}", tabCountdown: "COUNTDOWN", countdownHeading: "MY CONCERT COUNTDOWN", countdownDaysBefore: "ONLY", countdownDaysAfter: "DAYS TO GO", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "COUNTING DOWN TO BIGBANG", secCountdownHint: "Choose your upcoming show, add multiple dates and switch between countdowns.", countdownDesc: "Select a concert show", countdownChoose: "＋ ADD A SHOW", countdownAdd: "No shows added yet. Choose a concert you are going to!", countdownEmpty: "DAYS", countdownDays: "HRS", countdownHours: "MINS", countdownMinutes: "SECS", countdownSeconds: "SHOW DAY", countdownToday: "REMOVE",
+    navCountdown: "COUNTDOWN", navEncore: "ENCORE WISH", navIdentity: "VIP QUIZ", tabEncore: "WISH", tabPassport: "PASSPORT", tabTicket: "TICKET", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "WHERE SHOULD WE MEET AGAIN?", encoreIntro: "Choose up to three cities where you hope BIGBANG will add encore shows.", encoreGroup: "YOUR WISH CITIES", encoreAdd: "＋ ADD CITY", encoreRemove: "REMOVE", encoreSubmit: "SUBMIT WISH ↗", encoreCitySubmit: "SUBMIT WISH ↗", encoreSongSubmit: "SUBMIT SONG WISH ↗", encoreCityOther: "OTHER CITIES", encoreCityCustomPlaceholder: "Select another city", encoreCityRequired: "Please select a city.", encoreCityInvalid: "We could not verify this city. Check the spelling or choose another city.", encoreCityLimit: "You have used all city wishes for today.", encoreDuplicateCity: "You have already wished for this city today.", encoreSongRequired: "Please choose a song first.", encoreSubmitting: "Submitting…", encoreCitySuccess: "City wish submitted! 💛 {city}", encoreSongSuccess: "Song wish submitted! 💛 {song}", encoreWishSuccess: "Wish submitted! 💛",  encoreFormNote: "Submit one city and one song together. You can wish for up to three different cities each day.", encoreMapTitle: "WORLDWIDE ENCORE WISH MAP", encoreMapLegend: "Wish cities", encoreMapHint: "Larger dots mean more wishes", encoreTopTitle: "TOP 5 WISH CITIES", encoreSongLabel: "SONG WISH", encoreSongOne: "CHOOSE ONE", encoreSongPrompt: "Which song would you like to hear?", encoreSongPlaceholder: "SELECT A BIGBANG SONG", encoreSongNote: "Choose one song with each city wish. The same song can be wished for in different cities.", encoreSongTopTitle: 'SONG WISHES', encoreLoading: "Loading wish statistics…", encoreEmpty: "No wishes yet.", encoreError: "Wish statistics are temporarily unavailable.", encoreRegion: "SELECT REGION", encoreCountry: "SELECT COUNTRY", encoreCity: "SELECT CITY", encoreFormGroup: "CITY {n}", tabCountdown: "COUNTDOWN", countdownHeading: "MY CONCERT COUNTDOWN", countdownDaysBefore: "ONLY", countdownDaysAfter: "DAYS TO GO", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "COUNTING DOWN TO BIGBANG", secCountdownHint: "Choose your upcoming show, add multiple dates and switch between countdowns.", countdownDesc: "Select a concert show", countdownChoose: "＋ ADD A SHOW", countdownAdd: "No shows added yet. Choose a concert you are going to!", countdownEmpty: "DAYS", countdownDays: "HRS", countdownHours: "MINS", countdownMinutes: "SECS", countdownSeconds: "SHOW DAY", countdownToday: "REMOVE",
     navTour: "TOUR & DATES", navTicket: "TICKET", navPassport: "PASSPORT", navSetlist: "2026 SETLIST",
     heroIntro: "From 2006 to 2026. Monochrome cosmos celebrating 20 years—collect every city stamp in your V.I.P passport.",
     heroBtnMap: "EXPLORE TOUR DATES ↘", heroBtnPass: "OPEN V.I.P PASSPORT", heroBtnSetlist: "2026 SETLIST", heroBtnTicket: "COMMEMORATIVE TICKET", heroBtnPolaroid: "POLAROID",
@@ -1523,7 +1519,7 @@ const i18n = {
     langName: "English"
   },
   ko: {
-    navCountdown: "콘서트 카운트다운", navEncore: "앙코르 희망", navIdentity: "팬 퀴즈", tabEncore: "희망", tabPassport: "여권", tabTicket: "티켓", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "다시 만나고 싶은 도시는?", encoreIntro: "BIGBANG의 앙코르 공연을 바라는 도시를 최대 3곳 선택하세요.", encoreGroup: "희망 도시", encoreAdd: "＋ 도시 추가", encoreRemove: "삭제", encoreSubmit: "희망 보내기 ↗", encoreCitySubmit: "도시 희망 보내기 ↗", encoreSongSubmit: "노래 희망 보내기 ↗", encoreCityOther: "기타 도시", encoreCityCustomPlaceholder: "다른 도시 선택", encoreCityRequired: "희망하는 도시를 선택해 주세요.", encoreCityInvalid: "도시를 확인할 수 없습니다. 철자를 확인하거나 다른 도시를 선택해 주세요.", encoreCityLimit: "오늘의 도시 희망 횟수를 모두 사용했습니다.", encoreDuplicateCity: "오늘 이미 희망한 도시입니다.", encoreSongRequired: "먼저 희망하는 노래를 선택해 주세요.", encoreSubmitting: "전송 중…", encoreCitySuccess: "도시 희망이 접수되었습니다! 💛 {city}", encoreSongSuccess: "노래 희망이 접수되었습니다! 💛 {song}", encoreWishSuccess: "희망이 접수되었습니다! 💛",  encoreFormNote: "이 페이지에서 바로 희망 도시를 제출할 수 있습니다. 최대 3개 도시를 선택하세요.", encoreMapTitle: "전 세계 앙코르 희망 지도", encoreMapLegend: "희망 도시", encoreMapHint: "점이 클수록 희망 수가 많습니다", encoreTopTitle: "희망 도시 TOP 5", encoreSongLabel: "듣고 싶은 노래", encoreSongOne: "한 곡 선택", encoreSongPrompt: "어떤 노래를 듣고 싶나요?", encoreSongPlaceholder: "BIGBANG 노래 선택", encoreSongNote: "노래 희망은 도시 희망과 별도로 집계됩니다.", encoreSongTopTitle: "가장 듣고 싶은 노래 TOP 5", encoreLoading: "통계를 불러오는 중…", encoreEmpty: "아직 희망이 없습니다.", encoreError: "통계를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.", encoreRegion: "지역 선택", encoreCountry: "국가/지역 선택", encoreCity: "도시 선택", encoreFormGroup: "도시 {n}", tabCountdown: "카운트다운", countdownHeading: "나의 콘서트 카운트다운", countdownDaysBefore: "공연까지", countdownDaysAfter: "일 남음", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "BIGBANG과 만날 날까지", secCountdownHint: "참석할 공연을 선택하고 여러 날짜를 추가해 카운트다운을 전환하세요.", countdownDesc: "공연 날짜 선택", countdownChoose: "＋ 공연 추가", countdownAdd: "아직 추가한 공연이 없습니다. 참석할 공연을 선택하세요!", countdownEmpty: "일", countdownDays: "시간", countdownHours: "분", countdownMinutes: "초", countdownSeconds: "공연 당일", countdownToday: "삭제",
+    navCountdown: "콘서트 카운트다운", navEncore: "앙코르 희망", navIdentity: "팬 퀴즈", tabEncore: "희망", tabPassport: "여권", tabTicket: "티켓", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "다시 만나고 싶은 도시는?", encoreIntro: "BIGBANG의 앙코르 공연을 바라는 도시를 최대 3곳 선택하세요.", encoreGroup: "희망 도시", encoreAdd: "＋ 도시 추가", encoreRemove: "삭제", encoreSubmit: "희망 보내기 ↗", encoreCitySubmit: "희망 보내기 ↗", encoreSongSubmit: "노래 희망 보내기 ↗", encoreCityOther: "기타 도시", encoreCityCustomPlaceholder: "다른 도시 선택", encoreCityRequired: "희망하는 도시를 선택해 주세요.", encoreCityInvalid: "도시를 확인할 수 없습니다. 철자를 확인하거나 다른 도시를 선택해 주세요.", encoreCityLimit: "오늘의 도시 희망 횟수를 모두 사용했습니다.", encoreDuplicateCity: "오늘 이미 희망한 도시입니다.", encoreSongRequired: "먼저 희망하는 노래를 선택해 주세요.", encoreSubmitting: "전송 중…", encoreCitySuccess: "도시 희망이 접수되었습니다! 💛 {city}", encoreSongSuccess: "노래 희망이 접수되었습니다! 💛 {song}", encoreWishSuccess: "희망이 접수되었습니다! 💛",  encoreFormNote: "도시 하나와 노래 한 곡을 함께 제출하세요. 하루 최대 3개의 서로 다른 도시를 희망할 수 있습니다.", encoreMapTitle: "전 세계 앙코르 희망 지도", encoreMapLegend: "희망 도시", encoreMapHint: "점이 클수록 희망 수가 많습니다", encoreTopTitle: "희망 도시 TOP 5", encoreSongLabel: "듣고 싶은 노래", encoreSongOne: "한 곡 선택", encoreSongPrompt: "어떤 노래를 듣고 싶나요?", encoreSongPlaceholder: "BIGBANG 노래 선택", encoreSongNote: "도시 희망마다 한 곡을 선택하세요. 여러 도시에서 같은 곡을 희망할 수 있습니다.", encoreSongTopTitle: 'SONG WISHES', encoreLoading: "통계를 불러오는 중…", encoreEmpty: "아직 희망이 없습니다.", encoreError: "통계를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.", encoreRegion: "지역 선택", encoreCountry: "국가/지역 선택", encoreCity: "도시 선택", encoreFormGroup: "도시 {n}", tabCountdown: "카운트다운", countdownHeading: "나의 콘서트 카운트다운", countdownDaysBefore: "공연까지", countdownDaysAfter: "일 남음", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "BIGBANG과 만날 날까지", secCountdownHint: "참석할 공연을 선택하고 여러 날짜를 추가해 카운트다운을 전환하세요.", countdownDesc: "공연 날짜 선택", countdownChoose: "＋ 공연 추가", countdownAdd: "아직 추가한 공연이 없습니다. 참석할 공연을 선택하세요!", countdownEmpty: "일", countdownDays: "시간", countdownHours: "분", countdownMinutes: "초", countdownSeconds: "공연 당일", countdownToday: "삭제",
     navTour: "투어 지도·일정", navTicket: "기념 티켓", navPassport: "V.I.P 여권", navSetlist: "2026 세트리스트",
     heroBtnMap: "투어 일정 보기 ↘", heroBtnPass: "V.I.P 여권 열기", heroBtnSetlist: "2026 콘서트 세트리스트", heroBtnTicket: "기념 티켓", heroBtnPolaroid: "폴라로이드",
     bNext: "다음 공연", bNow: "오늘 공연", bDate: "날짜", bShows: "완료 공연", bCities: "방문 도시", bPct: "달성률",
@@ -1599,7 +1595,7 @@ const i18n = {
     langName: "한국어"
   },
   ja: {
-    navCountdown: "コンサートカウントダウン", navEncore: "アンコール希望", navIdentity: "ファンクイズ", tabEncore: "希望", tabPassport: "パスポート", tabTicket: "チケット", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "次はどの街で会いたい？", encoreIntro: "BIGBANGのアンコール公演を希望する都市を最大3つ選択してください。", encoreGroup: "希望する都市", encoreAdd: "＋ 都市を追加", encoreRemove: "削除", encoreSubmit: "希望を送信 ↗", encoreCitySubmit: "都市の希望を送信 ↗", encoreSongSubmit: "曲の希望を送信 ↗", encoreCityOther: "その他の都市", encoreCityCustomPlaceholder: "他の都市を選択", encoreCityRequired: "希望する都市を選択してください。", encoreCityInvalid: "この都市を確認できません。スペルを確認するか、別の都市を選択してください。", encoreCityLimit: "本日の都市希望枠を使い切りました。", encoreDuplicateCity: "この都市は本日すでに希望済みです。", encoreSongRequired: "先に希望する曲を選択してください。", encoreSubmitting: "送信中…", encoreCitySuccess: "都市の希望を送信しました！💛 {city}", encoreSongSuccess: "曲の希望を送信しました！💛 {song}", encoreWishSuccess: "希望を送信しました！💛",  encoreFormNote: "このページから直接送信できます。最大3つの都市を選択してください。", encoreMapTitle: "世界のアンコール希望マップ", encoreMapLegend: "希望都市", encoreMapHint: "点が大きいほど希望数が多い", encoreTopTitle: "希望都市 TOP 5", encoreSongLabel: "聴きたい曲", encoreSongOne: "1曲選択", encoreSongPrompt: "どの曲を聴きたいですか？", encoreSongPlaceholder: "BIGBANGの曲を選択", encoreSongNote: "曲の希望は都市とは別に集計されます。", encoreSongTopTitle: "聴きたい曲 TOP 5", encoreLoading: "集計データを読み込み中…", encoreEmpty: "まだ希望はありません。", encoreError: "集計データを読み込めません。しばらくしてから再度お試しください。", encoreRegion: "地域を選択", encoreCountry: "国・地域を選択", encoreCity: "都市を選択", encoreFormGroup: "都市 {n}", tabCountdown: "カウントダウン", countdownHeading: "マイ・コンサートカウントダウン", countdownDaysBefore: "公演まであと", countdownDaysAfter: "日", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "BIGBANGに会える日まで", secCountdownHint: "参加予定の公演を選択し、複数の日程を追加して切り替えられます。", countdownDesc: "公演を選択", countdownChoose: "＋ 公演を追加", countdownAdd: "まだ公演が追加されていません。参加予定の公演を選択してください。", countdownEmpty: "日", countdownDays: "時間", countdownHours: "分", countdownMinutes: "秒", countdownSeconds: "公演当日", countdownToday: "削除",
+    navCountdown: "コンサートカウントダウン", navEncore: "アンコール希望", navIdentity: "ファンクイズ", tabEncore: "希望", tabPassport: "パスポート", tabTicket: "チケット", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "次はどの街で会いたい？", encoreIntro: "BIGBANGのアンコール公演を希望する都市を最大3つ選択してください。", encoreGroup: "希望する都市", encoreAdd: "＋ 都市を追加", encoreRemove: "削除", encoreSubmit: "希望を送信 ↗", encoreCitySubmit: "希望を送信 ↗", encoreSongSubmit: "曲の希望を送信 ↗", encoreCityOther: "その他の都市", encoreCityCustomPlaceholder: "他の都市を選択", encoreCityRequired: "希望する都市を選択してください。", encoreCityInvalid: "この都市を確認できません。スペルを確認するか、別の都市を選択してください。", encoreCityLimit: "本日の都市希望枠を使い切りました。", encoreDuplicateCity: "この都市は本日すでに希望済みです。", encoreSongRequired: "先に希望する曲を選択してください。", encoreSubmitting: "送信中…", encoreCitySuccess: "都市の希望を送信しました！💛 {city}", encoreSongSuccess: "曲の希望を送信しました！💛 {song}", encoreWishSuccess: "希望を送信しました！💛",  encoreFormNote: "都市1つと曲1つを一緒に送信してください。1日最大3つの異なる都市を希望できます。", encoreMapTitle: "世界のアンコール希望マップ", encoreMapLegend: "希望都市", encoreMapHint: "点が大きいほど希望数が多い", encoreTopTitle: "希望都市 TOP 5", encoreSongLabel: "聴きたい曲", encoreSongOne: "1曲選択", encoreSongPrompt: "どの曲を聴きたいですか？", encoreSongPlaceholder: "BIGBANGの曲を選択", encoreSongNote: "都市の希望ごとに1曲を選択してください。同じ曲を複数の都市で希望できます。", encoreSongTopTitle: 'SONG WISHES', encoreLoading: "集計データを読み込み中…", encoreEmpty: "まだ希望はありません。", encoreError: "集計データを読み込めません。しばらくしてから再度お試しください。", encoreRegion: "地域を選択", encoreCountry: "国・地域を選択", encoreCity: "都市を選択", encoreFormGroup: "都市 {n}", tabCountdown: "カウントダウン", countdownHeading: "マイ・コンサートカウントダウン", countdownDaysBefore: "公演まであと", countdownDaysAfter: "日", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "BIGBANGに会える日まで", secCountdownHint: "参加予定の公演を選択し、複数の日程を追加して切り替えられます。", countdownDesc: "公演を選択", countdownChoose: "＋ 公演を追加", countdownAdd: "まだ公演が追加されていません。参加予定の公演を選択してください。", countdownEmpty: "日", countdownDays: "時間", countdownHours: "分", countdownMinutes: "秒", countdownSeconds: "公演当日", countdownToday: "削除",
     navTour: "ツアーマップ・日程", navTicket: "記念チケット", navPassport: "V.I.P パスポート", navSetlist: "2026 セットリスト",
     heroBtnMap: "ツアー日程を見る ↘", heroBtnPass: "V.I.P パスポートを開く", heroBtnSetlist: "2026 公演セットリスト", heroBtnTicket: "記念チケット", heroBtnPolaroid: "ポラロイド",
     bNext: "次の公演", bNow: "本日公演", bDate: "日付", bShows: "終了公演", bCities: "訪問都市", bPct: "達成率",
@@ -4316,30 +4312,96 @@ function initCountdown() {
 const ENCORE_SUBMIT_URL = "https://script.google.com/macros/s/AKfycbxjIWaavVe35KQAagGOHPqh1NHfrm1TOFun-KW7Y1t09wROOuxzzJ2ybVohGKXdTLSEgQ/exec";
 const ENCORE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSnJ61JUXiiyEbO3ALb-qnQb5Ppwvw5Xfn_3im31OD7lfkq7tpGGtIlIZWxDN1bLBSYK_M6u3fb-4z-/pub?gid=1088315409&single=true&output=csv";
 const ENCORE_CITIES = [
-  ["Asia","Taiwan","Taipei",25.033,121.5654],["Asia","Taiwan","Kaohsiung",22.6273,120.3014],
-  ["Asia","Japan","Tokyo",35.6762,139.6503],["Asia","Japan","Osaka",34.6937,135.5023],["Asia","Japan","Nagoya",35.1815,136.9066],["Asia","Japan","Fukuoka",33.5902,130.4017],["Asia","Japan","Sapporo",43.0618,141.3545],["Asia","Japan","Kyoto",35.0116,135.7681],
-  ["Asia","South Korea","Seoul",37.5665,126.978],["Asia","South Korea","Busan",35.1796,129.0756],
-  ["Asia","Singapore","Singapore",1.3521,103.8198],["Asia","Hong Kong","Hong Kong",22.3193,114.1694],
-  ["Asia","Thailand","Bangkok",13.7563,100.5018],["Asia","Vietnam","Hanoi",21.0278,105.8342],["Asia","Vietnam","Ho Chi Minh City",10.8231,106.6297],
-  ["Asia","Malaysia","Kuala Lumpur",3.139,101.6869],["Asia","Indonesia","Jakarta",-6.2088,106.8456],["Asia","Philippines","Manila",14.5995,120.9842],
-  ["Asia","China","Shanghai",31.2304,121.4737],["Asia","China","Beijing",39.9042,116.4074],["Asia","China","Guangzhou",23.1291,113.2644],["Asia","India","Mumbai",19.076,72.8777],["Asia","India","New Delhi",28.6139,77.209],
-  ["Oceania","Australia","Melbourne",-37.8136,144.9631],["Oceania","Australia","Sydney",-33.8688,151.2093],["Oceania","Australia","Brisbane",-27.4698,153.0251],["Oceania","Australia","Perth",-31.9505,115.8605],["Oceania","New Zealand","Auckland",-36.8509,174.7645],["Oceania","New Zealand","Christchurch",-43.5321,172.6362],["Oceania","New Zealand","Wellington",-41.2866,174.7756],
-  ["Europe","UK","London",51.5072,-0.1276],["Europe","UK","Manchester",53.4808,-2.2426],["Europe","France","Paris",48.8566,2.3522],["Europe","Germany","Berlin",52.52,13.405],["Europe","Germany","Frankfurt",50.1109,8.6821],["Europe","Italy","Milan",45.4642,9.19],["Europe","Italy","Rome",41.9028,12.4964],["Europe","Spain","Madrid",40.4168,-3.7038],["Europe","Netherlands","Amsterdam",52.3676,4.9041],["Europe","Sweden","Stockholm",59.3293,18.0686],
-  ["North America","USA","New York",40.7128,-74.006],["North America","USA","Los Angeles",34.0522,-118.2437],["North America","USA","San Francisco",37.7749,-122.4194],["North America","USA","Chicago",41.8781,-87.6298],["North America","USA","Seattle",47.6062,-122.3321],["North America","Canada","Toronto",43.6532,-79.3832],["North America","Canada","Vancouver",49.2827,-123.1207],["North America","Mexico","Mexico City",19.4326,-99.1332],
-  ["South America","Brazil","São Paulo",-23.5505,-46.6333],["South America","Brazil","Rio de Janeiro",-22.9068,-43.1729],["South America","Argentina","Buenos Aires",-34.6037,-58.3816],["South America","Chile","Santiago",-33.4489,-70.6693],
-  ["Africa","South Africa","Johannesburg",-26.2041,28.0473],["Africa","South Africa","Cape Town",-33.9249,18.4241],["Africa","Egypt","Cairo",30.0444,31.2357],["Africa","Morocco","Casablanca",33.5731,-7.5898],
-
- ["Asia","Japan","Yokohama",35.4437,139.638], ["Asia","Japan","Kobe",34.6901,135.1955], ["Asia","Japan","Hiroshima",34.3853,132.4553], ["Asia","Japan","Niigata",37.9161,139.0364], ["Asia","Japan","Shizuoka",34.9756,138.3828], ["Asia","Japan","Sendai",38.2682,140.8694], ["Asia","Japan","Saitama",35.8617,139.6455], ["Asia","Japan","Chiba",35.6073,140.1063], ["Asia","Japan","Okayama",34.6551,133.9195],
- ["Asia","South Korea","Incheon",37.4563,126.7052], ["Asia","South Korea","Daegu",35.8714,128.6014], ["Asia","South Korea","Goyang",37.6584,126.832], ["Asia","South Korea","Suwon",37.2636,127.0286], ["Asia","South Korea","Daejeon",36.3504,127.3845],
- ["Asia","Taiwan","Taichung",24.1477,120.6736], ["Asia","Taiwan","Tainan",22.9999,120.2269], ["Asia","Taiwan","Hsinchu",24.8138,120.9675], ["Asia","Macau","Macau",22.1987,113.5439],
- ["Asia","China","Shenzhen",22.5431,114.0579], ["Asia","China","Chengdu",30.5728,104.0668], ["Asia","China","Chongqing",29.4316,106.9123], ["Asia","China","Nanjing",32.0603,118.7969], ["Asia","China","Wuhan",30.5928,114.3055],
- ["Asia","Thailand","Chiang Mai",18.7883,98.9853], ["Asia","Vietnam","Da Nang",16.0544,108.2022], ["Asia","Malaysia","Penang",5.4141,100.3288], ["Asia","Malaysia","Johor Bahru",1.4927,103.7414], ["Asia","Indonesia","Denpasar",-8.6705,115.2126], ["Asia","Indonesia","Surabaya",-7.2575,112.7521], ["Asia","Philippines","Cebu City",10.3157,123.8854], ["Asia","Philippines","Davao City",7.1907,125.4553], ["Asia","India","Bengaluru",12.9716,77.5946], ["Asia","India","Chennai",13.0827,80.2707], ["Asia","India","Hyderabad",17.385,78.4867],
- ["Oceania","Australia","Adelaide",-34.9285,138.6007], ["Oceania","Australia","Gold Coast",-28.0167,153.4], ["Oceania","Australia","Canberra",-35.2809,149.13], ["Oceania","Australia","Newcastle",-32.9283,151.7817],
- ["Europe","Ireland","Dublin",53.3498,-6.2603], ["Europe","UK","Birmingham",52.4862,-1.8904], ["Europe","UK","Glasgow",55.8642,-4.2518], ["Europe","UK","Edinburgh",55.9533,-3.1883], ["Europe","Belgium","Antwerp",51.2194,4.4025], ["Europe","Netherlands","Rotterdam",51.9244,4.4777], ["Europe","Germany","Cologne",50.9375,6.9603], ["Europe","Germany","Hamburg",53.5511,9.9937], ["Europe","Germany","Munich",48.1351,11.582], ["Europe","Austria","Vienna",48.2082,16.3738], ["Europe","Switzerland","Zurich",47.3769,8.5417], ["Europe","Switzerland","Geneva",46.2044,6.1432], ["Europe","Spain","Barcelona",41.3874,2.1686], ["Europe","Portugal","Lisbon",38.7223,-9.1393], ["Europe","Czechia","Prague",50.0755,14.4378], ["Europe","Poland","Warsaw",52.2297,21.0122], ["Europe","Hungary","Budapest",47.4979,19.0402], ["Europe","Denmark","Copenhagen",55.6761,12.5683], ["Europe","Norway","Oslo",59.9139,10.7522], ["Europe","Finland","Helsinki",60.1699,24.9384], ["Europe","Turkey","Istanbul",41.0082,28.9784], ["Europe","Greece","Athens",37.9838,23.7275],
- ["North America","USA","Boston",42.3601,-71.0589], ["North America","USA","Philadelphia",39.9526,-75.1652], ["North America","USA","Atlanta",33.749,-84.388], ["North America","USA","Dallas",32.7767,-96.797], ["North America","USA","Houston",29.7604,-95.3698], ["North America","USA","Denver",39.7392,-104.9903], ["North America","USA","Phoenix",33.4484,-112.074], ["North America","USA","Las Vegas",36.1699,-115.1398], ["North America","USA","Miami",25.7617,-80.1918], ["North America","USA","Orlando",28.5383,-81.3792], ["North America","USA","Nashville",36.1627,-86.7816], ["North America","USA","Detroit",42.3314,-83.0458], ["North America","USA","Minneapolis",44.9778,-93.265], ["North America","USA","Washington, D.C.",38.9072,-77.0369], ["North America","USA","San Diego",32.7157,-117.1611], ["North America","USA","Austin",30.2672,-97.7431], ["North America","USA","Portland",45.5152,-122.6784], ["North America","Canada","Montreal",45.5019,-73.5674], ["North America","Canada","Calgary",51.0447,-114.0719], ["North America","Canada","Ottawa",45.4215,-75.6972], ["North America","Canada","Edmonton",53.5461,-113.4938], ["North America","Mexico","Monterrey",25.6866,-100.3161], ["North America","Mexico","Guadalajara",20.6597,-103.3496],
- ["South America","Colombia","Bogotá",4.711,-74.0721], ["South America","Peru","Lima",-12.0464,-77.0428], ["South America","Colombia","Medellín",6.2476,-75.5658],
- ["Africa","Kenya","Nairobi",-1.2921,36.8219], ["Africa","Nigeria","Lagos",6.5244,3.3792]
- ].map(([region,country,city,lat,lon])=>({region,country,city,lat,lon}));
+  ["Asia","Taiwan","Taipei",25.033,121.5654],
+  ["Asia","Taiwan","Kaohsiung",22.6273,120.3014],
+  ["Asia","Japan","Tokyo",35.6762,139.6503],
+  ["Asia","Japan","Osaka",34.6937,135.5023],
+  ["Asia","Japan","Nagoya",35.1815,136.9066],
+  ["Asia","Japan","Fukuoka",33.5902,130.4017],
+  ["Asia","Japan","Sapporo",43.0618,141.3545],
+  ["Asia","South Korea","Seoul",37.5665,126.978],
+  ["Asia","South Korea","Busan",35.1796,129.0756],
+  ["Asia","Singapore","Singapore",1.3521,103.8198],
+  ["Asia","Hong Kong","Hong Kong",22.3193,114.1694],
+  ["Asia","Thailand","Bangkok",13.7563,100.5018],
+  ["Asia","Vietnam","Ho Chi Minh City",10.8231,106.6297],
+  ["Asia","Malaysia","Kuala Lumpur",3.139,101.6869],
+  ["Asia","Indonesia","Jakarta",-6.2088,106.8456],
+  ["Asia","Philippines","Manila",14.5995,120.9842],
+  ["Asia","China","Shanghai",31.2304,121.4737],
+  ["Asia","China","Beijing",39.9042,116.4074],
+  ["Asia","China","Guangzhou",23.1291,113.2644],
+  ["Oceania","Australia","Melbourne",-37.8136,144.9631],
+  ["Oceania","Australia","Sydney",-33.8688,151.2093],
+  ["Oceania","Australia","Brisbane",-27.4698,153.0251],
+  ["Oceania","Australia","Perth",-31.9505,115.8605],
+  ["Oceania","New Zealand","Auckland",-36.8509,174.7645],
+  ["Oceania","New Zealand","Christchurch",-43.5321,172.6362],
+  ["Oceania","New Zealand","Wellington",-41.2866,174.7756],
+  ["Europe","UK","London",51.5072,-0.1276],
+  ["Europe","UK","Manchester",53.4808,-2.2426],
+  ["Europe","France","Paris",48.8566,2.3522],
+  ["Europe","Germany","Berlin",52.52,13.405],
+  ["Europe","Germany","Frankfurt",50.1109,8.6821],
+  ["Europe","Italy","Milan",45.4642,9.19],
+  ["Europe","Italy","Rome",41.9028,12.4964],
+  ["Europe","Spain","Madrid",40.4168,-3.7038],
+  ["Europe","Netherlands","Amsterdam",52.3676,4.9041],
+  ["Europe","Sweden","Stockholm",59.3293,18.0686],
+  ["North America","USA","New York",40.7128,-74.006],
+  ["North America","USA","Los Angeles",34.0522,-118.2437],
+  ["North America","USA","San Francisco",37.7749,-122.4194],
+  ["North America","USA","Chicago",41.8781,-87.6298],
+  ["North America","USA","Seattle",47.6062,-122.3321],
+  ["North America","Canada","Toronto",43.6532,-79.3832],
+  ["North America","Canada","Vancouver",49.2827,-123.1207],
+  ["North America","Mexico","Mexico City",19.4326,-99.1332],
+  ["South America","Brazil","Rio de Janeiro",-22.9068,-43.1729],
+  ["South America","Argentina","Buenos Aires",-34.6037,-58.3816],
+  ["South America","Chile","Santiago",-33.4489,-70.6693],
+  ["Africa","South Africa","Johannesburg",-26.2041,28.0473],
+  ["Africa","South Africa","Cape Town",-33.9249,18.4241],
+  ["Africa","Egypt","Cairo",30.0444,31.2357],
+  ["Asia","Japan","Yokohama",35.4437,139.638],
+  ["Asia","Japan","Saitama",35.8617,139.6455],
+  ["Asia","Japan","Chiba",35.6073,140.1063],
+  ["Asia","South Korea","Incheon",37.4563,126.7052],
+  ["Asia","South Korea","Daegu",35.8714,128.6014],
+  ["Asia","South Korea","Goyang",37.6584,126.832],
+  ["Asia","South Korea","Suwon",37.2636,127.0286],
+  ["Asia","China","Shenzhen",22.5431,114.0579],
+  ["Asia","China","Chengdu",30.5728,104.0668],
+  ["Asia","China","Chongqing",29.4316,106.9123],
+  ["Asia","China","Nanjing",32.0603,118.7969],
+  ["Asia","China","Wuhan",30.5928,114.3055],
+  ["Oceania","Australia","Adelaide",-34.9285,138.6007],
+  ["Oceania","Australia","Gold Coast",-28.0167,153.4],
+  ["Europe","Ireland","Dublin",53.3498,-6.2603],
+  ["Europe","UK","Birmingham",52.4862,-1.8904],
+  ["Europe","UK","Glasgow",55.8642,-4.2518],
+  ["Europe","Netherlands","Rotterdam",51.9244,4.4777],
+  ["Europe","Germany","Cologne",50.9375,6.9603],
+  ["Europe","Germany","Hamburg",53.5511,9.9937],
+  ["Europe","Germany","Munich",48.1351,11.582],
+  ["Europe","Austria","Vienna",48.2082,16.3738],
+  ["Europe","Switzerland","Zurich",47.3769,8.5417],
+  ["Europe","Spain","Barcelona",41.3874,2.1686],
+  ["Europe","Portugal","Lisbon",38.7223,-9.1393],
+  ["Europe","Czechia","Prague",50.0755,14.4378],
+  ["Europe","Poland","Warsaw",52.2297,21.0122],
+  ["Europe","Denmark","Copenhagen",55.6761,12.5683],
+  ["Europe","Norway","Oslo",59.9139,10.7522],
+  ["Europe","Finland","Helsinki",60.1699,24.9384],
+  ["Europe","Turkey","Istanbul",41.0082,28.9784],
+  ["Europe","Greece","Athens",37.9838,23.7275],
+  ["North America","Canada","Montreal",45.5019,-73.5674],
+  ["North America","Canada","Calgary",51.0447,-114.0719],
+  ["North America","Canada","Edmonton",53.5461,-113.4938],
+  ["North America","Mexico","Monterrey",25.6866,-100.3161],
+  ["North America","Mexico","Guadalajara",20.6597,-103.3496],
+  ["South America","Peru","Lima",-12.0464,-77.0428],
+  ["Africa","Nigeria","Lagos",6.5244,3.3792]
+].map(([region,country,city,lat,lon])=>({region,country,city,lat,lon}));
 const ENCORE_ALL_CITIES = ENCORE_CITIES;
 const ENCORE_LABELS = {
  zh: {
@@ -4418,8 +4480,7 @@ function renderEncoreQuota(){
  const info=document.getElementById('encoreQuotaInfo');if(info)info.textContent=encoreQuotaText();
  const count=document.getElementById('encoreCount');if(count)count.textContent=`${encoreQuota.cities.length} / 3`;
  const exhausted=encoreQuota.remaining<=0;
- const cityRow=encoreRows[0]||{};const hasCityValue=!!cityRow.city;const citySubmit=document.getElementById('encoreCitySubmitBtn');if(citySubmit)citySubmit.disabled=!(cityRow.region&&cityRow.country&&hasCityValue&&!exhausted);
- const songSubmit=document.getElementById('encoreSongSubmitBtn');if(songSubmit)songSubmit.disabled=!encoreSelectedSong;
+ const cityRow=encoreRows[0]||{};const hasCityValue=!!cityRow.city;const wishSubmit=document.getElementById('encoreWishSubmitBtn');if(wishSubmit)wishSubmit.disabled=!(cityRow.region&&cityRow.country&&hasCityValue&&encoreSelectedSong&&!exhausted);
  const actions=document.getElementById('encoreSuccessActions');if(actions)actions.hidden=!encoreSubmitted;
  const history=document.getElementById('encoreHistoryBtn');if(history){history.textContent=encoreHistoryLabel();history.disabled=!encoreQuota.cities.length;}
  renderEncoreHistory();
@@ -4484,7 +4545,7 @@ function renderEncoreStats(){
  const list=document.getElementById('encoreTopList');
  const sorted=[...encoreStats].sort((a,b)=>b.wishes-a.wishes||a.city.localeCompare(b.city)).slice(0,5);
  list.innerHTML=sorted.length?sorted.map(r=>`<li><span class="encore-top-city">${escapeHtml(encoreLabel("cities",r.city))}, ${escapeHtml(encoreLabel("countries",r.country))}</span><span class="encore-top-count">${r.wishes}</span></li>`).join(''):`<li>${escapeHtml(wishText('encoreEmpty'))}</li>`;
- const songList=document.getElementById('encoreSongTopList');if(songList){const songs=[...(encoreSongStats||[])].sort((a,b)=>b.wishes-a.wishes||a.song.localeCompare(b.song)).slice(0,5);songList.innerHTML=songs.length?songs.map(r=>`<li><span class="encore-top-city">${escapeHtml(encoreSongDisplay(r.song))}</span><span class="encore-top-count">${r.wishes}</span></li>`).join(''):`<li>${escapeHtml(wishText('encoreEmpty'))}</li>`;}
+ const songList=document.getElementById('encoreSongTopList');if(songList){const songs=[...new Map((encoreSongStats||[]).map(r=>[String(r.song||'').trim().toLocaleUpperCase(),String(r.song||'').trim()])).values()].filter(Boolean).sort((a,b)=>a.localeCompare(b));songList.innerHTML=songs.length?songs.map(song=>`<span class="encore-song-wish-item">${escapeHtml(encoreSongDisplay(song))}</span>`).join(''):`<span class="encore-note">${escapeHtml(wishText('encoreEmpty'))}</span>`;}
  const land=document.getElementById('encoreLand'); if(land)land.setAttribute('d',MAP.land);
  const pins=document.getElementById('encoreMapPins'); if(!pins)return;
  const max=Math.max(1,...encoreStats.map(r=>r.wishes));
@@ -4646,44 +4707,35 @@ function loadEncoreQuota(onDone){
    else{const status=document.getElementById('encoreSubmitStatus');if(status)status.textContent=(result&&result.message)||wishText('encoreError');if(onDone)onDone(false);}
  });
 }
-function submitEncoreWish(type){
+function submitEncoreWish(){
  const selected=encoreRows[0]||{};
  const song=String(document.getElementById('encoreSongSelect')?.value||'').trim();
- const isSong=type==='song';
- let city=String(selected.city||'').trim();
- if(isSong&&!song){showToast(wishText('encoreSongRequired'));return;}
- if(!isSong){
-  if(!selected.region||!selected.country||!city){showToast(wishText('encoreCityRequired'));return;}
-  if(encoreQuota.remaining<=0){showToast(wishText('encoreCityLimit'));return;}
-  if(encoreQuota.cities.some(v=>String(v).toLocaleLowerCase()===city.toLocaleLowerCase())){showToast(wishText('encoreDuplicateCity'));loadEncoreQuota();return;}
-  const validation=validateEncoreCustomCity(selected.region,selected.country,city);
-  if(!validation.ok){const feedback=document.querySelector('[data-wish-city-feedback="0"]');if(feedback)feedback.textContent=wishText('encoreCityInvalid');showToast(wishText('encoreCityInvalid'));return;}
-  city=validation.city;
- }
+ const city=String(selected.city||'').trim();
+ if(!selected.region||!selected.country||!city){showToast(wishText('encoreCityRequired'));return;}
+ if(!song){showToast(wishText('encoreSongRequired'));return;}
+ if(encoreQuota.remaining<=0){showToast(wishText('encoreCityLimit'));return;}
+ if(encoreQuota.cities.some(v=>String(v).toLocaleLowerCase()===city.toLocaleLowerCase())){showToast(wishText('encoreDuplicateCity'));loadEncoreQuota();return;}
+ const validation=validateEncoreCustomCity(selected.region,selected.country,city);
+ if(!validation.ok){const feedback=document.querySelector('[data-wish-city-feedback="0"]');if(feedback)feedback.textContent=wishText('encoreCityInvalid');showToast(wishText('encoreCityInvalid'));return;}
  if(!ENCORE_SUBMIT_URL||ENCORE_SUBMIT_URL.includes('PASTE_APPS_SCRIPT')){showToast(wishText('encoreError'));return;}
- const btn=document.getElementById(isSong?'encoreSongSubmitBtn':'encoreCitySubmitBtn');
+ const btn=document.getElementById('encoreWishSubmitBtn');
  const status=document.getElementById('encoreSubmitStatus');
  btn.disabled=true;status.textContent=wishText('encoreSubmitting');status.classList.remove('encore-success');
- const params=new URLSearchParams({action:'submit',wishType:type,deviceId:encoreDeviceId(),timezone:encoreTimezone()});
- if(isSong)params.set('song',song);
- else {params.set('region1',selected.region);params.set('country1',selected.country);params.set('city1',city);}
+ const params=new URLSearchParams({action:'submit',wishType:'combined',deviceId:encoreDeviceId(),timezone:encoreTimezone(),song,region1:selected.region,country1:selected.country,city1:validation.city});
  encoreJsonp(params,'__encoreWishCallback_',result=>{
   btn.disabled=false;
   if(result&&result.ok){
-   if(!isSong){
-    const returnedCities=Array.isArray(result.cities)?result.cities:encoreQuota.cities.concat([city]);
-    const uniqueCities=[...new Map(returnedCities.map(v=>[String(v).trim().toLocaleLowerCase(),String(v).trim()])).values()].filter(Boolean);
-    encoreQuota={cities:uniqueCities,remaining:Math.max(0,3-uniqueCities.length),localDate:result.localDate||encoreQuota.localDate};
-    refreshEncorePersonalCities();
-    encoreLastSuccess={added:[city],remaining:encoreQuota.remaining};
-    try{localStorage.setItem('xxcosmos_last_encore_wish',JSON.stringify(uniqueCities));}catch(e){}
-    encoreRows=[{region:'',country:'',city:''}];renderEncoreRows();loadEncoreQuota();updateEncoreMidnightCountdown();
-    status.textContent=wishText('encoreCitySuccess',{city:encoreLabel('cities',city)});
-   }else{
-    try{localStorage.setItem('xxcosmos_last_encore_song',song);}catch(e){}
-    encoreSelectedSong='';const songSelect=document.getElementById('encoreSongSelect');if(songSelect)songSelect.value='';renderEncoreSongOptions();
-    status.textContent=wishText('encoreSongSuccess',{song:encoreSongDisplay(song)});
-   }
+   const addedCity=String(result.addedCity||validation.city);
+   const returnedCities=Array.isArray(result.cities)?result.cities:encoreQuota.cities.concat([addedCity]);
+   const uniqueCities=[...new Map(returnedCities.map(v=>[String(v).trim().toLocaleLowerCase(),String(v).trim()])).values()].filter(Boolean);
+   encoreQuota={cities:uniqueCities,remaining:Math.max(0,3-uniqueCities.length),localDate:result.localDate||encoreQuota.localDate};
+   refreshEncorePersonalCities();
+   encoreLastSuccess={added:[addedCity],remaining:encoreQuota.remaining};
+   try{localStorage.setItem('xxcosmos_last_encore_wish',JSON.stringify(uniqueCities));localStorage.setItem('xxcosmos_last_encore_song',song);}catch(e){}
+   encoreRows=[{region:'',country:'',city:''}];renderEncoreRows();
+   encoreSelectedSong='';const songSelect=document.getElementById('encoreSongSelect');if(songSelect)songSelect.value='';renderEncoreSongOptions();
+   loadEncoreQuota();updateEncoreMidnightCountdown();
+   status.textContent=wishText('encoreCitySuccess',{city:encoreLabel('cities',addedCity)})+' · '+encoreSongDisplay(song);
    encoreSubmitted=true;status.classList.add('encore-success');
    const actions=document.getElementById('encoreSuccessActions');if(actions)actions.hidden=false;
    showToast(wishText('encoreWishSuccess'));
@@ -4705,8 +4757,7 @@ function initEncoreWish(){
   if(city!==undefined){encoreRows[0].city=e.target.value;}
   renderEncoreRows();
  });
- document.getElementById('encoreCitySubmitBtn').addEventListener('click',()=>submitEncoreWish('city'));
- document.getElementById('encoreSongSubmitBtn').addEventListener('click',()=>submitEncoreWish('song'));
+ document.getElementById('encoreWishSubmitBtn').addEventListener('click',()=>submitEncoreWish());
  document.getElementById('encoreHistoryBtn').addEventListener('click',()=>{const list=document.getElementById('encoreHistoryList'),btn=document.getElementById('encoreHistoryBtn');list.hidden=!list.hidden;btn.setAttribute('aria-expanded',String(!list.hidden));});
  document.getElementById('encoreSuccessShareBtn').addEventListener('click',()=>document.getElementById('encoreStoryGenerate').click());
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadEncoreQuota();});
@@ -5282,5 +5333,9 @@ void main(){
   })();
 })();
 </script>
+<style>
+.encore-song-wish-list{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .9rem;line-height:1.65;min-width:0;overflow-wrap:anywhere;word-break:normal}.encore-song-wish-item{display:inline-block;max-width:100%;overflow-wrap:anywhere}.encore-song-wish-item:not(:last-child)::after{content:"·";opacity:.45;margin-left:.9rem}@media(max-width:640px){.encore-song-wish-list{gap:.35rem .65rem}.encore-song-wish-item{white-space:normal}}
+</style>
 </body>
 </html>
+
