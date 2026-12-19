@@ -4452,7 +4452,7 @@ const ENCORE_CITY_ALIASES={
 };
 function validateEncoreCustomCity(region,country,input){
  const key=normalizeEncoreCityName(input);if(!key)return {ok:false};
- const entry=ENCORE_ALL_CITIES.find(c=>c.region===region&&c.country===country&&normalizeEncoreCityName(c.city)===key);
+ const entry=ENCORE_ALL_CITIES.concat(ENCORE_OTHER_CITIES).find(c=>c.region===region&&c.country===country&&normalizeEncoreCityName(c.city)===key);
  return entry?{ok:true,city:entry.city}: {ok:false};
 }
 function renderEncoreRows(){
