@@ -664,8 +664,8 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .encore-top-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;counter-reset:wish}
   .encore-top-list li{counter-increment:wish;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:12px}
   .encore-top-list li::before{content:counter(wish,decimal-leading-zero);font-family:var(--mono);font-size:10px;color:var(--muted);margin-right:3px}
-  .encore-top-city{flex:1;min-width:0;overflow-wrap:anywhere}.encore-top-count{font-family:var(--mono);font-size:11px;color:var(--muted)}
-  .encore-wish-block{padding:14px;border:1px solid var(--line);margin-bottom:13px;min-width:0}.encore-wish-block .encore-form-head{margin-bottom:10px}.encore-song-wish-block{margin-top:14px}.encore-song-field{margin:0;padding:0;border:0}.encore-song-field label{display:block;margin-bottom:8px;font-size:11px;letter-spacing:.08em;color:var(--muted)}.encore-song-field select{width:100%;min-height:44px;padding:10px 12px;background:#09090d;border:1px solid var(--line-strong);color:var(--ink);font:inherit}.encore-song-field select:focus{outline:none;border-color:var(--ink)}.encore-song-field .encore-note{margin:7px 0 0}.encore-song-ranking-head{margin-top:18px}.encore-song-option{white-space:normal}
+  .encore-top-city{flex:1;min-width:0;overflow-wrap:anywhere;font-family:Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif}.encore-top-count{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .encore-wish-block{padding:14px;border:1px solid var(--line);margin-bottom:13px;min-width:0}.encore-wish-block .encore-form-head{margin-bottom:10px}.encore-song-wish-block{margin-top:14px}.encore-song-field{margin:18px 0 0;padding:0;border:0}.encore-song-field label{display:block;margin-bottom:8px;font-size:11px;letter-spacing:.08em;color:var(--muted)}.encore-song-field select{width:100%;min-height:44px;padding:10px 12px;background:#09090d;border:1px solid var(--line-strong);color:var(--ink);font:inherit}.encore-song-field select:focus{outline:none;border-color:var(--ink)}.encore-song-field .encore-note{margin:7px 0 0}.encore-song-ranking-head{margin-top:18px}.encore-song-option{white-space:normal}
   .encore-submit-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.encore-submit-actions .btn{width:100%;flex:1 1 100%}
   @media(max-width:900px){.encore-layout{grid-template-columns:1fr}}
   @media(max-width:600px){.encore-form-panel,.encore-stats-panel{padding:14px}.encore-wish-block{padding:11px}.encore-song-field select{font-size:12px;line-height:1.45}.encore-row{grid-template-columns:1fr}.encore-row .encore-city-field{grid-column:auto}.encore-top-list{grid-template-columns:1fr}}
@@ -4473,7 +4473,8 @@ function encoreSuccessText(added,remaining){
  return `Your encore wish has been added! 💛\nAdded: ${names}\n${remaining>0?`You can add ${remaining} more ${remaining===1?'city':'cities'} today.`:'You have used all 3 wishes for today. Come back tomorrow!'}`;
 }
 function encoreQuotaText(){const n=encoreQuota.remaining;if(n===0)return ({zh:'今天的 3 個城市都許願完成了！明天再來許願吧 💛',en:'You have used all 3 wishes for today. Come back tomorrow! 💛',ko:'오늘의 3개 도시를 모두 등록했어요. 내일 다시 만나요! 💛',ja:'今日の3都市すべてを登録しました。明日また来てください！💛'})[currentLang];return ({zh:`今天已許願 ${encoreQuota.cities.length} / 3 個城市，還可許願 ${n} 個。`,en:`Today's wishes: ${encoreQuota.cities.length} / 3 cities · ${n} remaining.`,ko:`오늘 희망한 도시: ${encoreQuota.cities.length} / 3 · ${n}개 남음.`,ja:`本日の希望：${encoreQuota.cities.length} / 3都市 · あと${n}都市。`})[currentLang]||`${encoreQuota.cities.length} / 3 · ${n} remaining.`;}
-function refreshEncorePersonalCities(){try{localStorage.setItem('xxcosmos_last_encore_wish',JSON.stringify(encoreQuota.cities));}catch(e){}}
+function refreshEncorePersonalCities(){try{localStorage.setItem('xxcosmos_last_encore_wish',JSON.stringify(encoreQuota.cities));localStorage.setItem('xxcosmos_last_encore_songs',JSON.stringify(encorePersonalSongs));localStorage.setItem('xxcosmos_last_encore_date',encoreQuota.localDate||encoreLocalDate());}catch(e){}}
+let encorePersonalSongs=[];
 function encoreHistoryLabel(){return ({zh:'已許過願的城市',en:'CITIES ALREADY WISHED FOR',ko:'이미 희망한 도시',ja:'すでに希望した都市'})[currentLang]||'CITIES ALREADY WISHED FOR';}
 function encoreCountdownLabel(value){return ({zh:`距離下一次許願開放：${value}`,en:`New wishes available in: ${value}`,ko:`다음 희망까지: ${value}`,ja:`次の希望受付まで：${value}`})[currentLang]||`New wishes available in: ${value}`;}
 function renderEncoreQuota(){
@@ -4631,7 +4632,8 @@ async function createEncoreStoryPoster(){
  const logo=await loadStoryImage(IMG.lockupWhite);const logoW=Math.min(690,logo.width),logoH=logo.height*logoW/logo.width;ctx.drawImage(logo,(1080-logoW)/2,140,logoW,logoH);
  // Personal-wish label sits above the visitor's submitted cities.
  ctx.fillStyle='#c9bfae';ctx.font='500 25px Arial,sans-serif';ctx.textAlign='center';ctx.fillText(copy.myWish.toUpperCase(),540,325);
- let myCities=[];try{myCities=JSON.parse(localStorage.getItem('xxcosmos_last_encore_wish')||'[]');}catch(e){}
+ let myCities=[];let personalWishDate='';try{myCities=JSON.parse(localStorage.getItem('xxcosmos_last_encore_wish')||'[]');personalWishDate=String(localStorage.getItem('xxcosmos_last_encore_date')||'');}catch(e){}
+ if(personalWishDate!==encoreLocalDate())myCities=[];
  myCities=Array.isArray(myCities)?myCities.map(v=>String(v||'').trim()).filter(Boolean):[];
  if(myCities.length){
    // Put each selected city on its own centered line in the Story image.
@@ -4651,9 +4653,17 @@ async function createEncoreStoryPoster(){
  ctx.fillStyle='#dfc9a9';ctx.font='500 25px Arial,sans-serif';ctx.textAlign='center';ctx.fillText(`${total.toLocaleString()} ${copy.total.toUpperCase()}`,540,950);
  ctx.strokeStyle='#514e55';ctx.beginPath();ctx.moveTo(130,990);ctx.lineTo(950,990);ctx.stroke();
  ctx.fillStyle='#c9bfae';ctx.textAlign='left';ctx.font='500 23px Arial,sans-serif';ctx.fillText(copy.ranking.toUpperCase(),130,1045);
- sorted.slice(0,5).forEach((r,i)=>{const y=1150+i*105;ctx.fillStyle=i===0?'#e3d1b7':'#c9c4bc';ctx.font='600 27px Arial,sans-serif';ctx.fillText(String(i+1).padStart(2,'0'),135,y);ctx.fillStyle='#f3eee6';ctx.font='600 30px Arial,sans-serif';ctx.fillText(r.city.toUpperCase(),220,y,570);ctx.textAlign='right';ctx.fillStyle='#d9cbb7';ctx.font='500 27px Arial,sans-serif';ctx.fillText(r.wishes.toLocaleString(),940,y);ctx.textAlign='left';ctx.strokeStyle='#34333a';ctx.beginPath();ctx.moveTo(130,y+32);ctx.lineTo(950,y+32);ctx.stroke();});
- let mySong='';try{mySong=String(localStorage.getItem('xxcosmos_last_encore_song')||'').trim();}catch(e){}
- if(mySong){ctx.textAlign='center';ctx.fillStyle='#f3eee6';ctx.font=`600 ${Math.min(44,Math.max(26,760/Math.max(1,mySong.length)))}px Arial,sans-serif`;ctx.fillText(copy.footer.toUpperCase(),540,1685);ctx.fillStyle='#dfc9a9';ctx.font=`600 ${Math.min(38,Math.max(22,850/Math.max(1,mySong.length)))}px Arial,sans-serif`;ctx.fillText(encoreSongDisplay(mySong).toUpperCase(),540,1750,850);}
+ sorted.slice(0,5).forEach((r,i)=>{const y=1150+i*105;ctx.fillStyle=i===0?'#e3d1b7':'#c9c4bc';ctx.font='600 27px Arial,sans-serif';ctx.fillText(String(i+1).padStart(2,'0'),135,y);ctx.fillStyle='#f3eee6';ctx.font='600 30px Arial, \"Noto Sans CJK TC\", \"Microsoft JhengHei\", sans-serif';ctx.fillText(r.city.toUpperCase(),220,y,570);ctx.textAlign='right';ctx.fillStyle='#d9cbb7';ctx.font='500 27px Arial,sans-serif';ctx.fillText(r.wishes.toLocaleString(),940,y);ctx.textAlign='left';ctx.strokeStyle='#34333a';ctx.beginPath();ctx.moveTo(130,y+32);ctx.lineTo(950,y+32);ctx.stroke();});
+ let mySongs=[];try{mySongs=JSON.parse(localStorage.getItem('xxcosmos_last_encore_songs')||'[]');}catch(e){}
+ if(personalWishDate!==encoreLocalDate())mySongs=[];
+ if(personalWishDate===encoreLocalDate()&&(!Array.isArray(mySongs)||!mySongs.length)){let legacySong='';try{legacySong=String(localStorage.getItem('xxcosmos_last_encore_song')||'').trim();}catch(e){}if(legacySong)mySongs=[legacySong];}
+ mySongs=[...new Map(mySongs.map(v=>[String(v||'').trim().toLocaleUpperCase(),String(v||'').trim()])).values()].filter(Boolean);
+ if(mySongs.length){
+   ctx.textAlign='center';ctx.fillStyle='#f3eee6';ctx.font='600 38px Arial,sans-serif';ctx.fillText(copy.footer.toUpperCase(),540,1640);
+   const maxWidth=850;let fontSize=31;const wrapSong=(song,size)=>{ctx.font=`600 ${size}px Arial,sans-serif`;const words=String(song).toUpperCase().split(/\s+/);const lines=[];let line='';for(const word of words){const candidate=line?line+' '+word:word;if(ctx.measureText(candidate).width>maxWidth&&line){lines.push(line);line=word;}else line=candidate;}if(line)lines.push(line);return lines;};
+   let songLines=mySongs.flatMap(song=>wrapSong(song,fontSize));while(songLines.length>4&&fontSize>22){fontSize-=2;songLines=mySongs.flatMap(song=>wrapSong(song,fontSize));}
+   ctx.fillStyle='#dfc9a9';ctx.font=`600 ${fontSize}px Arial,sans-serif`;const lineHeight=fontSize*1.22;const startY=1692; songLines.slice(0,4).forEach((line,i)=>ctx.fillText(line,540,startY+i*lineHeight,maxWidth));
+ }
  ctx.fillStyle='#aaa39a';ctx.font='20px Arial,sans-serif';ctx.fillText(copy.sub.toUpperCase(),540,1810);
  ctx.fillStyle='#77727a';ctx.font='16px Arial,sans-serif';ctx.fillText('XX : COSMOS  ·  GLOBAL ENCORE WISH PROJECT',540,1845);
  return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG export failed')),'image/png'));
@@ -4702,6 +4712,7 @@ function loadEncoreQuota(onDone){
      const cities=Array.isArray(result.cities)?result.cities:[];
      const uniqueCities=[...new Map(cities.map(city=>[String(city).trim().toLocaleLowerCase(),String(city).trim()])).values()].filter(Boolean);
      encoreQuota={cities:uniqueCities,remaining:Math.max(0,3-uniqueCities.length),localDate:result.localDate||encoreLocalDate()};
+     encorePersonalSongs=Array.isArray(result.songs)?[...new Map(result.songs.map(v=>[String(v||'').trim().toLocaleUpperCase(),String(v||'').trim()])).values()].filter(Boolean):[];
      refreshEncorePersonalCities();renderEncoreRows();updateEncoreMidnightCountdown();if(onDone)onDone(true);
    }
    else{const status=document.getElementById('encoreSubmitStatus');if(status)status.textContent=(result&&result.message)||wishText('encoreError');if(onDone)onDone(false);}
@@ -4728,10 +4739,12 @@ function submitEncoreWish(){
    const addedCity=String(result.addedCity||validation.city);
    const returnedCities=Array.isArray(result.cities)?result.cities:encoreQuota.cities.concat([addedCity]);
    const uniqueCities=[...new Map(returnedCities.map(v=>[String(v).trim().toLocaleLowerCase(),String(v).trim()])).values()].filter(Boolean);
-   encoreQuota={cities:uniqueCities,remaining:Math.max(0,3-uniqueCities.length),localDate:result.localDate||encoreQuota.localDate};
+   encoreQuota={cities:uniqueCities,remaining:Math.max(0,3-uniqueCities.length),localDate:result.localDate||encoreQuota.localDate||encoreLocalDate()};
+   const currentSongs=Array.isArray(result.songs)?result.songs:encorePersonalSongs.concat([song]);
+   encorePersonalSongs=[...new Map(currentSongs.map(v=>[String(v||'').trim().toLocaleUpperCase(),String(v||'').trim()])).values()].filter(Boolean);
    refreshEncorePersonalCities();
    encoreLastSuccess={added:[addedCity],remaining:encoreQuota.remaining};
-   try{localStorage.setItem('xxcosmos_last_encore_wish',JSON.stringify(uniqueCities));localStorage.setItem('xxcosmos_last_encore_song',song);}catch(e){}
+   try{localStorage.setItem('xxcosmos_last_encore_song',song);}catch(e){}
    encoreRows=[{region:'',country:'',city:''}];renderEncoreRows();
    encoreSelectedSong='';const songSelect=document.getElementById('encoreSongSelect');if(songSelect)songSelect.value='';renderEncoreSongOptions();
    loadEncoreQuota();updateEncoreMidnightCountdown();
