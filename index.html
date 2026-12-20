@@ -435,7 +435,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .tabbar{display:none}
   footer{padding:34px 0;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.12em}
   .footerrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .privacy-notice{margin-top:10px;margin-bottom:24px;padding-top:18px;padding-bottom:18px;border-bottom:1px solid var(--line);max-width:900px}
+  .privacy-notice{margin-top:4px;margin-bottom:24px;padding-top:4px;padding-bottom:18px;border-bottom:1px solid var(--line);max-width:900px}
   .privacy-notice h2{margin:0 0 8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink);text-align:center}
   .privacy-notice p{margin:0;color:var(--muted);font-family:var(--cjk),sans-serif;font-size:11px;line-height:1.9;letter-spacing:.02em;text-align:center}
   .toast{position:fixed;right:20px;bottom:20px;z-index:60;background:#fff;color:#050507;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;padding:11px 16px;border:1px solid #050507;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none}
@@ -666,7 +666,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .encore-map-controls button:hover{background:#252530}
   .encore-map-controls small{margin-left:auto;color:var(--muted);font:9px var(--mono);letter-spacing:.06em}
   .encore-land{fill:#292932;stroke:#44444d;stroke-width:.55;opacity:.82}
-  .encore-pin{fill:#f2e8d8;stroke:#111;stroke-width:1.5;opacity:.88;cursor:default}
+  .encore-pin{fill:#f2e8d8;stroke:#111;stroke-width:1.5;opacity:.88;cursor:pointer;pointer-events:all}.encore-pin:focus{stroke:#d7b77e;stroke-width:3;outline:none}\n  .wish-track .track-title[data-jump-setlist]{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}.wish-track .track-title[data-jump-setlist]:hover{color:#e8d3a8}.track-row.setlist-jump-highlight{border-color:#e8d3a8!important;background:rgba(232,211,168,.12)!important;box-shadow:0 0 0 1px rgba(232,211,168,.35),0 0 22px rgba(232,211,168,.12)}
   .encore-top-star{cursor:pointer;outline:none}.encore-top-star .star-halo{fill:#fff;opacity:.24;filter:drop-shadow(0 0 8px #fff)}.encore-top-star .star-core{fill:#fff;stroke:#d8d1c6;stroke-width:.7;filter:url(#encoreStarGlow)}.encore-top-star:focus .star-core{stroke:#d7b77e;stroke-width:2}.encore-top-star .star-glyph{fill:#fff;stroke:#fff;stroke-width:.45;stroke-linejoin:round;filter:url(#encoreStarGlow);transform-box:fill-box;transform-origin:center;animation:encoreStarPulse 1.8s ease-in-out infinite}.encore-top-star:nth-child(2n) .star-glyph{animation-duration:2.4s}.encore-top-star:nth-child(3n) .star-glyph{animation-duration:1.4s}@keyframes encoreStarPulse{0%,100%{opacity:.68;filter:drop-shadow(0 0 2px #fff)}50%{opacity:1;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 13px #fff)}}
   .encore-map-tooltip{position:absolute;z-index:20;display:none;min-width:150px;max-width:min(240px,80%);padding:10px 13px;background:rgba(12,12,17,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.48);color:#fff;font:12px/1.55 Arial,sans-serif;box-shadow:0 5px 22px #0009;pointer-events:none}.encore-map-tooltip.is-open{display:block}.encore-map-tooltip strong{display:block;color:#fff;font-size:13px;font-weight:700}.encore-map-tooltip span{display:block;color:rgba(255,255,255,.88);margin-top:2px}.encore-map-wrap{position:relative}
   .encore-ranking-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 0 8px}.encore-ranking-toolbar .encore-ranking-head{margin:0}.encore-view-all,.encore-back-top{border:1px solid var(--line-strong);background:transparent;color:var(--ink);padding:6px 10px;font:10px var(--mono);letter-spacing:.08em;cursor:pointer}.encore-view-all:hover,.encore-back-top:hover{background:#24242c}.encore-ranking-view[hidden]{display:none!important}.encore-bar-list{display:grid;gap:10px}.encore-bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:center;font-size:12px}.encore-bar-label{min-width:0;overflow-wrap:anywhere}.encore-bar-count{font:11px var(--mono);color:var(--muted)}.encore-bar-track{grid-column:1/-1;height:6px;background:#292830;overflow:hidden}.encore-bar-fill{height:100%;background:linear-gradient(90deg,#8d887f,#f1e9dc);min-width:2px}.encore-ranking-pages{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;color:var(--muted);font:10px var(--mono)}.encore-ranking-pages button{background:transparent;border:1px solid var(--line-strong);color:var(--ink);padding:5px 9px;cursor:pointer}
@@ -1378,7 +1378,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
 <div class="tabbar-more-menu" id="tabbarMoreMenu" hidden>
   <a href="#ticket" data-more-link="ticket">票券</a>
   <a href="#vip-identity" data-more-link="vip-identity">V.I.P 身份測驗</a>
-  <a href="#setlist" data-more-link="setlist">歌單</a>
+  <a href="#setlist" data-more-link="setlist">世巡歌單</a>
   <a href="#wishSongSection" data-more-link="song-wish" data-i18n="navWishSongs">許願歌單</a>
 </div>
 
@@ -3492,11 +3492,32 @@ function bindAudio() {
     togglePlay(Number(btn.closest(".track-row").dataset.no));
   });
   $("#wishSongGrid").addEventListener("click", (e) => {
+    const title = e.target.closest("[data-jump-setlist]");
+    if (title) {
+      const no = Number(title.dataset.jumpSetlist);
+      const search = $("#setlistSearch");
+      if (search) search.value = "";
+      currentSetFilter = "ALL";
+      renderSetlist();
+      const target = document.querySelector(`#setlistGrid .track-row[data-no="${no}"]`);
+      if (target) {
+        target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+        target.classList.remove("setlist-jump-highlight");
+        void target.offsetWidth;
+        target.classList.add("setlist-jump-highlight");
+        window.setTimeout(() => target.classList.remove("setlist-jump-highlight"), 2200);
+      }
+      return;
+    }
     const btn = e.target.closest(".track-play");
     if (!btn) return;
     if (btn.classList.contains("na")) { showToast(t("toastNoPreview"), 3600); return; }
     const no = Number(btn.closest(".track-row").dataset.no);
     if (no) togglePlay(no);
+  });
+  $("#wishSongGrid").addEventListener("keydown", (e) => {
+    const title = e.target.closest("[data-jump-setlist]");
+    if (title && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); title.click(); }
   });
 }
 
@@ -4608,7 +4629,7 @@ function renderEncoreWishSongs(songs){
    const sp=`https://open.spotify.com/search/${encodeURIComponent(q)}`;
    return `<div class="track-row wish-track" ${no?`data-no="${no}"`:''}>
      <div class="track-left"><button type="button" class="track-play ${no?'':'na'}" ${no?'':'disabled'} aria-label="${escapeHtml(wishText(no?'wishSongPreview':'wishSongNoPreview'))} ${escapeHtml(title)}">${no?'▶':'–'}</button>
-       <span class="track-num">${pad2(i+1)}</span><div class="track-meta"><div class="track-title">${escapeHtml(title)}</div><div class="track-sub">${escapeHtml(artist)} · ${Number(r.wishes||0).toLocaleString()} ${escapeHtml(wishText('wishSongVotes'))}</div></div></div>
+       <span class="track-num">${pad2(i+1)}</span><div class="track-meta"><div class="track-title" ${no?`data-jump-setlist="${no}" role="link" tabindex="0" title="${escapeHtml(currentLang==='zh'?'跳轉至下方對應歌曲':'Jump to matching setlist song')}"`:''}>${escapeHtml(title)}</div><div class="track-sub">${escapeHtml(artist)} · ${Number(r.wishes||0).toLocaleString()} ${escapeHtml(wishText('wishSongVotes'))}</div></div></div>
      <div class="track-actions"><div class="track-links"><a class="ext-btn yt" href="${yt}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(t('ytLabel'))}" title="${escapeHtml(t('ytLabel'))}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1 L9 5 L2.5 9 Z"/></svg></a><a class="ext-btn sp" href="${sp}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(t('spLabel'))}" title="${escapeHtml(t('spLabel'))}"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="0.5" y="4" width="1.8" height="4" rx=".6"/><rect x="3" y="1.5" width="1.8" height="6.5" rx=".6"/><rect x="5.5" y="3" width="1.8" height="5" rx=".6"/><rect x="8" y="5" width="1.5" height="3" rx=".6"/></svg></a></div></div><div class="track-progress"></div></div>`;
  }).join('');
 }
@@ -4623,7 +4644,7 @@ function renderEncoreStats(){
  const songList=document.getElementById('encoreSongTopList');if(songList)songList.innerHTML=encoreBarMarkup(songs.slice(0,5),r=>encoreSongDisplay(r.song));const allSong=document.getElementById('encoreSongAllView');if(allSong&&!allSong.hidden)renderEncoreAllPage('song',songs);
  const land=document.getElementById('encoreLand');if(land)land.setAttribute('d',MAP.land);const pins=document.getElementById('encoreMapPins');if(!pins)return;const max=Math.max(1,...encoreStats.map(r=>r.wishes));
  const topKeys=new Set(sorted.slice(0,5).map(r=>`${normalizeEncoreCityName(r.city)}|${String(r.country).toLowerCase()}`));
- pins.innerHTML=encoreStats.map(r=>{const c=ENCORE_ALL_CITIES.find(x=>normalizeEncoreCityName(x.city)===normalizeEncoreCityName(r.city)&&x.country.toLowerCase()===r.country.toLowerCase())||ENCORE_ALL_CITIES.find(x=>normalizeEncoreCityName(x.city)===normalizeEncoreCityName(r.city));if(!c)return '';const [x,y]=encoreProject(c.lon,c.lat),rad=3+Math.sqrt(r.wishes/max)*9,key=`${normalizeEncoreCityName(r.city)}|${String(r.country).toLowerCase()}`,top=topKeys.has(key);if(top){const sr=5+Math.sqrt(r.wishes/max)*4.5,short=sr*.27;const sparkle=`M ${x.toFixed(1)} ${(y-sr*1.75).toFixed(1)} L ${(x+short).toFixed(1)} ${(y-short).toFixed(1)} L ${(x+sr*1.75).toFixed(1)} ${y.toFixed(1)} L ${(x+short).toFixed(1)} ${(y+short).toFixed(1)} L ${x.toFixed(1)} ${(y+sr*1.75).toFixed(1)} L ${(x-short).toFixed(1)} ${(y+short).toFixed(1)} L ${(x-sr*1.75).toFixed(1)} ${y.toFixed(1)} L ${(x-short).toFixed(1)} ${(y-short).toFixed(1)} Z`;return `<g class="encore-top-star" style="pointer-events:all;cursor:pointer" data-star-city="${escapeHtml(r.city)}" data-star-country="${escapeHtml(r.country)}" data-star-wishes="${r.wishes}" role="button" tabindex="0" aria-label="${escapeHtml(encoreLabel('cities',r.city))}, ${escapeHtml(encoreLabel('countries',r.country))}: ${r.wishes}"><circle class="star-halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rad+8).toFixed(1)}"/><path class="star-glyph" d="${sparkle}"/></g>`;}return `<circle class="encore-pin" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}"><title>${escapeHtml(encoreLabel('cities',r.city))}, ${escapeHtml(encoreLabel('countries',r.country))} · ${r.wishes}</title></circle>`;}).join('');
+ pins.innerHTML=encoreStats.map(r=>{const c=ENCORE_ALL_CITIES.find(x=>normalizeEncoreCityName(x.city)===normalizeEncoreCityName(r.city)&&x.country.toLowerCase()===r.country.toLowerCase())||ENCORE_ALL_CITIES.find(x=>normalizeEncoreCityName(x.city)===normalizeEncoreCityName(r.city));if(!c)return '';const [x,y]=encoreProject(c.lon,c.lat),rad=3+Math.sqrt(r.wishes/max)*9,key=`${normalizeEncoreCityName(r.city)}|${String(r.country).toLowerCase()}`,top=topKeys.has(key);if(top){const sr=5+Math.sqrt(r.wishes/max)*4.5,short=sr*.27;const sparkle=`M ${x.toFixed(1)} ${(y-sr*1.75).toFixed(1)} L ${(x+short).toFixed(1)} ${(y-short).toFixed(1)} L ${(x+sr*1.75).toFixed(1)} ${y.toFixed(1)} L ${(x+short).toFixed(1)} ${(y+short).toFixed(1)} L ${x.toFixed(1)} ${(y+sr*1.75).toFixed(1)} L ${(x-short).toFixed(1)} ${(y+short).toFixed(1)} L ${(x-sr*1.75).toFixed(1)} ${y.toFixed(1)} L ${(x-short).toFixed(1)} ${(y-short).toFixed(1)} Z`;return `<g class="encore-top-star" style="pointer-events:all;cursor:pointer" data-star-city="${escapeHtml(r.city)}" data-star-country="${escapeHtml(r.country)}" data-star-wishes="${r.wishes}" role="button" tabindex="0" aria-label="${escapeHtml(encoreLabel('cities',r.city))}, ${escapeHtml(encoreLabel('countries',r.country))}: ${r.wishes}"><circle class="star-halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rad+8).toFixed(1)}"/><path class="star-glyph" d="${sparkle}"/></g>`;}return `<circle class="encore-pin" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" data-pin-city="${escapeHtml(r.city)}" data-pin-country="${escapeHtml(r.country)}" data-pin-wishes="${r.wishes}" role="button" tabindex="0" aria-label="${escapeHtml(encoreLabel('cities',r.city))}, ${escapeHtml(encoreLabel('countries',r.country))}: ${r.wishes}"><title>${escapeHtml(encoreLabel('cities',r.city))}, ${escapeHtml(encoreLabel('countries',r.country))} · ${r.wishes}</title></circle>`;}).join('');
 }
 function encoreProject(lon,lat){
  const lambda=((lon-150+540)%360-180)*Math.PI/180,phi=lat*Math.PI/180,p2=phi*phi,p4=p2*p2,p6=p4*p2,p12=p6*p6;
@@ -4634,7 +4655,7 @@ function encoreProject(lon,lat){
 function initEncoreMapControls(){
  const svg=document.getElementById('encoreMap');if(!svg||svg.dataset.controlsReady)return;svg.dataset.controlsReady='1';
  const initial={x:0,y:0,w:900,h:403};let view={...initial};
- const tooltip=document.getElementById('encoreMapTooltip');let activeStar='';const closeStar=()=>{activeStar='';if(tooltip){tooltip.classList.remove('is-open');tooltip.textContent='';}};const activateStar=star=>{if(!star||!tooltip)return;const key=star.dataset.starCity+'|'+star.dataset.starCountry;if(activeStar===key){closeStar();return;}activeStar=key;const city=encoreLabel('cities',star.dataset.starCity),country=encoreLabel('countries',star.dataset.starCountry),wishes=Number(star.dataset.starWishes).toLocaleString();tooltip.innerHTML=`<strong>${escapeHtml(city)}</strong><span>${escapeHtml(country)} · ${escapeHtml(wishes)} ${currentLang==='zh'?'份許願':currentLang==='ko'?'회 희망':currentLang==='ja'?'件の希望':'wishes'}</span>`;tooltip.classList.add('is-open');const wrap=document.querySelector('.encore-map-wrap'),wrapRect=wrap.getBoundingClientRect(),matrix=star.getScreenCTM(),anchor=svg.createSVGPoint(),box=star.getBBox();anchor.x=box.x+box.width/2;anchor.y=box.y;const screen=anchor.matrixTransform(matrix);let left=screen.x-wrapRect.left+12,top=screen.y-wrapRect.top-tooltip.offsetHeight-10;if(top<4)top=screen.y-wrapRect.top+12;left=Math.max(4,Math.min(left,wrap.clientWidth-tooltip.offsetWidth-4));top=Math.max(4,Math.min(top,wrap.clientHeight-tooltip.offsetHeight-4));tooltip.style.left=`${left}px`;tooltip.style.top=`${top}px`;};svg.addEventListener('click',e=>{const star=e.target.closest?.('.encore-top-star');if(star){e.preventDefault();e.stopPropagation();activateStar(star);}else closeStar();});svg.addEventListener('keydown',e=>{const star=e.target.closest?.('.encore-top-star');if((e.key==='Enter'||e.key===' ')&&star){e.preventDefault();activateStar(star);}});
+ const tooltip=document.getElementById('encoreMapTooltip');let activePin='';const closePin=()=>{activePin='';if(tooltip){tooltip.classList.remove('is-open');tooltip.textContent='';}};const activatePin=pin=>{if(!pin||!tooltip)return;const cityRaw=pin.dataset.starCity||pin.dataset.pinCity,countryRaw=pin.dataset.starCountry||pin.dataset.pinCountry,wishRaw=pin.dataset.starWishes||pin.dataset.pinWishes;const key=cityRaw+'|'+countryRaw;if(activePin===key){closePin();return;}activePin=key;const city=encoreLabel('cities',cityRaw),country=encoreLabel('countries',countryRaw),wishes=Number(wishRaw).toLocaleString();tooltip.innerHTML=`<strong>${escapeHtml(city)}</strong><span>${escapeHtml(country)} · ${escapeHtml(wishes)} ${currentLang==='zh'?'份許願':currentLang==='ko'?'회 희망':currentLang==='ja'?'件の希望':'wishes'}</span>`;tooltip.classList.add('is-open');const wrap=document.querySelector('.encore-map-wrap'),wrapRect=wrap.getBoundingClientRect(),matrix=pin.getScreenCTM(),anchor=svg.createSVGPoint(),box=pin.getBBox();anchor.x=box.x+box.width/2;anchor.y=box.y;const screen=anchor.matrixTransform(matrix);let left=screen.x-wrapRect.left+12,top=screen.y-wrapRect.top-tooltip.offsetHeight-10;if(top<4)top=screen.y-wrapRect.top+12;left=Math.max(4,Math.min(left,wrap.clientWidth-tooltip.offsetWidth-4));top=Math.max(4,Math.min(top,wrap.clientHeight-tooltip.offsetHeight-4));tooltip.style.left=`${left}px`;tooltip.style.top=`${top}px`;};svg.addEventListener('click',e=>{const pin=e.target.closest?.('.encore-top-star,.encore-pin');if(pin){e.preventDefault();e.stopPropagation();activatePin(pin);}else closePin();});svg.addEventListener('keydown',e=>{const pin=e.target.closest?.('.encore-top-star,.encore-pin');if((e.key==='Enter'||e.key===' ')&&pin){e.preventDefault();activatePin(pin);}});
  const pointers=new Map();let gesture=null;const pointerTargets=new Map();
  const apply=()=>svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);
  const clamp=()=>{view.w=Math.max(112.5,Math.min(900,view.w));view.h=view.w*403/900;view.x=Math.max(0,Math.min(900-view.w,view.x));view.y=Math.max(0,Math.min(403-view.h,view.y));};
@@ -4663,7 +4684,7 @@ function initEncoreMapControls(){
    pointerTargets.set(e.pointerId,{star:e.target.closest?.('.encore-top-star')||null,startX:e.clientX,startY:e.clientY});
    // Do not capture a star tap: native click must remain targeted at the star.
    // Capture the pointer only for map panning / pinch gestures.
-   if(!e.target.closest?.('.encore-top-star')){try{svg.setPointerCapture(e.pointerId);}catch(_){}}
+   if(!e.target.closest?.('.encore-top-star,.encore-pin')){try{svg.setPointerCapture(e.pointerId);}catch(_){}}
    beginGesture();
  });
  svg.addEventListener('pointermove',e=>{
