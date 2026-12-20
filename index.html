@@ -453,7 +453,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
     .navlinks{display:none}
     .tabbar{display:flex;justify-content:space-around;align-items:stretch;overflow:visible;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(5,5,7,.96);
       backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));}
-    .tabbar a,.tabbar .tabbar-more{flex:1 1 16.6667%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;font-size:9px;letter-spacing:.02em;color:var(--muted);text-decoration:none;background:transparent;border:0;padding:0 2px;white-space:nowrap;}
+    .tabbar a,.tabbar .tabbar-more{flex:1 1 20%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;font-size:9px;letter-spacing:.02em;color:var(--muted);text-decoration:none;background:transparent;border:0;padding:0 2px;white-space:nowrap;}
     .tabbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
     .tabbar a.active,.tabbar .tabbar-more.active{color:#fff}
     .tabbar-more-menu{position:fixed;left:10px;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:69;background:rgba(12,12,16,.98);border:1px solid var(--line-strong);box-shadow:0 12px 36px rgba(0,0,0,.55);padding:7px;display:grid;gap:2px;}
@@ -646,10 +646,10 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .encore-row .encore-city-field{grid-column:1/-1}
   .encore-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
   .encore-note,.encore-data-status{font-size:11px;line-height:1.7;color:var(--muted);margin:12px 0 0}
-  #encoreHistoryList{padding:10px 12px;border:1px solid var(--line);margin-top:10px;white-space:pre-line}
   .encore-data-status.encore-success{font-size:13px;color:var(--ink);font-weight:600;margin-top:16px;white-space:pre-line}
-  #encoreSubmitBtn[hidden],#encoreSuccessActions[hidden],#encoreResetCountdown[hidden],#encoreHistoryList[hidden]{display:none!important}
-  .encore-map-wrap{background:#0b0b10;border:1px solid var(--line);padding:8px;}
+  #encoreAnotherWishBtn{margin-top:14px}
+  #encoreAnotherWishBtn[hidden],#encoreSubmitBtn[hidden],#encoreAddBtn[hidden],#encoreSuccessActions[hidden]{display:none!important}
+  .encore-map-wrap{position:relative;background:#0b0b10;border:1px solid var(--line);padding:8px;}
   #encoreMap{display:block;width:100%;height:auto;min-height:150px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab;outline:none}
   #encoreMap.is-dragging{cursor:grabbing}
   .encore-map-controls{display:flex;align-items:center;gap:6px;padding:7px 2px 1px}
@@ -657,18 +657,62 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .encore-map-controls button:hover{background:#252530}
   .encore-map-controls small{margin-left:auto;color:var(--muted);font:9px var(--mono);letter-spacing:.06em}
   .encore-land{fill:#292932;stroke:#44444d;stroke-width:.55;opacity:.82}
-  .encore-pin{fill:#f2e8d8;stroke:#111;stroke-width:1.5;opacity:.88;cursor:default}
+  .encore-pin{fill:#f2e8d8;stroke:#111;stroke-width:1.5;opacity:.88;cursor:pointer;transition:opacity .18s,stroke-width .18s}
+  .encore-pin:focus{outline:none;stroke:#fff;stroke-width:2.6}
+  .encore-pin.top-wish{fill:#fff;stroke:#fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 8px rgba(255,255,255,.72));animation:encoreWhiteGlow 2.2s ease-in-out infinite}
+  .encore-pin-star{fill:#fff;font-size:13px;text-anchor:middle;dominant-baseline:middle;pointer-events:none;filter:drop-shadow(0 0 4px #fff);animation:encoreStarTwinkle 2.2s ease-in-out infinite}
+  @keyframes encoreWhiteGlow{0%,100%{opacity:.78;filter:drop-shadow(0 0 2px rgba(255,255,255,.65)) drop-shadow(0 0 5px rgba(255,255,255,.45))}50%{opacity:1;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 12px rgba(255,255,255,.9))}}
+  @keyframes encoreStarTwinkle{0%,100%{opacity:.55;transform:scale(.82)}50%{opacity:1;transform:scale(1.18)}}
+  .encore-map-tooltip{position:absolute;z-index:5;display:none;min-width:130px;max-width:210px;padding:9px 11px;background:rgba(12,12,16,.96);border:1px solid rgba(255,255,255,.42);color:#fff;font-size:11px;line-height:1.55;box-shadow:0 5px 22px rgba(0,0,0,.35);pointer-events:none}
+  .encore-map-tooltip.visible{display:block}
+  .encore-map-tooltip strong{display:block;font-size:12px;font-weight:700}
+  .encore-map-tooltip span{color:#d2d2d8;font-family:var(--mono);font-size:10px}
+  .encore-pin-star{transform-box:fill-box;transform-origin:center}
   .encore-map-legend{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 5px 2px;font-size:10px;color:var(--muted)}
   .encore-map-legend span{display:flex;align-items:center;gap:6px}.encore-map-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#f2e8d8}
   .encore-ranking-head{font-family:var(--mono);font-size:11px;letter-spacing:.14em;margin:17px 0 8px;color:var(--muted)}
   .encore-top-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;counter-reset:wish}
+  .encore-ranking-title-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:17px}
+  .encore-ranking-title-row .encore-ranking-head{margin:0}
+  .encore-view-link{border:0;background:none;color:var(--ink);font:10px var(--mono);letter-spacing:.08em;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:5px 0}
+  .encore-view-link:hover{opacity:.7}
+  .encore-top-list li{cursor:default}
+  .encore-city-bars{display:grid;gap:9px;margin:13px 0 18px}
+  .encore-city-bar-row{display:grid;grid-template-columns:minmax(85px,1fr) minmax(80px,2fr) auto;gap:9px;align-items:center;font-size:10px}
+  .encore-city-bar-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+  .encore-city-bar-track{height:6px;background:#292932;overflow:hidden}
+  .encore-city-bar-fill{height:100%;background:#f3f3f5;box-shadow:0 0 7px rgba(255,255,255,.22)}
+  .encore-city-bar-count{font:10px var(--mono);color:var(--muted)}
+  .encore-all-list[hidden],.encore-top-list[hidden],.encore-city-bars[hidden],.encore-song-all[hidden]{display:none!important}
+  .encore-song-panel{border-top:1px solid var(--line);margin-top:20px;padding-top:5px}
+  .encore-song-top{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px;counter-reset:song}
+  .encore-song-top li{counter-increment:song;display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+  .encore-song-top li:before{content:counter(song,decimal-leading-zero);font:10px var(--mono);color:var(--muted)}
+  .encore-song-link{border:0;background:none;color:var(--ink);padding:2px 0;text-align:left;font:inherit;cursor:pointer}
+  .encore-song-link:hover{text-decoration:underline;text-underline-offset:3px}
+  .encore-song-count{font:10px var(--mono);color:var(--muted)}
+  .encore-song-all{display:grid;gap:5px;margin:10px 0}
+  .encore-song-all .encore-song-all-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:11px}
+  .fan-wish-setlist{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+  .fan-wish-setlist-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+  .fan-wish-setlist-head h3{margin:0;font-size:clamp(17px,2vw,22px);letter-spacing:.04em}
+  .fan-wish-setlist-head p{margin:4px 0 0;color:var(--muted);font-size:10px}
+  .fan-wish-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fan-wish-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:11px 13px;background:var(--panel);border:1px solid var(--line);transition:border-color .2s,background .2s}
+  .fan-wish-row.highlight{border-color:#fff;background:#202027;box-shadow:0 0 0 2px rgba(255,255,255,.12)}
+  .fan-wish-song{min-width:0;overflow-wrap:anywhere;font-size:12px}
+  .fan-wish-count{flex:none;color:var(--muted);font:10px var(--mono)}
+  .fan-wish-pagination{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:14px}
+  .fan-wish-pagination button{padding:7px 12px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);font:10px var(--mono);cursor:pointer}
+  .fan-wish-pagination button:disabled{opacity:.35;cursor:not-allowed}
+  .fan-wish-page{font:10px var(--mono);color:var(--muted)}
+  @media(max-width:640px){.encore-top-list{grid-template-columns:1fr}.encore-city-bar-row{grid-template-columns:minmax(75px,1fr) minmax(65px,1.5fr) auto}.fan-wish-grid{grid-template-columns:1fr}.encore-map-tooltip{min-width:112px}}
+  @media(prefers-reduced-motion:reduce){.encore-pin.top-wish,.encore-pin-star{animation:none}}
   .encore-top-list li{counter-increment:wish;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:12px}
   .encore-top-list li::before{content:counter(wish,decimal-leading-zero);font-family:var(--mono);font-size:10px;color:var(--muted);margin-right:3px}
-  .encore-top-city{flex:1;min-width:0;overflow-wrap:anywhere;font-family:Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif}.encore-top-count{font-family:var(--mono);font-size:11px;color:var(--muted)}
-  .encore-wish-block{padding:14px;border:1px solid var(--line);margin-bottom:13px;min-width:0}.encore-wish-block .encore-form-head{margin-bottom:10px}.encore-song-wish-block{margin-top:14px}.encore-song-field{margin:18px 0 0;padding:0;border:0}.encore-song-field label{display:block;margin-bottom:8px;font-size:11px;letter-spacing:.08em;color:var(--muted)}.encore-song-field select{width:100%;min-height:44px;padding:10px 12px;background:#09090d;border:1px solid var(--line-strong);color:var(--ink);font:inherit}.encore-song-field select:focus{outline:none;border-color:var(--ink)}.encore-song-field .encore-note{margin:7px 0 0}.encore-song-ranking-head{margin-top:18px}.encore-song-option{white-space:normal}
-  .encore-submit-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.encore-submit-actions .btn{width:100%;flex:1 1 100%}
+  .encore-top-city{flex:1}.encore-top-count{font-family:var(--mono);font-size:11px;color:var(--muted)}
   @media(max-width:900px){.encore-layout{grid-template-columns:1fr}}
-  @media(max-width:600px){.encore-form-panel,.encore-stats-panel{padding:14px}.encore-wish-block{padding:11px}.encore-song-field select{font-size:12px;line-height:1.45}.encore-row{grid-template-columns:1fr}.encore-row .encore-city-field{grid-column:auto}.encore-top-list{grid-template-columns:1fr}}
+  @media(max-width:600px){.encore-form-panel,.encore-stats-panel{padding:14px}.encore-row{grid-template-columns:1fr}.encore-row .encore-city-field{grid-column:auto}.encore-top-list{grid-template-columns:1fr}}
 
 
   .encore-story-share{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
@@ -870,23 +914,16 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
       </div>
       <div class="encore-layout">
         <div class="panel encore-form-panel">
-          <div class="encore-wish-block encore-city-wish-block">
-            <div class="encore-form-head"><span data-i18n="encoreGroup">YOUR WISH</span><span id="encoreCount">0 / 3</span></div>
-            <div id="encoreQuotaInfo" class="encore-note" aria-live="polite">每天最多許願 3 個不同城市</div>
-            <div id="encoreResetCountdown" class="encore-note" aria-live="polite" hidden></div>
-            <div id="encoreRows" class="encore-rows"></div>
-            <div class="encore-song-field">
-              <label for="encoreSongSelect" data-i18n="encoreSongPrompt">想聽到哪一首歌？</label>
-              <select id="encoreSongSelect" aria-label="Encore song wish"><option value="" data-i18n="encoreSongPlaceholder">選擇一首 BIGBANG 歌曲</option></select>
-              <p class="encore-note" data-i18n="encoreSongNote">每筆城市許願可選一首歌；歌曲可以重複許願。</p>
-            </div>
-            <div class="encore-actions encore-submit-actions"><button class="btn primary" type="button" id="encoreWishSubmitBtn" data-i18n="encoreCitySubmit">送出許願 ↗</button></div>
-            <div class="encore-actions"><button class="btn" type="button" id="encoreHistoryBtn" aria-expanded="false">已許過願的城市</button></div>
+          <div class="encore-form-head"><span data-i18n="encoreGroup">YOUR WISH CITIES</span><span id="encoreCount">0 / 3</span></div>
+          <div id="encoreQuotaInfo" class="encore-note" aria-live="polite">每天最多許願 3 個不同城市</div>
+          <div id="encoreRows" class="encore-rows"></div>
+          <div class="encore-actions">
+            <button class="btn" type="button" id="encoreAddBtn" data-i18n="encoreAdd">＋ 新增城市</button>
+            <button class="btn primary" type="button" id="encoreSubmitBtn" data-i18n="encoreSubmit">送出許願 ↗</button>
           </div>
-          <div id="encoreHistoryList" class="encore-note" hidden></div>
-          <p class="encore-note" data-i18n="encoreFormNote">每次選擇一個城市並送出，每天最多許願 3 個不同城市。</p>
+          <p class="encore-note" data-i18n="encoreFormNote">直接在本頁送出，最多可選擇 3 個不同城市。</p>
           <div id="encoreSubmitStatus" class="encore-data-status" aria-live="polite"></div>
-          <div id="encoreSuccessActions" class="encore-actions" hidden><button class="btn" type="button" id="encoreSuccessShareBtn">分享我的許願 ↗</button></div>
+          <div id="encoreSuccessActions" class="encore-actions" hidden><button class="btn primary" type="button" id="encoreAnotherWishBtn">繼續許願 ↗</button><button class="btn" type="button" id="encoreSuccessShareBtn">分享我的許願 ↗</button></div>
         </div>
         <div class="panel encore-stats-panel">
           <div class="encore-stats-head"><span data-i18n="encoreMapTitle">WORLDWIDE WISH MAP</span><span id="encoreTotal">—</span></div>
@@ -897,6 +934,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
                 <g id="encoreMapPins"></g>
               </g>
             </svg>
+            <div class="encore-map-tooltip" id="encoreMapTooltip" role="status" aria-live="polite"></div>
             <div class="encore-map-controls" aria-label="Map controls">
               <button type="button" id="encoreMapZoomIn" aria-label="Zoom in">＋</button>
               <button type="button" id="encoreMapZoomOut" aria-label="Zoom out">－</button>
@@ -905,18 +943,27 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
             </div>
             <div class="encore-map-legend"><span><i></i><span data-i18n="encoreMapLegend">許願城市</span></span><small data-i18n="encoreMapHint">圓點越大，許願越多</small></div>
           </div>
-          <div class="encore-ranking-head" data-i18n="encoreTopTitle">TOP 5 WISH CITIES</div>
+          <div class="encore-ranking-title-row"><div class="encore-ranking-head" data-i18n="encoreTopTitle">WISH CITIES TOP 5</div><button class="encore-view-link" id="encoreCityViewAll" type="button">VIEW ALL ↗</button></div>
           <ol id="encoreTopList" class="encore-top-list"><li data-i18n="encoreLoading">載入統計資料中…</li></ol>
-          <div class="encore-ranking-head encore-song-ranking-head" data-i18n="encoreSongTopTitle">許願歌曲 TOP 5</div>
-          <div id="encoreSongTopList" class="encore-song-wish-list" aria-live="polite">載入統計資料中…</div>
+          <div id="encoreCityBars" class="encore-city-bars"></div>
+          <ol id="encoreCityAllList" class="encore-top-list encore-all-list" hidden></ol>
+          <button class="encore-view-link" id="encoreCityBackTop" type="button" hidden>← BACK TO TOP 5</button>
+          <div class="encore-song-panel">
+            <div class="encore-ranking-title-row"><div class="encore-ranking-head">MOST WANTED SONGS TOP 5</div><button class="encore-view-link" id="encoreSongViewAll" type="button">VIEW ALL ↗</button></div>
+            <ol id="encoreSongTopList" class="encore-song-top"><li class="encore-note">Loading song wishes…</li></ol>
+            <div id="encoreSongAllList" class="encore-song-all" hidden></div>
+            <button class="encore-view-link" id="encoreSongBackTop" type="button" hidden>← BACK TO TOP 5</button>
+            <div id="encoreSongStatus" class="encore-data-status" aria-live="polite"></div>
+          </div>
           <div id="encoreDataStatus" class="encore-data-status" aria-live="polite"></div>
           <div class="encore-story-share">
             <button class="btn primary" type="button" id="encoreStoryGenerate">SHARE TO INSTAGRAM STORY ↗</button>
             <p class="encore-story-note" id="encoreStoryNote"></p>
             <div class="encore-story-preview" id="encoreStoryPreview" hidden>
-              <img id="encoreStoryImage" alt="BIGBANG XX : COSMOS Global Encore Wish Story image">
+              <img id="encoreStoryImage" alt="BIGBANG XX : COSMOS Global Encore Wish Story poster">
               <div class="encore-story-actions">
-                <button class="btn primary" type="button" id="encoreStoryShare">儲存及分享 ↗</button>
+                <button class="btn primary" type="button" id="encoreStoryShare">SHARE ↗</button>
+                <button class="btn" type="button" id="encoreStoryDownload">DOWNLOAD PNG ↓</button>
               </div>
             </div>
           </div>
@@ -1300,6 +1347,11 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
 
       <div class="setlist-grid" id="setlistGrid"></div>
       <div class="notice" data-i18n="setlistNotice"></div>
+      <div class="fan-wish-setlist" id="fanWishSetlist">
+        <div class="fan-wish-setlist-head"><div><h3 id="fanWishTitle">FAN WISH SETLIST</h3><p id="fanWishSubtitle">Songs ranked by V.I.P. wishes</p></div><span class="caption" id="fanWishTotal"></span></div>
+        <div class="fan-wish-grid" id="fanWishGrid"><div class="encore-note">Loading song wishes…</div></div>
+        <div class="fan-wish-pagination" id="fanWishPagination" hidden><button type="button" id="fanWishPrev">← PREV</button><span class="fan-wish-page" id="fanWishPage"></span><button type="button" id="fanWishNext">NEXT →</button></div>
+      </div>
     </div>
   </section>
 
@@ -1339,15 +1391,15 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
 <nav class="tabbar" id="tabbar" aria-label="Sections">
   <a href="#countdown" data-tab="countdown"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-tab-label="countdown">倒數</span></a>
   <a href="#tour" data-tab="tour"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9S9.4 3 12 3z"/></svg><span data-tab-label="tour">巡演</span></a>
-  <a href="#encore-wish" data-tab="encore-wish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z"/></svg><span data-tab-label="encore">安可許願</span></a>
-  <a href="#polaroid" data-tab="polaroid"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="11" r="4"/><path d="M7 18h10"/></svg><span data-tab-label="polaroid">拍立得</span></a>
-  <a href="#passport" data-tab="passport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z"/><circle cx="12" cy="11" r="4"/><path d="M9 18h6"/></svg><span data-tab-label="passport">巡演護照</span></a>
+  <a href="#ticket" data-tab="ticket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg><span data-tab-label="ticket">票券</span></a>
+  <a href="#setlist" data-tab="setlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span data-tab-label="setlist">歌單</span></a>
   <button type="button" class="tabbar-more" id="tabbarMore" aria-expanded="false" aria-controls="tabbarMoreMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span data-tab-label="more">更多</span></button>
 </nav>
 <div class="tabbar-more-menu" id="tabbarMoreMenu" hidden>
-  <a href="#ticket" data-more-link="ticket">票券</a>
+  <a href="#encore-wish" data-more-link="encore-wish">安可場許願</a>
+  <a href="#polaroid" data-more-link="polaroid">拍立得</a>
+  <a href="#passport" data-more-link="passport">巡演護照</a>
   <a href="#vip-identity" data-more-link="vip-identity">V.I.P 身份測驗</a>
-  <a href="#setlist" data-more-link="setlist">歌單</a>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1361,7 +1413,7 @@ const IMG = {"lockupWhite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABwgAA
 
 const i18n = {
   zh: {
-    navCountdown: "演唱會倒數", navEncore: "安可場許願", navIdentity: "身份測驗", tabEncore: "許願", tabPassport: "護照", tabTicket: "票券", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "希望下一站在哪裡？", encoreIntro: "選擇你希望 BIGBANG 加開演出的城市，可許願最多 3 個城市。", encoreGroup: "你的許願城市", encoreAdd: "＋ 新增城市", encoreRemove: "移除", encoreSubmit: "送出許願 ↗", encoreCitySubmit: "送出許願 ↗", encoreSongSubmit: "送出歌曲許願 ↗", encoreCityOther: "其他城市", encoreCityCustomPlaceholder: "選擇其他城市", encoreCityRequired: "請選擇想許願的城市。", encoreCityInvalid: "無法確認這個城市，請檢查拼字或選擇其他城市。", encoreCityLimit: "今天的城市許願名額已用完。", encoreDuplicateCity: "這個城市今天已經許願過囉！", encoreSongRequired: "請先選擇想許願的歌曲。", encoreSubmitting: "正在送出…", encoreCitySuccess: "城市許願成功！💛 {city}", encoreSongSuccess: "歌曲許願成功！💛 {song}", encoreWishSuccess: "許願成功！💛",  encoreFormNote: "每筆許願需同時選擇一個城市和一首歌曲；每天最多許願 3 個不同城市。", encoreMapTitle: "全球安可場許願地圖", encoreMapLegend: "許願城市", encoreMapHint: "圓點越大，許願越多", encoreTopTitle: "許願城市 TOP 5", encoreSongLabel: "歌曲許願", encoreSongOne: "選一首", encoreSongPrompt: "想聽到哪一首歌？", encoreSongPlaceholder: "選擇一首 BIGBANG 歌曲", encoreSongNote: "每筆城市許願選一首歌；不同城市可以許願同一首歌。", encoreSongTopTitle: '許願歌曲 TOP 5', encoreLoading: "載入統計資料中…", encoreEmpty: "目前還沒有許願紀錄。", encoreError: "目前無法載入統計資料，請稍後再試。", encoreRegion: "選擇洲別", encoreCountry: "選擇國家／地區", encoreCity: "選擇城市", encoreFormGroup: "第 {n} 個城市", tabCountdown: "倒數", countdownHeading: "我的演唱會倒數", countdownDaysBefore: "距離演唱會還有", countdownDaysAfter: "天", secCountdownKicker: "01 / 演唱會倒數", secCountdownTitle: "倒數 BIGBANG 的重逢時刻", secCountdownHint: "選擇你即將參加的演唱會場次，收藏多場並切換倒數。", countdownDesc: "選擇演唱會場次", countdownChoose: "＋ 新增場次", countdownAdd: "尚未加入場次，先選擇一場你即將參加的演唱會吧！", countdownEmpty: "天", countdownDays: "時", countdownHours: "分", countdownMinutes: "秒", countdownSeconds: "演出日", countdownToday: "移除",
+    navCountdown: "演唱會倒數", navEncore: "安可場許願", navIdentity: "身份測驗", tabEncore: "許願", tabPassport: "護照", tabTicket: "票券", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "希望下一站在哪裡？", encoreIntro: "選擇你希望 BIGBANG 加開演出的城市，可許願最多 3 個城市。", encoreGroup: "你的許願城市", encoreAdd: "＋ 新增城市", encoreRemove: "移除", encoreSubmit: "送出許願 ↗", encoreFormNote: "直接在本頁送出，最多可選擇 3 個不同城市。", encoreMapTitle: "全球安可場許願地圖", encoreMapLegend: "許願城市", encoreMapHint: "圓點越大，許願越多", encoreTopTitle: "許願城市 TOP 5", encoreLoading: "載入統計資料中…", encoreEmpty: "目前還沒有許願紀錄。", encoreError: "目前無法載入統計資料，請稍後再試。", encoreRegion: "選擇洲別", encoreCountry: "選擇國家／地區", encoreCity: "選擇城市", encoreFormGroup: "第 {n} 個城市", tabCountdown: "倒數", countdownHeading: "我的演唱會倒數", countdownDaysBefore: "距離演唱會還有", countdownDaysAfter: "天", secCountdownKicker: "01 / 演唱會倒數", secCountdownTitle: "倒數 BIGBANG 的重逢時刻", secCountdownHint: "選擇你即將參加的演唱會場次，收藏多場並切換倒數。", countdownDesc: "選擇演唱會場次", countdownChoose: "＋ 新增場次", countdownAdd: "尚未加入場次，先選擇一場你即將參加的演唱會吧！", countdownEmpty: "天", countdownDays: "時", countdownHours: "分", countdownMinutes: "秒", countdownSeconds: "演出日", countdownToday: "移除",
     navTour: "巡演地圖與場次", navTicket: "紀念票券", navPassport: "V.I.P 護照", navSetlist: "2026 歌單",
     heroIntro: "從 2006 到 2026。以純粹的黑與白映照二十週年宇宙軌跡，把每一座城市與舞台印記收進專屬護照。",
     heroBtnMap: "探索巡演場次 ↘", heroBtnPass: "開啟 V.I.P 護照", heroBtnSetlist: "2026 演唱會歌單", heroBtnTicket: "紀念票券", heroBtnPolaroid: "拍立得",
@@ -1440,7 +1492,7 @@ const i18n = {
     langName: "中文"
   },
   en: {
-    navCountdown: "COUNTDOWN", navEncore: "ENCORE WISH", navIdentity: "VIP QUIZ", tabEncore: "WISH", tabPassport: "PASSPORT", tabTicket: "TICKET", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "WHERE SHOULD WE MEET AGAIN?", encoreIntro: "Choose up to three cities where you hope BIGBANG will add encore shows.", encoreGroup: "YOUR WISH CITIES", encoreAdd: "＋ ADD CITY", encoreRemove: "REMOVE", encoreSubmit: "SUBMIT WISH ↗", encoreCitySubmit: "SUBMIT WISH ↗", encoreSongSubmit: "SUBMIT SONG WISH ↗", encoreCityOther: "OTHER CITIES", encoreCityCustomPlaceholder: "Select another city", encoreCityRequired: "Please select a city.", encoreCityInvalid: "We could not verify this city. Check the spelling or choose another city.", encoreCityLimit: "You have used all city wishes for today.", encoreDuplicateCity: "You have already wished for this city today.", encoreSongRequired: "Please choose a song first.", encoreSubmitting: "Submitting…", encoreCitySuccess: "City wish submitted! 💛 {city}", encoreSongSuccess: "Song wish submitted! 💛 {song}", encoreWishSuccess: "Wish submitted! 💛",  encoreFormNote: "Submit one city and one song together. You can wish for up to three different cities each day.", encoreMapTitle: "WORLDWIDE ENCORE WISH MAP", encoreMapLegend: "Wish cities", encoreMapHint: "Larger dots mean more wishes", encoreTopTitle: "TOP 5 WISH CITIES", encoreSongLabel: "SONG WISH", encoreSongOne: "CHOOSE ONE", encoreSongPrompt: "Which song would you like to hear?", encoreSongPlaceholder: "SELECT A BIGBANG SONG", encoreSongNote: "Choose one song with each city wish. The same song can be wished for in different cities.", encoreSongTopTitle: 'TOP 5 SONG WISHES', encoreLoading: "Loading wish statistics…", encoreEmpty: "No wishes yet.", encoreError: "Wish statistics are temporarily unavailable.", encoreRegion: "SELECT REGION", encoreCountry: "SELECT COUNTRY", encoreCity: "SELECT CITY", encoreFormGroup: "CITY {n}", tabCountdown: "COUNTDOWN", countdownHeading: "MY CONCERT COUNTDOWN", countdownDaysBefore: "ONLY", countdownDaysAfter: "DAYS TO GO", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "COUNTING DOWN TO BIGBANG", secCountdownHint: "Choose your upcoming show, add multiple dates and switch between countdowns.", countdownDesc: "Select a concert show", countdownChoose: "＋ ADD A SHOW", countdownAdd: "No shows added yet. Choose a concert you are going to!", countdownEmpty: "DAYS", countdownDays: "HRS", countdownHours: "MINS", countdownMinutes: "SECS", countdownSeconds: "SHOW DAY", countdownToday: "REMOVE",
+    navCountdown: "COUNTDOWN", navEncore: "ENCORE WISH", navIdentity: "VIP QUIZ", tabEncore: "WISH", tabPassport: "PASSPORT", tabTicket: "TICKET", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "WHERE SHOULD WE MEET AGAIN?", encoreIntro: "Choose up to three cities where you hope BIGBANG will add encore shows.", encoreGroup: "YOUR WISH CITIES", encoreAdd: "＋ ADD CITY", encoreRemove: "REMOVE", encoreSubmit: "SUBMIT WISH ↗", encoreFormNote: "Submit your wishes directly on this page. Choose up to three different cities.", encoreMapTitle: "WORLDWIDE ENCORE WISH MAP", encoreMapLegend: "Wish cities", encoreMapHint: "Larger dots mean more wishes", encoreTopTitle: "WISH CITIES TOP 5", encoreLoading: "Loading wish statistics…", encoreEmpty: "No wishes yet.", encoreError: "Wish statistics are temporarily unavailable.", encoreRegion: "SELECT REGION", encoreCountry: "SELECT COUNTRY", encoreCity: "SELECT CITY", encoreFormGroup: "CITY {n}", tabCountdown: "COUNTDOWN", countdownHeading: "MY CONCERT COUNTDOWN", countdownDaysBefore: "ONLY", countdownDaysAfter: "DAYS TO GO", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "COUNTING DOWN TO BIGBANG", secCountdownHint: "Choose your upcoming show, add multiple dates and switch between countdowns.", countdownDesc: "Select a concert show", countdownChoose: "＋ ADD A SHOW", countdownAdd: "No shows added yet. Choose a concert you are going to!", countdownEmpty: "DAYS", countdownDays: "HRS", countdownHours: "MINS", countdownMinutes: "SECS", countdownSeconds: "SHOW DAY", countdownToday: "REMOVE",
     navTour: "TOUR & DATES", navTicket: "TICKET", navPassport: "PASSPORT", navSetlist: "2026 SETLIST",
     heroIntro: "From 2006 to 2026. Monochrome cosmos celebrating 20 years—collect every city stamp in your V.I.P passport.",
     heroBtnMap: "EXPLORE TOUR DATES ↘", heroBtnPass: "OPEN V.I.P PASSPORT", heroBtnSetlist: "2026 SETLIST", heroBtnTicket: "COMMEMORATIVE TICKET", heroBtnPolaroid: "POLAROID",
@@ -1519,7 +1571,7 @@ const i18n = {
     langName: "English"
   },
   ko: {
-    navCountdown: "콘서트 카운트다운", navEncore: "앙코르 희망", navIdentity: "팬 퀴즈", tabEncore: "희망", tabPassport: "여권", tabTicket: "티켓", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "다시 만나고 싶은 도시는?", encoreIntro: "BIGBANG의 앙코르 공연을 바라는 도시를 최대 3곳 선택하세요.", encoreGroup: "희망 도시", encoreAdd: "＋ 도시 추가", encoreRemove: "삭제", encoreSubmit: "희망 보내기 ↗", encoreCitySubmit: "희망 보내기 ↗", encoreSongSubmit: "노래 희망 보내기 ↗", encoreCityOther: "기타 도시", encoreCityCustomPlaceholder: "다른 도시 선택", encoreCityRequired: "희망하는 도시를 선택해 주세요.", encoreCityInvalid: "도시를 확인할 수 없습니다. 철자를 확인하거나 다른 도시를 선택해 주세요.", encoreCityLimit: "오늘의 도시 희망 횟수를 모두 사용했습니다.", encoreDuplicateCity: "오늘 이미 희망한 도시입니다.", encoreSongRequired: "먼저 희망하는 노래를 선택해 주세요.", encoreSubmitting: "전송 중…", encoreCitySuccess: "도시 희망이 접수되었습니다! 💛 {city}", encoreSongSuccess: "노래 희망이 접수되었습니다! 💛 {song}", encoreWishSuccess: "희망이 접수되었습니다! 💛",  encoreFormNote: "도시 하나와 노래 한 곡을 함께 제출하세요. 하루 최대 3개의 서로 다른 도시를 희망할 수 있습니다.", encoreMapTitle: "전 세계 앙코르 희망 지도", encoreMapLegend: "희망 도시", encoreMapHint: "점이 클수록 희망 수가 많습니다", encoreTopTitle: "희망 도시 TOP 5", encoreSongLabel: "듣고 싶은 노래", encoreSongOne: "한 곡 선택", encoreSongPrompt: "어떤 노래를 듣고 싶나요?", encoreSongPlaceholder: "BIGBANG 노래 선택", encoreSongNote: "도시 희망마다 한 곡을 선택하세요. 여러 도시에서 같은 곡을 희망할 수 있습니다.", encoreSongTopTitle: '희망곡 TOP 5', encoreLoading: "통계를 불러오는 중…", encoreEmpty: "아직 희망이 없습니다.", encoreError: "통계를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.", encoreRegion: "지역 선택", encoreCountry: "국가/지역 선택", encoreCity: "도시 선택", encoreFormGroup: "도시 {n}", tabCountdown: "카운트다운", countdownHeading: "나의 콘서트 카운트다운", countdownDaysBefore: "공연까지", countdownDaysAfter: "일 남음", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "BIGBANG과 만날 날까지", secCountdownHint: "참석할 공연을 선택하고 여러 날짜를 추가해 카운트다운을 전환하세요.", countdownDesc: "공연 날짜 선택", countdownChoose: "＋ 공연 추가", countdownAdd: "아직 추가한 공연이 없습니다. 참석할 공연을 선택하세요!", countdownEmpty: "일", countdownDays: "시간", countdownHours: "분", countdownMinutes: "초", countdownSeconds: "공연 당일", countdownToday: "삭제",
+    navCountdown: "콘서트 카운트다운", navEncore: "앙코르 희망", navIdentity: "팬 퀴즈", tabEncore: "희망", tabPassport: "여권", tabTicket: "티켓", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "다시 만나고 싶은 도시는?", encoreIntro: "BIGBANG의 앙코르 공연을 바라는 도시를 최대 3곳 선택하세요.", encoreGroup: "희망 도시", encoreAdd: "＋ 도시 추가", encoreRemove: "삭제", encoreSubmit: "희망 보내기 ↗", encoreFormNote: "이 페이지에서 바로 희망 도시를 제출할 수 있습니다. 최대 3개 도시를 선택하세요.", encoreMapTitle: "전 세계 앙코르 희망 지도", encoreMapLegend: "희망 도시", encoreMapHint: "점이 클수록 희망 수가 많습니다", encoreTopTitle: "희망 도시 TOP 5", encoreLoading: "통계를 불러오는 중…", encoreEmpty: "아직 희망이 없습니다.", encoreError: "통계를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.", encoreRegion: "지역 선택", encoreCountry: "국가/지역 선택", encoreCity: "도시 선택", encoreFormGroup: "도시 {n}", tabCountdown: "카운트다운", countdownHeading: "나의 콘서트 카운트다운", countdownDaysBefore: "공연까지", countdownDaysAfter: "일 남음", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "BIGBANG과 만날 날까지", secCountdownHint: "참석할 공연을 선택하고 여러 날짜를 추가해 카운트다운을 전환하세요.", countdownDesc: "공연 날짜 선택", countdownChoose: "＋ 공연 추가", countdownAdd: "아직 추가한 공연이 없습니다. 참석할 공연을 선택하세요!", countdownEmpty: "일", countdownDays: "시간", countdownHours: "분", countdownMinutes: "초", countdownSeconds: "공연 당일", countdownToday: "삭제",
     navTour: "투어 지도·일정", navTicket: "기념 티켓", navPassport: "V.I.P 여권", navSetlist: "2026 세트리스트",
     heroBtnMap: "투어 일정 보기 ↘", heroBtnPass: "V.I.P 여권 열기", heroBtnSetlist: "2026 콘서트 세트리스트", heroBtnTicket: "기념 티켓", heroBtnPolaroid: "폴라로이드",
     bNext: "다음 공연", bNow: "오늘 공연", bDate: "날짜", bShows: "완료 공연", bCities: "방문 도시", bPct: "달성률",
@@ -1595,7 +1647,7 @@ const i18n = {
     langName: "한국어"
   },
   ja: {
-    navCountdown: "コンサートカウントダウン", navEncore: "アンコール希望", navIdentity: "ファンクイズ", tabEncore: "希望", tabPassport: "パスポート", tabTicket: "チケット", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "次はどの街で会いたい？", encoreIntro: "BIGBANGのアンコール公演を希望する都市を最大3つ選択してください。", encoreGroup: "希望する都市", encoreAdd: "＋ 都市を追加", encoreRemove: "削除", encoreSubmit: "希望を送信 ↗", encoreCitySubmit: "希望を送信 ↗", encoreSongSubmit: "曲の希望を送信 ↗", encoreCityOther: "その他の都市", encoreCityCustomPlaceholder: "他の都市を選択", encoreCityRequired: "希望する都市を選択してください。", encoreCityInvalid: "この都市を確認できません。スペルを確認するか、別の都市を選択してください。", encoreCityLimit: "本日の都市希望枠を使い切りました。", encoreDuplicateCity: "この都市は本日すでに希望済みです。", encoreSongRequired: "先に希望する曲を選択してください。", encoreSubmitting: "送信中…", encoreCitySuccess: "都市の希望を送信しました！💛 {city}", encoreSongSuccess: "曲の希望を送信しました！💛 {song}", encoreWishSuccess: "希望を送信しました！💛",  encoreFormNote: "都市1つと曲1つを一緒に送信してください。1日最大3つの異なる都市を希望できます。", encoreMapTitle: "世界のアンコール希望マップ", encoreMapLegend: "希望都市", encoreMapHint: "点が大きいほど希望数が多い", encoreTopTitle: "希望都市 TOP 5", encoreSongLabel: "聴きたい曲", encoreSongOne: "1曲選択", encoreSongPrompt: "どの曲を聴きたいですか？", encoreSongPlaceholder: "BIGBANGの曲を選択", encoreSongNote: "都市の希望ごとに1曲を選択してください。同じ曲を複数の都市で希望できます。", encoreSongTopTitle: '希望曲 TOP 5', encoreLoading: "集計データを読み込み中…", encoreEmpty: "まだ希望はありません。", encoreError: "集計データを読み込めません。しばらくしてから再度お試しください。", encoreRegion: "地域を選択", encoreCountry: "国・地域を選択", encoreCity: "都市を選択", encoreFormGroup: "都市 {n}", tabCountdown: "カウントダウン", countdownHeading: "マイ・コンサートカウントダウン", countdownDaysBefore: "公演まであと", countdownDaysAfter: "日", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "BIGBANGに会える日まで", secCountdownHint: "参加予定の公演を選択し、複数の日程を追加して切り替えられます。", countdownDesc: "公演を選択", countdownChoose: "＋ 公演を追加", countdownAdd: "まだ公演が追加されていません。参加予定の公演を選択してください。", countdownEmpty: "日", countdownDays: "時間", countdownHours: "分", countdownMinutes: "秒", countdownSeconds: "公演当日", countdownToday: "削除",
+    navCountdown: "コンサートカウントダウン", navEncore: "アンコール希望", navIdentity: "ファンクイズ", tabEncore: "希望", tabPassport: "パスポート", tabTicket: "チケット", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "次はどの街で会いたい？", encoreIntro: "BIGBANGのアンコール公演を希望する都市を最大3つ選択してください。", encoreGroup: "希望する都市", encoreAdd: "＋ 都市を追加", encoreRemove: "削除", encoreSubmit: "希望を送信 ↗", encoreFormNote: "このページから直接送信できます。最大3つの都市を選択してください。", encoreMapTitle: "世界のアンコール希望マップ", encoreMapLegend: "希望都市", encoreMapHint: "点が大きいほど希望数が多い", encoreTopTitle: "希望都市 TOP 5", encoreLoading: "集計データを読み込み中…", encoreEmpty: "まだ希望はありません。", encoreError: "集計データを読み込めません。しばらくしてから再度お試しください。", encoreRegion: "地域を選択", encoreCountry: "国・地域を選択", encoreCity: "都市を選択", encoreFormGroup: "都市 {n}", tabCountdown: "カウントダウン", countdownHeading: "マイ・コンサートカウントダウン", countdownDaysBefore: "公演まであと", countdownDaysAfter: "日", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "BIGBANGに会える日まで", secCountdownHint: "参加予定の公演を選択し、複数の日程を追加して切り替えられます。", countdownDesc: "公演を選択", countdownChoose: "＋ 公演を追加", countdownAdd: "まだ公演が追加されていません。参加予定の公演を選択してください。", countdownEmpty: "日", countdownDays: "時間", countdownHours: "分", countdownMinutes: "秒", countdownSeconds: "公演当日", countdownToday: "削除",
     navTour: "ツアーマップ・日程", navTicket: "記念チケット", navPassport: "V.I.P パスポート", navSetlist: "2026 セットリスト",
     heroBtnMap: "ツアー日程を見る ↘", heroBtnPass: "V.I.P パスポートを開く", heroBtnSetlist: "2026 公演セットリスト", heroBtnTicket: "記念チケット", heroBtnPolaroid: "ポラロイド",
     bNext: "次の公演", bNow: "本日公演", bDate: "日付", bShows: "終了公演", bCities: "訪問都市", bPct: "達成率",
@@ -1976,8 +2028,8 @@ function applyLang() {
   updateNowPlayingBar();
   if ($("#polySong").options.length) { populatePolySongs(); renderPolyControls(); }
   if (typeof renderEncoreRows === "function") renderEncoreRows();
-  if (typeof renderEncoreSongOptions === "function") renderEncoreSongOptions();
   if (typeof renderEncoreStats === "function") renderEncoreStats();
+  if (typeof renderEncoreSongStats === "function" && encoreSongStats.length) renderEncoreSongStats();
   vipApplyLanguage();
 }
 
@@ -3491,7 +3543,7 @@ function renderSetlist() {
    ========================================================= */
 const POLY_KEY = "bigbang_2026_polaroid_v1";
 const POLY_W = 1200, POLY_H = 1067;            // photo canvas, 9:8 like the reference polaroid
-let poly = { label: "BIGBANG", showDate: true, photoDate: "2026-08-19", title: "Until Whenever", sub: "XX : COSMOS, 2026", song: "32", tone: "orig", grain: false, crop: { z: 1, cx: 0.5, cy: 0.5 }, stamps: [] };
+let poly = { label: "BIGBANG", showDate: true, photoDate: "2026-08-19", title: "Still Life", sub: "XX : COSMOS, 2026", song: "33", tone: "orig", grain: false, crop: { z: 1, cx: 0.5, cy: 0.5 }, stamps: [] };
 let polySel = null;
 let polySrc = null;                            // downscaled source photo (canvas)
 let toneCache = {};
@@ -3520,6 +3572,10 @@ function savePoly() { try { localStorage.setItem(POLY_KEY, JSON.stringify(poly))
 function loadPoly() {
   try { const p = JSON.parse(localStorage.getItem(POLY_KEY) || "null"); if (p) poly = { ...poly, ...p, crop: { ...poly.crop, ...(p.crop || {}) }, stamps: Array.isArray(p.stamps) ? p.stamps : [] }; } catch (e) {}
   poly.label = "BIGBANG";   // the left label is fixed
+  // Move the previous untouched default caption to Still Life; preserve user-customised captions.
+  if (String(poly.song) === "32" && poly.title === "Until Whenever" && poly.sub === "XX : COSMOS, 2026") {
+    poly.song = "33"; poly.title = "Still Life";
+  }
   poly.showDate = poly.showDate !== false;
   poly.photoDate = poly.photoDate || "2026-08-19";
   // Migrate the previous generated caption format, without touching custom text.
@@ -3915,19 +3971,19 @@ function bindTabbar() {
   }
   const updateTabLabels=()=>{
     const labels={
-      zh:{countdown:'倒數',tour:'巡演',ticket:'票券',setlist:'歌單',more:'更多',encore:'安可許願',polaroid:'拍立得',passport:'巡演護照',identity:'V.I.P 身份測驗'},
+      zh:{countdown:'倒數',tour:'巡演',ticket:'票券',setlist:'歌單',more:'更多',encore:'安可場許願',polaroid:'拍立得',passport:'巡演護照',identity:'V.I.P 身份測驗'},
       en:{countdown:'COUNTDOWN',tour:'TOUR',ticket:'TICKETS',setlist:'SONGS',more:'MORE',encore:'ENCORE WISH',polaroid:'POLAROID',passport:'PASSPORT',identity:'V.I.P QUIZ'},
       ko:{countdown:'카운트다운',tour:'투어',ticket:'티켓',setlist:'세트리스트',more:'더보기',encore:'앙코르 위시',polaroid:'폴라로이드',passport:'패스포트',identity:'V.I.P 퀴즈'},
       ja:{countdown:'カウントダウン',tour:'ツアー',ticket:'チケット',setlist:'曲目',more:'その他',encore:'アンコール希望',polaroid:'ポラロイド',passport:'パスポート',identity:'V.I.P クイズ'}
     };
     const d=labels[currentLang]||labels.en;
     document.querySelectorAll('[data-tab-label]').forEach(el=>el.textContent=d[el.dataset.tabLabel]||'');
-    const menuMap={'ticket':'ticket','vip-identity':'identity','setlist':'setlist'};
+    const menuMap={'encore-wish':'encore','polaroid':'polaroid','passport':'passport','vip-identity':'identity'};
     moreMenu?.querySelectorAll('[data-more-link]').forEach(a=>a.textContent=d[menuMap[a.dataset.moreLink]]||a.textContent);
   };
   window.refreshMobileTabLabels=updateTabLabels;updateTabLabels();
   if (!('IntersectionObserver' in window)) return;
-  const moreIds=['ticket','vip-identity','setlist'];
+  const moreIds=['encore-wish','polaroid','passport','vip-identity'];
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
@@ -3935,7 +3991,7 @@ function bindTabbar() {
       if(moreBtn)moreBtn.classList.toggle('active',moreIds.includes(en.target.id));
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
-  ['countdown','tour','encore-wish','polaroid','passport','ticket','vip-identity','setlist'].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el);});
+  ['countdown','tour','ticket','setlist',...moreIds].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el);});
 }
 
 /* =========================================================
@@ -4312,159 +4368,51 @@ function initCountdown() {
 const ENCORE_SUBMIT_URL = "https://script.google.com/macros/s/AKfycbxjIWaavVe35KQAagGOHPqh1NHfrm1TOFun-KW7Y1t09wROOuxzzJ2ybVohGKXdTLSEgQ/exec";
 const ENCORE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSnJ61JUXiiyEbO3ALb-qnQb5Ppwvw5Xfn_3im31OD7lfkq7tpGGtIlIZWxDN1bLBSYK_M6u3fb-4z-/pub?gid=1088315409&single=true&output=csv";
 const ENCORE_CITIES = [
-  ["Asia","Taiwan","Taipei",25.033,121.5654],
-  ["Asia","Taiwan","Kaohsiung",22.6273,120.3014],
-  ["Asia","Japan","Tokyo",35.6762,139.6503],
-  ["Asia","Japan","Osaka",34.6937,135.5023],
-  ["Asia","Japan","Nagoya",35.1815,136.9066],
-  ["Asia","Japan","Fukuoka",33.5902,130.4017],
-  ["Asia","Japan","Sapporo",43.0618,141.3545],
-  ["Asia","South Korea","Seoul",37.5665,126.978],
-  ["Asia","South Korea","Busan",35.1796,129.0756],
-  ["Asia","Singapore","Singapore",1.3521,103.8198],
-  ["Asia","Hong Kong","Hong Kong",22.3193,114.1694],
-  ["Asia","Thailand","Bangkok",13.7563,100.5018],
-  ["Asia","Vietnam","Ho Chi Minh City",10.8231,106.6297],
-  ["Asia","Malaysia","Kuala Lumpur",3.139,101.6869],
-  ["Asia","Indonesia","Jakarta",-6.2088,106.8456],
-  ["Asia","Philippines","Manila",14.5995,120.9842],
-  ["Asia","China","Shanghai",31.2304,121.4737],
-  ["Asia","China","Beijing",39.9042,116.4074],
-  ["Asia","China","Guangzhou",23.1291,113.2644],
-  ["Oceania","Australia","Melbourne",-37.8136,144.9631],
-  ["Oceania","Australia","Sydney",-33.8688,151.2093],
-  ["Oceania","Australia","Brisbane",-27.4698,153.0251],
-  ["Oceania","Australia","Perth",-31.9505,115.8605],
-  ["Oceania","New Zealand","Auckland",-36.8509,174.7645],
-  ["Oceania","New Zealand","Christchurch",-43.5321,172.6362],
-  ["Oceania","New Zealand","Wellington",-41.2866,174.7756],
-  ["Europe","UK","London",51.5072,-0.1276],
-  ["Europe","UK","Manchester",53.4808,-2.2426],
-  ["Europe","France","Paris",48.8566,2.3522],
-  ["Europe","Germany","Berlin",52.52,13.405],
-  ["Europe","Germany","Frankfurt",50.1109,8.6821],
-  ["Europe","Italy","Milan",45.4642,9.19],
-  ["Europe","Italy","Rome",41.9028,12.4964],
-  ["Europe","Spain","Madrid",40.4168,-3.7038],
-  ["Europe","Netherlands","Amsterdam",52.3676,4.9041],
-  ["Europe","Sweden","Stockholm",59.3293,18.0686],
-  ["North America","USA","New York",40.7128,-74.006],
-  ["North America","USA","Los Angeles",34.0522,-118.2437],
-  ["North America","USA","San Francisco",37.7749,-122.4194],
-  ["North America","USA","Chicago",41.8781,-87.6298],
-  ["North America","USA","Seattle",47.6062,-122.3321],
-  ["North America","Canada","Toronto",43.6532,-79.3832],
-  ["North America","Canada","Vancouver",49.2827,-123.1207],
-  ["North America","Mexico","Mexico City",19.4326,-99.1332],
-  ["South America","Brazil","Rio de Janeiro",-22.9068,-43.1729],
-  ["South America","Argentina","Buenos Aires",-34.6037,-58.3816],
-  ["South America","Chile","Santiago",-33.4489,-70.6693],
-  ["Africa","South Africa","Johannesburg",-26.2041,28.0473],
-  ["Africa","South Africa","Cape Town",-33.9249,18.4241],
-  ["Africa","Egypt","Cairo",30.0444,31.2357],
-  ["Asia","Japan","Yokohama",35.4437,139.638],
-  ["Asia","Japan","Saitama",35.8617,139.6455],
-  ["Asia","Japan","Chiba",35.6073,140.1063],
-  ["Asia","South Korea","Incheon",37.4563,126.7052],
-  ["Asia","South Korea","Daegu",35.8714,128.6014],
-  ["Asia","South Korea","Goyang",37.6584,126.832],
-  ["Asia","South Korea","Suwon",37.2636,127.0286],
-  ["Asia","China","Shenzhen",22.5431,114.0579],
-  ["Asia","China","Chengdu",30.5728,104.0668],
-  ["Asia","China","Chongqing",29.4316,106.9123],
-  ["Asia","China","Nanjing",32.0603,118.7969],
-  ["Asia","China","Wuhan",30.5928,114.3055],
-  ["Oceania","Australia","Adelaide",-34.9285,138.6007],
-  ["Oceania","Australia","Gold Coast",-28.0167,153.4],
-  ["Europe","Ireland","Dublin",53.3498,-6.2603],
-  ["Europe","UK","Birmingham",52.4862,-1.8904],
-  ["Europe","UK","Glasgow",55.8642,-4.2518],
-  ["Europe","Netherlands","Rotterdam",51.9244,4.4777],
-  ["Europe","Germany","Cologne",50.9375,6.9603],
-  ["Europe","Germany","Hamburg",53.5511,9.9937],
-  ["Europe","Germany","Munich",48.1351,11.582],
-  ["Europe","Austria","Vienna",48.2082,16.3738],
-  ["Europe","Switzerland","Zurich",47.3769,8.5417],
-  ["Europe","Spain","Barcelona",41.3874,2.1686],
-  ["Europe","Portugal","Lisbon",38.7223,-9.1393],
-  ["Europe","Czechia","Prague",50.0755,14.4378],
-  ["Europe","Poland","Warsaw",52.2297,21.0122],
-  ["Europe","Denmark","Copenhagen",55.6761,12.5683],
-  ["Europe","Norway","Oslo",59.9139,10.7522],
-  ["Europe","Finland","Helsinki",60.1699,24.9384],
-  ["Europe","Turkey","Istanbul",41.0082,28.9784],
-  ["Europe","Greece","Athens",37.9838,23.7275],
-  ["North America","Canada","Montreal",45.5019,-73.5674],
-  ["North America","Canada","Calgary",51.0447,-114.0719],
-  ["North America","Canada","Edmonton",53.5461,-113.4938],
-  ["North America","Mexico","Monterrey",25.6866,-100.3161],
-  ["North America","Mexico","Guadalajara",20.6597,-103.3496],
-  ["South America","Peru","Lima",-12.0464,-77.0428],
-  ["Africa","Nigeria","Lagos",6.5244,3.3792]
+  ["Asia","Taiwan","Taipei",25.033,121.5654],["Asia","Taiwan","Kaohsiung",22.6273,120.3014],
+  ["Asia","Japan","Tokyo",35.6762,139.6503],["Asia","Japan","Osaka",34.6937,135.5023],["Asia","Japan","Nagoya",35.1815,136.9066],["Asia","Japan","Fukuoka",33.5902,130.4017],["Asia","Japan","Sapporo",43.0618,141.3545],["Asia","Japan","Kyoto",35.0116,135.7681],
+  ["Asia","South Korea","Seoul",37.5665,126.978],["Asia","South Korea","Busan",35.1796,129.0756],
+  ["Asia","Singapore","Singapore",1.3521,103.8198],["Asia","Hong Kong","Hong Kong",22.3193,114.1694],
+  ["Asia","Thailand","Bangkok",13.7563,100.5018],["Asia","Vietnam","Hanoi",21.0278,105.8342],["Asia","Vietnam","Ho Chi Minh City",10.8231,106.6297],
+  ["Asia","Malaysia","Kuala Lumpur",3.139,101.6869],["Asia","Indonesia","Jakarta",-6.2088,106.8456],["Asia","Philippines","Manila",14.5995,120.9842],
+  ["Asia","China","Shanghai",31.2304,121.4737],["Asia","China","Beijing",39.9042,116.4074],["Asia","China","Guangzhou",23.1291,113.2644],["Asia","India","Mumbai",19.076,72.8777],["Asia","India","New Delhi",28.6139,77.209],
+  ["Oceania","Australia","Melbourne",-37.8136,144.9631],["Oceania","Australia","Sydney",-33.8688,151.2093],["Oceania","Australia","Brisbane",-27.4698,153.0251],["Oceania","Australia","Perth",-31.9505,115.8605],["Oceania","New Zealand","Auckland",-36.8509,174.7645],["Oceania","New Zealand","Wellington",-41.2866,174.7756],
+  ["Europe","UK","London",51.5072,-0.1276],["Europe","UK","Manchester",53.4808,-2.2426],["Europe","France","Paris",48.8566,2.3522],["Europe","Germany","Berlin",52.52,13.405],["Europe","Germany","Frankfurt",50.1109,8.6821],["Europe","Italy","Milan",45.4642,9.19],["Europe","Italy","Rome",41.9028,12.4964],["Europe","Spain","Madrid",40.4168,-3.7038],["Europe","Netherlands","Amsterdam",52.3676,4.9041],["Europe","Sweden","Stockholm",59.3293,18.0686],
+  ["North America","USA","New York",40.7128,-74.006],["North America","USA","Los Angeles",34.0522,-118.2437],["North America","USA","San Francisco",37.7749,-122.4194],["North America","USA","Chicago",41.8781,-87.6298],["North America","USA","Seattle",47.6062,-122.3321],["North America","Canada","Toronto",43.6532,-79.3832],["North America","Canada","Vancouver",49.2827,-123.1207],["North America","Mexico","Mexico City",19.4326,-99.1332],
+  ["South America","Brazil","São Paulo",-23.5505,-46.6333],["South America","Brazil","Rio de Janeiro",-22.9068,-43.1729],["South America","Argentina","Buenos Aires",-34.6037,-58.3816],["South America","Chile","Santiago",-33.4489,-70.6693],
+  ["Africa","South Africa","Johannesburg",-26.2041,28.0473],["Africa","South Africa","Cape Town",-33.9249,18.4241],["Africa","Egypt","Cairo",30.0444,31.2357],["Africa","Morocco","Casablanca",33.5731,-7.5898]
 ].map(([region,country,city,lat,lon])=>({region,country,city,lat,lon}));
-const ENCORE_ALL_CITIES = ENCORE_CITIES;
 const ENCORE_LABELS = {
  zh: {
   regions:{Asia:"亞洲",Oceania:"大洋洲",Europe:"歐洲","North America":"北美洲","South America":"南美洲",Africa:"非洲"},
   countries:{Taiwan:"台灣",Japan:"日本","South Korea":"韓國",Singapore:"新加坡","Hong Kong":"香港",Thailand:"泰國",Vietnam:"越南",Malaysia:"馬來西亞",Indonesia:"印尼",Philippines:"菲律賓",China:"中國",India:"印度",Australia:"澳洲","New Zealand":"紐西蘭",UK:"英國",France:"法國",Germany:"德國",Italy:"義大利",Spain:"西班牙",Netherlands:"荷蘭",Sweden:"瑞典",USA:"美國",Canada:"加拿大",Mexico:"墨西哥",Brazil:"巴西",Argentina:"阿根廷",Chile:"智利","South Africa":"南非",Egypt:"埃及",Morocco:"摩洛哥"},
-  cities:{Taipei:"台北",Kaohsiung:"高雄",Tokyo:"東京",Osaka:"大阪",Nagoya:"名古屋",Fukuoka:"福岡",Sapporo:"札幌",Kyoto:"京都",Seoul:"首爾",Busan:"釜山",Singapore:"新加坡","Hong Kong":"香港",Bangkok:"曼谷",Hanoi:"河內","Ho Chi Minh City":"胡志明市","Kuala Lumpur":"吉隆坡",Jakarta:"雅加達",Manila:"馬尼拉",Shanghai:"上海",Beijing:"北京",Guangzhou:"廣州",Mumbai:"孟買","New Delhi":"新德里",Melbourne:"墨爾本",Sydney:"雪梨",Brisbane:"布里斯本",Perth:"伯斯",Auckland:"奧克蘭",Christchurch:"基督城",Wellington:"威靈頓",London:"倫敦",Manchester:"曼徹斯特",Paris:"巴黎",Berlin:"柏林",Frankfurt:"法蘭克福",Milan:"米蘭",Rome:"羅馬",Madrid:"馬德里",Amsterdam:"阿姆斯特丹",Stockholm:"斯德哥爾摩","New York":"紐約","Los Angeles":"洛杉磯","San Francisco":"舊金山",Chicago:"芝加哥",Seattle:"西雅圖",Toronto:"多倫多",Vancouver:"溫哥華","Mexico City":"墨西哥城","São Paulo":"聖保羅","Rio de Janeiro":"里約熱內盧","Buenos Aires":"布宜諾斯艾利斯",Santiago:"聖地牙哥",Johannesburg:"約翰尼斯堡","Cape Town":"開普敦",Cairo:"開羅",Casablanca:"卡薩布蘭卡"}
+  cities:{Taipei:"台北",Kaohsiung:"高雄",Tokyo:"東京",Osaka:"大阪",Nagoya:"名古屋",Fukuoka:"福岡",Sapporo:"札幌",Kyoto:"京都",Seoul:"首爾",Busan:"釜山",Singapore:"新加坡","Hong Kong":"香港",Bangkok:"曼谷",Hanoi:"河內","Ho Chi Minh City":"胡志明市","Kuala Lumpur":"吉隆坡",Jakarta:"雅加達",Manila:"馬尼拉",Shanghai:"上海",Beijing:"北京",Guangzhou:"廣州",Mumbai:"孟買","New Delhi":"新德里",Melbourne:"墨爾本",Sydney:"雪梨",Brisbane:"布里斯本",Perth:"伯斯",Auckland:"奧克蘭",Wellington:"威靈頓",London:"倫敦",Manchester:"曼徹斯特",Paris:"巴黎",Berlin:"柏林",Frankfurt:"法蘭克福",Milan:"米蘭",Rome:"羅馬",Madrid:"馬德里",Amsterdam:"阿姆斯特丹",Stockholm:"斯德哥爾摩","New York":"紐約","Los Angeles":"洛杉磯","San Francisco":"舊金山",Chicago:"芝加哥",Seattle:"西雅圖",Toronto:"多倫多",Vancouver:"溫哥華","Mexico City":"墨西哥城","São Paulo":"聖保羅","Rio de Janeiro":"里約熱內盧","Buenos Aires":"布宜諾斯艾利斯",Santiago:"聖地牙哥",Johannesburg:"約翰尼斯堡","Cape Town":"開普敦",Cairo:"開羅",Casablanca:"卡薩布蘭卡"}
  },
  ko: {
   regions:{Asia:"아시아",Oceania:"오세아니아",Europe:"유럽","North America":"북아메리카","South America":"남아메리카",Africa:"아프리카"},
   countries:{Taiwan:"대만",Japan:"일본","South Korea":"대한민국",Singapore:"싱가포르","Hong Kong":"홍콩",Thailand:"태국",Vietnam:"베트남",Malaysia:"말레이시아",Indonesia:"인도네시아",Philippines:"필리핀",China:"중국",India:"인도",Australia:"호주","New Zealand":"뉴질랜드",UK:"영국",France:"프랑스",Germany:"독일",Italy:"이탈리아",Spain:"스페인",Netherlands:"네덜란드",Sweden:"스웨덴",USA:"미국",Canada:"캐나다",Mexico:"멕시코",Brazil:"브라질",Argentina:"아르헨티나",Chile:"칠레","South Africa":"남아프리카 공화국",Egypt:"이집트",Morocco:"모로코"},
-  cities:{Taipei:"타이베이",Kaohsiung:"가오슝",Tokyo:"도쿄",Osaka:"오사카",Nagoya:"나고야",Fukuoka:"후쿠오카",Sapporo:"삿포로",Kyoto:"교토",Seoul:"서울",Busan:"부산",Singapore:"싱가포르","Hong Kong":"홍콩",Bangkok:"방콕",Hanoi:"하노이","Ho Chi Minh City":"호찌민", "Kuala Lumpur":"쿠알라룸푸르",Jakarta:"자카르타",Manila:"마닐라",Shanghai:"상하이",Beijing:"베이징",Guangzhou:"광저우",Mumbai:"뭄바이","New Delhi":"뉴델리",Melbourne:"멜버른",Sydney:"시드니",Brisbane:"브리즈번",Perth:"퍼스",Auckland:"오클랜드",Christchurch:"크라이스트처치",Wellington:"웰링턴",London:"런던",Manchester:"맨체스터",Paris:"파리",Berlin:"베를린",Frankfurt:"프랑크푸르트",Milan:"밀라노",Rome:"로마",Madrid:"마드리드",Amsterdam:"암스테르담",Stockholm:"스톡홀름","New York":"뉴욕","Los Angeles":"로스앤젤레스","San Francisco":"샌프란시스코",Chicago:"시카고",Seattle:"시애틀",Toronto:"토론토",Vancouver:"밴쿠버","Mexico City":"멕시코시티","São Paulo":"상파울루","Rio de Janeiro":"리우데자네이루","Buenos Aires":"부에노스아이레스",Santiago:"산티아고",Johannesburg:"요하네스버그","Cape Town":"케이프타운",Cairo:"카이로",Casablanca:"카사블랑카"}
+  cities:{Taipei:"타이베이",Kaohsiung:"가오슝",Tokyo:"도쿄",Osaka:"오사카",Nagoya:"나고야",Fukuoka:"후쿠오카",Sapporo:"삿포로",Kyoto:"교토",Seoul:"서울",Busan:"부산",Singapore:"싱가포르","Hong Kong":"홍콩",Bangkok:"방콕",Hanoi:"하노이","Ho Chi Minh City":"호찌민", "Kuala Lumpur":"쿠알라룸푸르",Jakarta:"자카르타",Manila:"마닐라",Shanghai:"상하이",Beijing:"베이징",Guangzhou:"광저우",Mumbai:"뭄바이","New Delhi":"뉴델리",Melbourne:"멜버른",Sydney:"시드니",Brisbane:"브리즈번",Perth:"퍼스",Auckland:"오클랜드",Wellington:"웰링턴",London:"런던",Manchester:"맨체스터",Paris:"파리",Berlin:"베를린",Frankfurt:"프랑크푸르트",Milan:"밀라노",Rome:"로마",Madrid:"마드리드",Amsterdam:"암스테르담",Stockholm:"스톡홀름","New York":"뉴욕","Los Angeles":"로스앤젤레스","San Francisco":"샌프란시스코",Chicago:"시카고",Seattle:"시애틀",Toronto:"토론토",Vancouver:"밴쿠버","Mexico City":"멕시코시티","São Paulo":"상파울루","Rio de Janeiro":"리우데자네이루","Buenos Aires":"부에노스아이레스",Santiago:"산티아고",Johannesburg:"요하네스버그","Cape Town":"케이프타운",Cairo:"카이로",Casablanca:"카사블랑카"}
  },
  ja: {
   regions:{Asia:"アジア",Oceania:"オセアニア",Europe:"ヨーロッパ","North America":"北アメリカ","South America":"南アメリカ",Africa:"アフリカ"},
   countries:{Taiwan:"台湾",Japan:"日本","South Korea":"韓国",Singapore:"シンガポール","Hong Kong":"香港",Thailand:"タイ",Vietnam:"ベトナム",Malaysia:"マレーシア",Indonesia:"インドネシア",Philippines:"フィリピン",China:"中国",India:"インド",Australia:"オーストラリア","New Zealand":"ニュージーランド",UK:"イギリス",France:"フランス",Germany:"ドイツ",Italy:"イタリア",Spain:"スペイン",Netherlands:"オランダ",Sweden:"スウェーデン",USA:"アメリカ",Canada:"カナダ",Mexico:"メキシコ",Brazil:"ブラジル",Argentina:"アルゼンチン",Chile:"チリ","South Africa":"南アフリカ",Egypt:"エジプト",Morocco:"モロッコ"},
-  cities:{Taipei:"台北",Kaohsiung:"高雄",Tokyo:"東京",Osaka:"大阪",Nagoya:"名古屋",Fukuoka:"福岡",Sapporo:"札幌",Kyoto:"京都",Seoul:"ソウル",Busan:"釜山",Singapore:"シンガポール","Hong Kong":"香港",Bangkok:"バンコク",Hanoi:"ハノイ","Ho Chi Minh City":"ホーチミン", "Kuala Lumpur":"クアラルンプール",Jakarta:"ジャカルタ",Manila:"マニラ",Shanghai:"上海",Beijing:"北京",Guangzhou:"広州",Mumbai:"ムンバイ","New Delhi":"ニューデリー",Melbourne:"メルボルン",Sydney:"シドニー",Brisbane:"ブリスベン",Perth:"パース",Auckland:"オークランド",Christchurch:"クライストチャーチ",Wellington:"ウェリントン",London:"ロンドン",Manchester:"マンチェスター",Paris:"パリ",Berlin:"ベルリン",Frankfurt:"フランクフルト",Milan:"ミラノ",Rome:"ローマ",Madrid:"マドリード",Amsterdam:"アムステルダム",Stockholm:"ストックホルム","New York":"ニューヨーク","Los Angeles":"ロサンゼルス","San Francisco":"サンフランシスコ",Chicago:"シカゴ",Seattle:"シアトル",Toronto:"トロント",Vancouver:"バンクーバー","Mexico City":"メキシコシティ","São Paulo":"サンパウロ","Rio de Janeiro":"リオデジャネイロ","Buenos Aires":"ブエノスアイレス",Santiago:"サンティアゴ",Johannesburg:"ヨハネスブルグ","Cape Town":"ケープタウン",Cairo:"カイロ",Casablanca:"カサブランカ"}
+  cities:{Taipei:"台北",Kaohsiung:"高雄",Tokyo:"東京",Osaka:"大阪",Nagoya:"名古屋",Fukuoka:"福岡",Sapporo:"札幌",Kyoto:"京都",Seoul:"ソウル",Busan:"釜山",Singapore:"シンガポール","Hong Kong":"香港",Bangkok:"バンコク",Hanoi:"ハノイ","Ho Chi Minh City":"ホーチミン", "Kuala Lumpur":"クアラルンプール",Jakarta:"ジャカルタ",Manila:"マニラ",Shanghai:"上海",Beijing:"北京",Guangzhou:"広州",Mumbai:"ムンバイ","New Delhi":"ニューデリー",Melbourne:"メルボルン",Sydney:"シドニー",Brisbane:"ブリスベン",Perth:"パース",Auckland:"オークランド",Wellington:"ウェリントン",London:"ロンドン",Manchester:"マンチェスター",Paris:"パリ",Berlin:"ベルリン",Frankfurt:"フランクフルト",Milan:"ミラノ",Rome:"ローマ",Madrid:"マドリード",Amsterdam:"アムステルダム",Stockholm:"ストックホルム","New York":"ニューヨーク","Los Angeles":"ロサンゼルス","San Francisco":"サンフランシスコ",Chicago:"シカゴ",Seattle:"シアトル",Toronto:"トロント",Vancouver:"バンクーバー","Mexico City":"メキシコシティ","São Paulo":"サンパウロ","Rio de Janeiro":"リオデジャネイロ","Buenos Aires":"ブエノスアイレス",Santiago:"サンティアゴ",Johannesburg:"ヨハネスブルグ","Cape Town":"ケープタウン",Cairo:"カイロ",Casablanca:"カサブランカ"}
  }
 };
-const ENCORE_EXTRA_LABELS = {
- zh:{countries:{Macau:"澳門",Ireland:"愛爾蘭",Belgium:"比利時",Austria:"奧地利",Switzerland:"瑞士",Portugal:"葡萄牙",Czechia:"捷克",Poland:"波蘭",Hungary:"匈牙利",Denmark:"丹麥",Norway:"挪威",Finland:"芬蘭",Turkey:"土耳其",Greece:"希臘",Colombia:"哥倫比亞",Peru:"秘魯",Kenya:"肯亞",Nigeria:"奈及利亞"},cities:{Yokohama:"橫濱",Kobe:"神戶",Hiroshima:"廣島",Niigata:"新潟",Shizuoka:"靜岡",Sendai:"仙台",Saitama:"埼玉",Chiba:"千葉",Okayama:"岡山",Incheon:"仁川",Daegu:"大邱",Goyang:"高陽",Suwon:"水原",Daejeon:"大田",Taichung:"台中",Tainan:"台南",Hsinchu:"新竹",Macau:"澳門",Shenzhen:"深圳",Chengdu:"成都",Chongqing:"重慶",Nanjing:"南京",Wuhan:"武漢", "Chiang Mai":"清邁", "Da Nang":"峴港",Penang:"檳城", "Johor Bahru":"新山",Denpasar:"登巴薩",Surabaya:"泗水", "Cebu City":"宿霧", "Davao City":"達沃",Bengaluru:"班加羅爾",Chennai:"清奈",Hyderabad:"海德拉巴",Adelaide:"阿德雷德", "Gold Coast":"黃金海岸",Canberra:"坎培拉",Newcastle:"紐卡斯爾",Dublin:"都柏林",Birmingham:"伯明罕",Glasgow:"格拉斯哥",Edinburgh:"愛丁堡",Antwerp:"安特衛普",Rotterdam:"鹿特丹",Cologne:"科隆",Hamburg:"漢堡",Munich:"慕尼黑",Vienna:"維也納",Zurich:"蘇黎世",Geneva:"日內瓦",Barcelona:"巴塞隆納",Lisbon:"里斯本",Prague:"布拉格",Warsaw:"華沙",Budapest:"布達佩斯",Copenhagen:"哥本哈根",Oslo:"奧斯陸",Helsinki:"赫爾辛基",Istanbul:"伊斯坦堡",Athens:"雅典",Boston:"波士頓",Philadelphia:"費城",Atlanta:"亞特蘭大",Dallas:"達拉斯",Houston:"休士頓",Denver:"丹佛",Phoenix:"鳳凰城", "Las Vegas":"拉斯維加斯",Miami:"邁阿密",Orlando:"奧蘭多",Nashville:"納許維爾",Detroit:"底特律",Minneapolis:"明尼阿波利斯", "Washington, D.C.":"華盛頓特區", "San Diego":"聖地牙哥",Austin:"奧斯汀",Portland:"波特蘭",Montreal:"蒙特婁",Calgary:"卡加利",Ottawa:"渥太華",Edmonton:"艾德蒙頓",Monterrey:"蒙特雷",Guadalajara:"瓜達拉哈拉",Bogotá:"波哥大",Lima:"利馬",Medellín:"麥德林",Nairobi:"奈洛比",Lagos:"拉各斯"}},
- ko:{countries:{Macau:"마카오",Ireland:"아일랜드",Belgium:"벨기에",Austria:"오스트리아",Switzerland:"스위스",Portugal:"포르투갈",Czechia:"체코",Poland:"폴란드",Hungary:"헝가리",Denmark:"덴마크",Norway:"노르웨이",Finland:"핀란드",Turkey:"튀르키예",Greece:"그리스",Colombia:"콜롬비아",Peru:"페루",Kenya:"케냐",Nigeria:"나이지리아"},cities:{Yokohama:"요코하마",Kobe:"고베",Hiroshima:"히로시마",Niigata:"니가타",Shizuoka:"시즈오카",Sendai:"센다이",Saitama:"사이타마",Chiba:"치바",Okayama:"오카야마",Incheon:"인천",Daegu:"대구",Goyang:"고양",Suwon:"수원",Daejeon:"대전",Taichung:"타이중",Tainan:"타이난",Hsinchu:"신주",Macau:"마카오",Shenzhen:"선전",Chengdu:"청두",Chongqing:"충칭",Nanjing:"난징",Wuhan:"우한", "Chiang Mai":"치앙마이", "Da Nang":"다낭",Penang:"페낭", "Johor Bahru":"조호르바루",Denpasar:"덴파사르",Surabaya:"수라바야", "Cebu City":"세부", "Davao City":"다바오",Bengaluru:"벵갈루루",Chennai:"첸나이",Hyderabad:"하이데라바드",Adelaide:"애들레이드", "Gold Coast":"골드코스트",Canberra:"캔버라",Newcastle:"뉴캐슬",Dublin:"더블린",Birmingham:"버밍엄",Glasgow:"글래스고",Edinburgh:"에든버러",Antwerp:"앤트워프",Rotterdam:"로테르담",Cologne:"쾰른",Hamburg:"함부르크",Munich:"뮌헨",Vienna:"빈",Zurich:"취리히",Geneva:"제네바",Barcelona:"바르셀로나",Lisbon:"리스본",Prague:"프라하",Warsaw:"바르샤바",Budapest:"부다페스트",Copenhagen:"코펜하겐",Oslo:"오슬로",Helsinki:"헬싱키",Istanbul:"이스탄불",Athens:"아테네",Boston:"보스턴",Philadelphia:"필라델피아",Atlanta:"애틀랜타",Dallas:"댈러스",Houston:"휴스턴",Denver:"덴버",Phoenix:"피닉스", "Las Vegas":"라스베이거스",Miami:"마이애미",Orlando:"올랜도",Nashville:"내슈빌",Detroit:"디트로이트",Minneapolis:"미니애폴리스", "Washington, D.C.":"워싱턴 D.C.", "San Diego":"샌디에이고",Austin:"오스틴",Portland:"포틀랜드",Montreal:"몬트리올",Calgary:"캘거리",Ottawa:"오타와",Edmonton:"에드먼턴",Monterrey:"몬테레이",Guadalajara:"과달라하라",Bogotá:"보고타",Lima:"리마",Medellín:"메데인",Nairobi:"나이로비",Lagos:"라고스"}},
- ja:{countries:{Macau:"マカオ",Ireland:"アイルランド",Belgium:"ベルギー",Austria:"オーストリア",Switzerland:"スイス",Portugal:"ポルトガル",Czechia:"チェコ",Poland:"ポーランド",Hungary:"ハンガリー",Denmark:"デンマーク",Norway:"ノルウェー",Finland:"フィンランド",Turkey:"トルコ",Greece:"ギリシャ",Colombia:"コロンビア",Peru:"ペルー",Kenya:"ケニア",Nigeria:"ナイジェリア"},cities:{Yokohama:"横浜",Kobe:"神戸",Hiroshima:"広島",Niigata:"新潟",Shizuoka:"静岡",Sendai:"仙台",Saitama:"さいたま",Chiba:"千葉",Okayama:"岡山",Incheon:"仁川",Daegu:"大邱",Goyang:"高陽",Suwon:"水原",Daejeon:"大田",Taichung:"台中",Tainan:"台南",Hsinchu:"新竹",Macau:"マカオ",Shenzhen:"深圳",Chengdu:"成都",Chongqing:"重慶",Nanjing:"南京",Wuhan:"武漢", "Chiang Mai":"チェンマイ", "Da Nang":"ダナン",Penang:"ペナン", "Johor Bahru":"ジョホールバル",Denpasar:"デンパサール",Surabaya:"スラバヤ", "Cebu City":"セブ", "Davao City":"ダバオ",Bengaluru:"ベンガルール",Chennai:"チェンナイ",Hyderabad:"ハイデラバード",Adelaide:"アデレード", "Gold Coast":"ゴールドコースト",Canberra:"キャンベラ",Newcastle:"ニューカッスル",Dublin:"ダブリン",Birmingham:"バーミンガム",Glasgow:"グラスゴー",Edinburgh:"エディンバラ",Antwerp:"アントワープ",Rotterdam:"ロッテルダム",Cologne:"ケルン",Hamburg:"ハンブルク",Munich:"ミュンヘン",Vienna:"ウィーン",Zurich:"チューリッヒ",Geneva:"ジュネーブ",Barcelona:"バルセロナ",Lisbon:"リスボン",Prague:"プラハ",Warsaw:"ワルシャワ",Budapest:"ブダペスト",Copenhagen:"コペンハーゲン",Oslo:"オスロ",Helsinki:"ヘルシンキ",Istanbul:"イスタンブール",Athens:"アテネ",Boston:"ボストン",Philadelphia:"フィラデルフィア",Atlanta:"アトランタ",Dallas:"ダラス",Houston:"ヒューストン",Denver:"デンバー",Phoenix:"フェニックス", "Las Vegas":"ラスベガス",Miami:"マイアミ",Orlando:"オーランド",Nashville:"ナッシュビル",Detroit:"デトロイト",Minneapolis:"ミネアポリス", "Washington, D.C.":"ワシントンD.C.", "San Diego":"サンディエゴ",Austin:"オースティン",Portland:"ポートランド",Montreal:"モントリオール",Calgary:"カルガリー",Ottawa:"オタワ",Edmonton:"エドモントン",Monterrey:"モンテレイ",Guadalajara:"グアダラハラ",Bogotá:"ボゴタ",Lima:"リマ",Medellín:"メデジン",Nairobi:"ナイロビ",Lagos:"ラゴス"}}
-};
-function encoreLabel(type,value){const lang=ENCORE_LABELS[currentLang]||{};const extra=ENCORE_EXTRA_LABELS[currentLang]||{};return (lang[type]&&lang[type][value])||(extra[type]&&extra[type][value])||value;}
-const ENCORE_SONGS = [
- 'A FOOL OF TEARS','ALWAYS','A GOOD MAN','BABY GOOD NIGHT','BAD BOY','BUBBLE BUTT','CAFE','DANCING ON THE FLOOR','DIRTY CASH','EGO','FEELING','FOOL','FOREVER WITH U','GOODBYE BABY','GIRLFRIEND','HANDS UP','HOW GEE','I DON’T UNDERSTAND','I NEED A GIRL','LA LA LA','LET’S NOT FALL IN LOVE','LOVE SONG','MA GIRL','MAKE LOVE','MISSING YOU','MONSTER','MY GIRL','OH MY FRIEND','REMEMBER','SHAKE IT','SOMEBODY TO LOVE','STAY','STAY WITH ME','STRONG BABY','TELL ME GOODBYE','THIS LOVE','TOP OF THE WORLD','UNTIL WHENEVER','WE BELONG TOGETHER','WONDERFUL','WITH U','GOOD BOY','LAST DANCE'
-];
-const ENCORE_SONG_EXCEPTIONS = new Set(['UNTIL WHENEVER','LAST DANCE','GOOD BOY','A FOOL OF TEARS']);
-const ENCORE_SONG_EXCLUSIONS = new Set(setlist2026.map(x=>x.title.replace(/\s*\([^)]*\)/g,'').trim().toUpperCase()).filter(x=>!ENCORE_SONG_EXCEPTIONS.has(x)));
-const ENCORE_SONG_OPTIONS = [...new Set(ENCORE_SONGS)].filter(song=>ENCORE_SONG_EXCEPTIONS.has(song)||!ENCORE_SONG_EXCLUSIONS.has(song)).sort((a,b)=>a.localeCompare(b));
-let encoreSelectedSong = '';
-const ENCORE_SONG_LOCAL_TITLES={
- 'A FOOL OF TEARS':{ko:'눈물뿐인 바보'},
- 'A GOOD MAN':{ko:'착한 사람'},
- 'LAST DANCE':{ko:'라스트 댄스',ja:'LAST DANCE'}
-};
-function encoreSongDisplay(song){const titles=ENCORE_SONG_LOCAL_TITLES[song]||{};const native=titles.ko||titles.ja||'';return native?`${song} · ${native}`:song;}
-function renderEncoreSongOptions(){const el=document.getElementById('encoreSongSelect');if(!el)return;const selected=encoreSelectedSong;el.innerHTML=`<option value="">${escapeHtml(wishText('encoreSongPlaceholder'))}</option>`+ENCORE_SONG_OPTIONS.map(song=>`<option class="encore-song-option" value="${escapeHtml(song)}" ${song===selected?'selected':''}>${escapeHtml(encoreSongDisplay(song))}</option>`).join('');}
+function encoreLabel(type,value){const lang=ENCORE_LABELS[currentLang]||{};return (lang[type]&&lang[type][value])||value;}
 let encoreRows = [{region:"",country:"",city:""}];
 let encoreStats = [];
 let encoreSongStats = [];
+let encoreCityShowAll = false;
+let encoreSongShowAll = false;
+let fanWishPage = 1;
+let fanWishHighlight = "";
 let encoreSubmitted = false;
 let encoreQuota = {cities:[],remaining:3,localDate:""};
 let encoreLastSuccess = {added:[],remaining:3};
-let encoreCachedDeviceId = '';
-let encoreResetTimer = null;
-let encoreQuotaRefreshPending = false;
-function encoreCreateDeviceId(){
- try{if(typeof crypto!=='undefined'&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
- return 'vip-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2);
-}
 function encoreDeviceId(){
- if(encoreCachedDeviceId)return encoreCachedDeviceId;
- const key='xxcosmos_encore_device_id';
- try{let id=localStorage.getItem(key);if(id){encoreCachedDeviceId=id;return id;}}catch(e){}
- try{const match=document.cookie.match(new RegExp('(?:^|; )'+key+'=([^;]*)'));if(match&&match[1]){encoreCachedDeviceId=decodeURIComponent(match[1]);try{localStorage.setItem(key,encoreCachedDeviceId);}catch(e){}return encoreCachedDeviceId;}}catch(e){}
- try{let id=sessionStorage.getItem(key);if(id){encoreCachedDeviceId=id;}else{encoreCachedDeviceId=encoreCreateDeviceId();sessionStorage.setItem(key,encoreCachedDeviceId);} }catch(e){encoreCachedDeviceId=encoreCreateDeviceId();}
- try{localStorage.setItem(key,encoreCachedDeviceId);}catch(e){}
- try{document.cookie=key+'='+encodeURIComponent(encoreCachedDeviceId)+'; Max-Age=31536000; Path=/; SameSite=Lax';}catch(e){}
- return encoreCachedDeviceId;
+ try{let id=localStorage.getItem('xxcosmos_encore_device_id');if(!id){id=(crypto&&crypto.randomUUID)?crypto.randomUUID():('vip-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));localStorage.setItem('xxcosmos_encore_device_id',id);}return id;}catch(e){return 'session-'+Math.random().toString(36).slice(2);}
 }
 function encoreTimezone(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';}catch(e){return 'UTC';}}
-function encoreLocalDate(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function encoreSuccessText(added,remaining){
  const names=(added||[]).join(', ');
  if(currentLang==='zh')return `你的安可許願已送出！💛\n本次新增：${names}\n${remaining>0?`今天還可以許願 ${remaining} 個城市。`:'今天的 3 個城市都許願完成了！明天再來許願吧。'}`;
@@ -4472,87 +4420,121 @@ function encoreSuccessText(added,remaining){
  if(currentLang==='ja')return `アンコール希望を送信しました！💛\n追加した都市：${names}\n${remaining>0?`今日はあと${remaining}都市を希望できます。`:'今日の3都市すべてを登録しました。明日また来てください！'}`;
  return `Your encore wish has been added! 💛\nAdded: ${names}\n${remaining>0?`You can add ${remaining} more ${remaining===1?'city':'cities'} today.`:'You have used all 3 wishes for today. Come back tomorrow!'}`;
 }
+function encoreAnotherWishText(){return ({zh:"繼續許願 ↗",en:"ADD MORE CITIES ↗",ko:"도시 더 추가하기 ↗",ja:"都市を追加する ↗"})[currentLang]||"ADD MORE CITIES ↗";}
 function encoreQuotaText(){const n=encoreQuota.remaining;if(n===0)return ({zh:'今天的 3 個城市都許願完成了！明天再來許願吧 💛',en:'You have used all 3 wishes for today. Come back tomorrow! 💛',ko:'오늘의 3개 도시를 모두 등록했어요. 내일 다시 만나요! 💛',ja:'今日の3都市すべてを登録しました。明日また来てください！💛'})[currentLang];return ({zh:`今天已許願 ${encoreQuota.cities.length} / 3 個城市，還可許願 ${n} 個。`,en:`Today's wishes: ${encoreQuota.cities.length} / 3 cities · ${n} remaining.`,ko:`오늘 희망한 도시: ${encoreQuota.cities.length} / 3 · ${n}개 남음.`,ja:`本日の希望：${encoreQuota.cities.length} / 3都市 · あと${n}都市。`})[currentLang]||`${encoreQuota.cities.length} / 3 · ${n} remaining.`;}
-function refreshEncorePersonalCities(){try{localStorage.setItem('xxcosmos_last_encore_wish',JSON.stringify(encoreQuota.cities));localStorage.setItem('xxcosmos_last_encore_songs',JSON.stringify(encorePersonalSongs));localStorage.setItem('xxcosmos_last_encore_date',encoreQuota.localDate||encoreLocalDate());}catch(e){}}
-let encorePersonalSongs=[];
-function encoreHistoryLabel(){return ({zh:'已許過願的城市',en:'CITIES ALREADY WISHED FOR',ko:'이미 희망한 도시',ja:'すでに希望した都市'})[currentLang]||'CITIES ALREADY WISHED FOR';}
-function encoreCountdownLabel(value){return ({zh:`距離下一次許願開放：${value}`,en:`New wishes available in: ${value}`,ko:`다음 희망까지: ${value}`,ja:`次の希望受付まで：${value}`})[currentLang]||`New wishes available in: ${value}`;}
+function refreshEncorePersonalCities(){try{localStorage.setItem('xxcosmos_last_encore_wish',JSON.stringify(encoreQuota.cities));}catch(e){}}
 function renderEncoreQuota(){
  const info=document.getElementById('encoreQuotaInfo');if(info)info.textContent=encoreQuotaText();
  const count=document.getElementById('encoreCount');if(count)count.textContent=`${encoreQuota.cities.length} / 3`;
  const exhausted=encoreQuota.remaining<=0;
- const cityRow=encoreRows[0]||{};const hasCityValue=!!cityRow.city;const wishSubmit=document.getElementById('encoreWishSubmitBtn');if(wishSubmit)wishSubmit.disabled=!(cityRow.region&&cityRow.country&&hasCityValue&&encoreSelectedSong&&!exhausted);
+ document.getElementById('encoreAddBtn').hidden=exhausted||encoreSubmitted;
+ document.getElementById('encoreAddBtn').disabled=exhausted||encoreRows.length>=encoreQuota.remaining;
+ document.getElementById('encoreSubmitBtn').hidden=exhausted||encoreSubmitted;
+ document.getElementById('encoreSubmitBtn').disabled=exhausted||!encoreRows.length;
  const actions=document.getElementById('encoreSuccessActions');if(actions)actions.hidden=!encoreSubmitted;
- const history=document.getElementById('encoreHistoryBtn');if(history){history.textContent=encoreHistoryLabel();history.disabled=!encoreQuota.cities.length;}
- renderEncoreHistory();
-}
-function renderEncoreHistory(){
- const list=document.getElementById('encoreHistoryList');if(!list)return;
- list.textContent=encoreQuota.cities.length?encoreQuota.cities.map((city,i)=>`${i+1}. ${encoreLabel('cities',city)}`).join('\n'):(currentLang==='zh'?'今天還沒有許願紀錄。':'No wishes submitted today.');
+ const another=document.getElementById('encoreAnotherWishBtn');if(another){another.hidden=exhausted;another.textContent=encoreAnotherWishText();}
+ const share=document.getElementById('encoreSuccessShareBtn');if(share)share.textContent=({zh:'分享我的許願 ↗',en:'SHARE MY WISH ↗',ko:'내 희망 공유 ↗',ja:'私の希望をシェア ↗'})[currentLang]||'SHARE MY WISH ↗';
 }
 function wishText(key, vars){return t(key,vars);}
 function wishOptions(items, selected, placeholder, type){return `<option value="">${escapeHtml(placeholder)}</option>`+items.map(v=>`<option value="${escapeHtml(v)}" ${v===selected?'selected':''}>${escapeHtml(type?encoreLabel(type,v):v)}</option>`).join('');}
-function wishRegions(){return [...new Set(ENCORE_ALL_CITIES.map(c=>c.region))];}
-function wishCountries(region){return [...new Set(ENCORE_ALL_CITIES.filter(c=>c.region===region).map(c=>c.country))].sort((a,b)=>encoreLabel('countries',a).localeCompare(encoreLabel('countries',b)));}
-function wishCities(region,country){const wished=new Set(encoreQuota.cities.map(v=>normalizeEncoreCityName(v)));return ENCORE_CITIES.filter(c=>c.region===region&&c.country===country&&!wished.has(normalizeEncoreCityName(c.city))).map(c=>c.city).sort((a,b)=>encoreLabel('cities',a).localeCompare(encoreLabel('cities',b)));}
-function normalizeEncoreCityName(value){return String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]+/g,' ').trim().replace(/\s+/g,' ');}
-const ENCORE_CITY_ALIASES={
- 'christchurch':['christchurch','christ church','基督城','クライストチャーチ','크라이스트처치'],
- 'auckland':['auckland','奧克蘭','奥克兰','オークランド','오클랜드'],
- 'wellington':['wellington','威靈頓','惠灵顿','ウェリントン','웰링턴'],
- 'new york':['new york','nyc','new york city','紐約','纽约','ニューヨーク','뉴욕'],
- 'ho chi minh city':['ho chi minh city','ho chi minh','saigon','胡志明市','호찌민','ホーチミン'],
- 'sao paulo':['sao paulo','são paulo','聖保羅','圣保罗','サンパウロ','상파울루'],
- 'rio de janeiro':['rio de janeiro','rio','里約熱內盧','里约热内卢','リオデジャネイロ','리우데자네이루']
-};
-function validateEncoreCustomCity(region,country,input){
- const key=normalizeEncoreCityName(input);if(!key)return {ok:false};
- const entry=ENCORE_CITIES.find(c=>c.region===region&&c.country===country&&normalizeEncoreCityName(c.city)===key);
- return entry?{ok:true,city:entry.city}: {ok:false};
-}
+function wishRegions(){return [...new Set(ENCORE_CITIES.map(c=>c.region))];}
+function wishCountries(region){return [...new Set(ENCORE_CITIES.filter(c=>c.region===region).map(c=>c.country))];}
+function wishCities(region,country){return ENCORE_CITIES.filter(c=>c.region===region&&c.country===country).map(c=>c.city);}
 function renderEncoreRows(){
  const host=document.getElementById('encoreRows'); if(!host)return;
  host.hidden=encoreQuota.remaining<=0;
- const r=encoreRows[0]||{region:'',country:'',city:''};
- host.innerHTML=`<div class="encore-row" data-wish-row="0">
-  <div class="encore-row-head"><span>${escapeHtml(wishText('encoreFormGroup',{n:encoreQuota.cities.length+1}))}</span></div>
-  <div><label>${escapeHtml(wishText('encoreRegion'))}</label><select data-wish-region="0" ${encoreQuota.remaining<=0?'disabled':''}>${wishOptions(wishRegions(),r.region,wishText('encoreRegion'),'regions')}</select></div>
-  <div><label>${escapeHtml(wishText('encoreCountry'))}</label><select data-wish-country="0" ${r.region&&encoreQuota.remaining>0?'':'disabled'}>${wishOptions(r.region?wishCountries(r.region):[],r.country,wishText('encoreCountry'),'countries')}</select></div>
-  <div class="encore-city-field"><label>${escapeHtml(wishText('encoreCity'))}</label><select data-wish-city="0" ${r.country&&encoreQuota.remaining>0?'':'disabled'}>${wishOptions(r.country?wishCities(r.region,r.country):[],r.city,wishText('encoreCity'),'cities')}</select>
-   <p class="encore-note" data-wish-city-feedback="0" aria-live="polite"></p>
-  </div>
- </div>`;
+ host.innerHTML=encoreRows.map((r,i)=>`<div class="encore-row" data-wish-row="${i}">
+  <div class="encore-row-head"><span>${escapeHtml(wishText('encoreFormGroup',{n:i+1}))}</span>${i&&!encoreSubmitted?`<button class="btn sm ghost" type="button" data-wish-remove="${i}">${escapeHtml(wishText('encoreRemove'))}</button>`:''}</div>
+  <div><label>${escapeHtml(wishText('encoreRegion'))}</label><select data-wish-region="${i}" ${encoreSubmitted||encoreQuota.remaining<=0?'disabled':''}>${wishOptions(wishRegions(),r.region,wishText('encoreRegion'),'regions')}</select></div>
+  <div><label>${escapeHtml(wishText('encoreCountry'))}</label><select data-wish-country="${i}" ${r.region&&!encoreSubmitted&&encoreQuota.remaining>0?'':'disabled'}>${wishOptions(r.region?wishCountries(r.region):[],r.country,wishText('encoreCountry'),'countries')}</select></div>
+  <div class="encore-city-field"><label>${escapeHtml(wishText('encoreCity'))}</label><select data-wish-city="${i}" ${r.country&&!encoreSubmitted&&encoreQuota.remaining>0?'':'disabled'}>${wishOptions(r.country?wishCities(r.region,r.country):[],r.city,wishText('encoreCity'),'cities')}</select></div>
+ </div>`).join('');
  renderEncoreQuota();
 }
-function updateEncoreMidnightCountdown(){
- const el=document.getElementById('encoreResetCountdown');if(!el)return;
- if(encoreQuota.localDate&&encoreLocalDate()!==encoreQuota.localDate){if(!encoreQuotaRefreshPending)loadEncoreQuota();return;}
- if(encoreQuota.remaining>0){el.hidden=true;return;}
- const now=new Date(),next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,0,0),ms=Math.max(0,next-now);
- const hours=Math.floor(ms/3600000),minutes=Math.floor(ms%3600000/60000),seconds=Math.floor(ms%60000/1000);
- const value=`${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
- el.textContent=encoreCountdownLabel(value);el.hidden=false;
-}
-function startEncoreMidnightCountdown(){if(encoreResetTimer)clearInterval(encoreResetTimer);updateEncoreMidnightCountdown();encoreResetTimer=setInterval(updateEncoreMidnightCountdown,1000);}
 function csvRows(text){
  const rows=[]; let row=[],cell='',quoted=false;
  for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'&&quoted&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"'){quoted=!quoted;}else if(c===','&&!quoted){row.push(cell);cell='';}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell='';}else cell+=c;}
  row.push(cell);if(row.some(v=>v.trim()))rows.push(row);return rows;
 }
+function encoreUiCopy(){
+ const c={
+  zh:{wishes:'份許願',topCities:'WISH CITIES TOP 5',all:'VIEW ALL ↗',back:'← BACK TO TOP 5',most:'MOST WANTED SONGS TOP 5',fan:'粉絲許願歌單',fanSub:'依 V.I.P. 許願次數排序',loading:'載入歌曲許願中…',empty:'目前尚無歌曲許願。',page:'頁',prev:'← 上一頁',next:'下一頁 →',wish:'次許願'},
+  en:{wishes:'WISHES',topCities:'WISH CITIES TOP 5',all:'VIEW ALL ↗',back:'← BACK TO TOP 5',most:'MOST WANTED SONGS TOP 5',fan:'FAN WISH SETLIST',fanSub:'Songs ranked by V.I.P. wishes',loading:'Loading song wishes…',empty:'No song wishes yet.',page:'PAGE',prev:'← PREV',next:'NEXT →',wish:'WISHES'},
+  ko:{wishes:'개 희망',topCities:'희망 도시 TOP 5',all:'전체 보기 ↗',back:'← TOP 5로',most:'가장 많이 원하는 곡 TOP 5',fan:'팬 희망 세트리스트',fanSub:'V.I.P 희망 횟수 순',loading:'곡 희망을 불러오는 중…',empty:'아직 곡 희망이 없습니다.',page:'페이지',prev:'← 이전',next:'다음 →',wish:'회 희망'},
+  ja:{wishes:'件の希望',topCities:'希望都市 TOP 5',all:'すべて見る ↗',back:'← TOP 5に戻る',most:'人気希望曲 TOP 5',fan:'ファン希望セットリスト',fanSub:'V.I.Pの希望数順',loading:'希望曲を読み込み中…',empty:'まだ希望曲はありません。',page:'ページ',prev:'← 前へ',next:'次へ →',wish:'件の希望'}
+ };return c[currentLang]||c.en;
+}
+function sortedEncoreCities(){return [...encoreStats].sort((a,b)=>b.wishes-a.wishes||a.city.localeCompare(b.city));}
 function renderEncoreStats(){
  initEncoreStoryShare();
- const total=encoreStats.reduce((n,r)=>n+r.wishes,0);
- document.getElementById('encoreTotal').textContent=`${total.toLocaleString()} ${currentLang==='zh'?'份許願':'WISHES'}`;
- const list=document.getElementById('encoreTopList');
- const sorted=[...encoreStats].sort((a,b)=>b.wishes-a.wishes||a.city.localeCompare(b.city)).slice(0,5);
- list.innerHTML=sorted.length?sorted.map(r=>`<li><span class="encore-top-city">${escapeHtml(encoreLabel("cities",r.city))}, ${escapeHtml(encoreLabel("countries",r.country))}</span><span class="encore-top-count">${r.wishes}</span></li>`).join(''):`<li>${escapeHtml(wishText('encoreEmpty'))}</li>`;
- const songList=document.getElementById('encoreSongTopList');if(songList){const songs=[...new Map((encoreSongStats||[]).map(r=>[String(r.song||'').trim().toLocaleUpperCase(),{song:String(r.song||'').trim(),wishes:Number(r.wishes)||0}])).values()].filter(r=>r.song).sort((a,b)=>b.wishes-a.wishes||a.song.localeCompare(b.song)).slice(0,5);songList.innerHTML=songs.length?songs.map((r,i)=>`<div class="encore-song-wish-item"><span class="encore-song-wish-rank">${String(i+1).padStart(2,'0')}</span><span class="encore-song-wish-name">${escapeHtml(encoreSongDisplay(r.song))}</span><span class="encore-song-wish-count">${r.wishes.toLocaleString()}</span></div>`).join(''):`<span class="encore-note">${escapeHtml(wishText('encoreEmpty'))}</span>`;}
- const land=document.getElementById('encoreLand'); if(land)land.setAttribute('d',MAP.land);
- const pins=document.getElementById('encoreMapPins'); if(!pins)return;
- const max=Math.max(1,...encoreStats.map(r=>r.wishes));
- // Project city coordinates with the same Natural Earth projection/central meridian as the map artwork.
- pins.innerHTML=encoreStats.map(r=>{const c=ENCORE_ALL_CITIES.find(x=>normalizeEncoreCityName(x.city)===normalizeEncoreCityName(r.city)&&x.country.toLowerCase()===r.country.toLowerCase())||ENCORE_ALL_CITIES.find(x=>normalizeEncoreCityName(x.city)===normalizeEncoreCityName(r.city));if(!c)return '';const [x,y]=encoreProject(c.lon,c.lat),rad=3+Math.sqrt(r.wishes/max)*9;return `<circle class="encore-pin" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}"><title>${escapeHtml(encoreLabel("cities",r.city))}, ${escapeHtml(encoreLabel("countries",r.country))} · ${r.wishes}</title></circle>`;}).join('');
+ const copy=encoreUiCopy(),total=encoreStats.reduce((n,r)=>n+r.wishes,0);
+ document.getElementById('encoreTotal').textContent=`${total.toLocaleString()} ${copy.wishes}`;
+ const sorted=sortedEncoreCities(),top=sorted.slice(0,5),list=document.getElementById('encoreTopList'),all=document.getElementById('encoreCityAllList'),bars=document.getElementById('encoreCityBars');
+ const cityHtml=r=>`<li><span class="encore-top-city">${escapeHtml(encoreLabel('cities',r.city))}, ${escapeHtml(encoreLabel('countries',r.country))}</span><span class="encore-top-count">${Number(r.wishes).toLocaleString()}</span></li>`;
+ list.innerHTML=top.length?top.map(cityHtml).join(''):`<li>${escapeHtml(wishText('encoreEmpty'))}</li>`;
+ all.innerHTML=sorted.map(cityHtml).join('');
+ bars.innerHTML=top.map(r=>`<div class="encore-city-bar-row"><span class="encore-city-bar-name">${escapeHtml(encoreLabel('cities',r.city))}</span><span class="encore-city-bar-track"><span class="encore-city-bar-fill" style="display:block;width:${Math.max(2,100*r.wishes/Math.max(1,top[0]?.wishes||1)).toFixed(1)}%"></span></span><span class="encore-city-bar-count">${Number(r.wishes).toLocaleString()}</span></div>`).join('');
+ document.getElementById('encoreCityViewAll').textContent=copy.all;document.getElementById('encoreCityBackTop').textContent=copy.back;
+ list.hidden=encoreCityShowAll;bars.hidden=encoreCityShowAll;all.hidden=!encoreCityShowAll;document.getElementById('encoreCityBackTop').hidden=!encoreCityShowAll;document.getElementById('encoreCityViewAll').hidden=encoreCityShowAll;
+ const land=document.getElementById('encoreLand');if(land)land.setAttribute('d',MAP.land);
+ const pins=document.getElementById('encoreMapPins');if(!pins)return;
+ const max=Math.max(1,...encoreStats.map(r=>r.wishes)),topKeys=new Set(top.map(r=>`${r.city.toLowerCase()}|${r.country.toLowerCase()}`));
+ pins.innerHTML=encoreStats.map(r=>{
+  const c=ENCORE_CITIES.find(x=>x.city.toLowerCase()===r.city.toLowerCase()&&x.country.toLowerCase()===r.country.toLowerCase())||ENCORE_CITIES.find(x=>x.city.toLowerCase()===r.city.toLowerCase());if(!c)return '';
+  const [x,y]=encoreProject(c.lon,c.lat),rad=3+Math.sqrt(r.wishes/max)*9,isTop=topKeys.has(`${r.city.toLowerCase()}|${r.country.toLowerCase()}`),label=`${encoreLabel('cities',r.city)}, ${encoreLabel('countries',r.country)}`;
+  return `<g class="encore-pin-group" data-city="${escapeHtml(r.city)}" data-country="${escapeHtml(r.country)}"><circle class="encore-pin${isTop?' top-wish':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" tabindex="0" role="button" aria-label="${escapeHtml(label)} · ${r.wishes}" data-label="${escapeHtml(label)}" data-wishes="${r.wishes}"><title>${escapeHtml(label)} · ${r.wishes}</title></circle>${isTop?`<text class="encore-pin-star" x="${x.toFixed(1)}" y="${(y-rad-7).toFixed(1)}">✦</text>`:''}</g>`;
+ }).join('');
+ bindEncorePinTooltips();
 }
+function showEncoreMapTooltip(pin,clientX,clientY){
+ const tip=document.getElementById('encoreMapTooltip'),wrap=document.querySelector('.encore-map-wrap'),svg=document.getElementById('encoreMap');if(!tip||!wrap||!svg)return;
+ const rect=svg.getBoundingClientRect(),box=wrap.getBoundingClientRect();
+ const x=Math.max(6,Math.min(box.width-150,clientX-box.left+10)),y=Math.max(6,Math.min(box.height-64,clientY-box.top-48));
+ tip.innerHTML=`<strong>${escapeHtml(pin.dataset.label||'')}</strong><span>${Number(pin.dataset.wishes||0).toLocaleString()} ${escapeHtml(encoreUiCopy().wish)}</span>`;
+ tip.style.left=`${x}px`;tip.style.top=`${y}px`;tip.classList.add('visible');
+}
+function hideEncoreMapTooltip(){document.getElementById('encoreMapTooltip')?.classList.remove('visible');}
+function bindEncorePinTooltips(){
+ const svg=document.getElementById('encoreMap');if(!svg||svg.dataset.tooltipReady)return;svg.dataset.tooltipReady='1';
+ svg.addEventListener('pointerover',e=>{const pin=e.target.closest?.('.encore-pin');if(pin&&e.pointerType!=='touch')showEncoreMapTooltip(pin,e.clientX,e.clientY);});
+ svg.addEventListener('pointermove',e=>{const pin=e.target.closest?.('.encore-pin');if(pin&&e.pointerType!=='touch')showEncoreMapTooltip(pin,e.clientX,e.clientY);});
+ svg.addEventListener('pointerout',e=>{if(e.target.closest?.('.encore-pin')&&!e.relatedTarget?.closest?.('.encore-pin'))hideEncoreMapTooltip();});
+ svg.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')return;const hit=document.elementFromPoint(e.clientX,e.clientY),pin=hit?.closest?.('.encore-pin');if(pin){const r=pin.getBoundingClientRect();showEncoreMapTooltip(pin,r.left+r.width/2,r.top+r.height/2);}});
+ svg.addEventListener('click',e=>{const pin=e.target.closest?.('.encore-pin');if(!pin)return;const r=pin.getBoundingClientRect();showEncoreMapTooltip(pin,r.left+r.width/2,r.top+r.height/2);});
+ svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.encore-pin')){e.preventDefault();const r=e.target.getBoundingClientRect();showEncoreMapTooltip(e.target,r.left+r.width/2,r.top+r.height/2);}});
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest?.('#encoreMap'))hideEncoreMapTooltip();});
+}
+function renderEncoreSongStats(){
+ const copy=encoreUiCopy(),top=encoreSongStats.slice(0,5),topEl=document.getElementById('encoreSongTopList'),allEl=document.getElementById('encoreSongAllList');
+ const songButton=(r,i)=>`<li><button class="encore-song-link" type="button" data-wish-song="${i}">${escapeHtml(r.song)}</button><span class="encore-song-count">${Number(r.wishes).toLocaleString()}</span></li>`;
+ topEl.innerHTML=top.length?top.map(songButton).join(''):`<li>${escapeHtml(copy.empty)}</li>`;
+ allEl.innerHTML=encoreSongStats.map((r,i)=>`<div class="encore-song-all-row"><span>${i+1}. ${escapeHtml(r.song)}</span><span class="encore-song-count">${Number(r.wishes).toLocaleString()}</span></div>`).join('');
+ document.getElementById('encoreSongViewAll').textContent=copy.all;document.getElementById('encoreSongBackTop').textContent=copy.back;
+ topEl.hidden=encoreSongShowAll;allEl.hidden=!encoreSongShowAll;document.getElementById('encoreSongViewAll').hidden=encoreSongShowAll;document.getElementById('encoreSongBackTop').hidden=!encoreSongShowAll;
+ document.getElementById('fanWishTitle').textContent=copy.fan;document.getElementById('fanWishSubtitle').textContent=copy.fanSub;document.getElementById('fanWishTotal').textContent=`${encoreSongStats.length} SONGS`;
+ renderFanWishSetlist();
+}
+function renderFanWishSetlist(){
+ const copy=encoreUiCopy(),grid=document.getElementById('fanWishGrid'),pagination=document.getElementById('fanWishPagination'),totalPages=Math.max(1,Math.ceil(encoreSongStats.length/10));
+ fanWishPage=Math.min(Math.max(1,fanWishPage),totalPages);
+ if(!encoreSongStats.length){grid.innerHTML=`<div class="encore-note">${escapeHtml(copy.empty)}</div>`;pagination.hidden=true;return;}
+ const start=(fanWishPage-1)*10,rows=encoreSongStats.slice(start,start+10);
+ grid.innerHTML=rows.map((r,i)=>`<div class="fan-wish-row${fanWishHighlight===r.song?' highlight':''}" data-fan-song="${escapeHtml(r.song)}"><span class="fan-wish-song">${String(start+i+1).padStart(2,'0')} · ${escapeHtml(r.song)}</span><span class="fan-wish-count">${Number(r.wishes).toLocaleString()}</span></div>`).join('');
+ pagination.hidden=totalPages<=1;document.getElementById('fanWishPage').textContent=`${copy.page} ${fanWishPage} / ${totalPages}`;document.getElementById('fanWishPrev').textContent=copy.prev;document.getElementById('fanWishNext').textContent=copy.next;document.getElementById('fanWishPrev').disabled=fanWishPage<=1;document.getElementById('fanWishNext').disabled=fanWishPage>=totalPages;
+ if(fanWishHighlight){const el=[...grid.querySelectorAll('[data-fan-song]')].find(x=>x.dataset.fanSong===fanWishHighlight);if(el){el.classList.add('highlight');setTimeout(()=>el.classList.remove('highlight'),2600);}}
+}
+function jumpToFanWishSong(song){
+ const idx=encoreSongStats.findIndex(r=>r.song===song);if(idx<0)return;fanWishPage=Math.floor(idx/10)+1;fanWishHighlight=song;renderFanWishSetlist();
+ document.getElementById('fanWishSetlist')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function initEncoreWishControls(){
+ const bind=(id,fn)=>document.getElementById(id)?.addEventListener('click',fn);
+ bind('encoreCityViewAll',()=>{encoreCityShowAll=true;renderEncoreStats();});bind('encoreCityBackTop',()=>{encoreCityShowAll=false;renderEncoreStats();});
+ bind('encoreSongViewAll',()=>{encoreSongShowAll=true;renderEncoreSongStats();});bind('encoreSongBackTop',()=>{encoreSongShowAll=false;renderEncoreSongStats();});
+ document.getElementById('encoreSongTopList')?.addEventListener('click',e=>{const b=e.target.closest('[data-wish-song]');if(b){const r=encoreSongStats[Number(b.dataset.wishSong)];if(r)jumpToFanWishSong(r.song);}});
+ bind('fanWishPrev',()=>{fanWishPage=Math.max(1,fanWishPage-1);renderFanWishSetlist();});bind('fanWishNext',()=>{fanWishPage=Math.min(Math.ceil(encoreSongStats.length/10),fanWishPage+1);renderFanWishSetlist();});
+}
+
 function encoreProject(lon,lat){
  const lambda=((lon-150+540)%360-180)*Math.PI/180,phi=lat*Math.PI/180,p2=phi*phi,p4=p2*p2,p6=p4*p2,p12=p6*p6;
  const x=lambda*(.8707-.131979*p2+p12*(-.013791+p2*(.003971*p2-.001529*p4)));
@@ -4611,10 +4593,10 @@ function initEncoreMapControls(){
  svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);svg.addEventListener('lostpointercapture',stop);
 }
 const ENCORE_STORY_COPY={
- zh:{button:'分享到 Instagram Story ↗',note:'產生 9:16 許願圖片，可儲存或使用手機分享。',top:'全球安可場許願榜',myWish:'我的安可場許願',cityLabel:'我的許願城市',personalHint:'送出許願後，這裡就會顯示你選擇的城市。',total:'全球許願總數',ranking:'全球許願城市 TOP 5',footer:'許願的歌',sub:'V.I.Ps AROUND THE WORLD ARE WAITING.',share:'儲存及分享 ↗',unsupported:'此裝置不支援直接分享，圖片已準備儲存，請從裝置的下載項目上傳至 Instagram Story。',empty:'目前尚無許願統計資料。'},
- en:{button:'SHARE TO INSTAGRAM STORY ↗',note:'Create a 9:16 wish image to save or share from your phone.',top:'GLOBAL ENCORE WISH',myWish:'MY ENCORE WISH',cityLabel:'MY WISH CITIES',personalHint:'YOUR CITIES WILL APPEAR HERE AFTER YOU SUBMIT A WISH.',total:'TOTAL GLOBAL WISHES',ranking:'TOP 5 WISH CITIES',footer:'MY ENCORE SONG WISH',sub:'V.I.Ps AROUND THE WORLD ARE WAITING.',share:'SAVE & SHARE ↗',unsupported:'Direct sharing is unavailable on this device. The image has been prepared for saving; upload it to Instagram Story from your downloads.',empty:'No wish statistics are available yet.'},
- ko:{button:'인스타그램 스토리에 공유 ↗',note:'저장하거나 휴대폰에서 공유할 수 있는 9:16 포스터를 만듭니다.',top:'글로벌 앙코르 희망',myWish:'나의 앙코르 희망',cityLabel:'내가 희망하는 도시',personalHint:'희망을 제출하면 선택한 도시가 여기에 표시됩니다.',total:'전 세계 희망 수',ranking:'앙코르 희망 도시 TOP 5',footer:'듣고 싶은 노래',sub:'전 세계 V.I.P가 기다리고 있어요.',share:'저장 및 공유 ↗',unsupported:'이 기기에서는 바로 공유할 수 없습니다. 이미지를 저장한 후 인스타그램 스토리에 올려 주세요.',empty:'아직 희망 통계가 없습니다.'},
- ja:{button:'Instagramストーリーズでシェア ↗',note:'保存・共有できる9:16のウィッシュポスターを作成します。',top:'世界アンコール希望ランキング',myWish:'私のアンコール希望',cityLabel:'私が希望する都市',personalHint:'希望を送信すると、選んだ都市がここに表示されます。',total:'世界の希望総数',ranking:'希望都市 TOP 5',footer:'聴きたい曲',sub:'世界中のV.I.Pが待っています。',share:'保存してシェア ↗',unsupported:'この端末では直接共有できません。画像を保存してInstagramストーリーズに投稿してください。',empty:'現在、希望の統計データはありません。'}
+ zh:{button:'分享到 Instagram Story ↗',note:'產生 9:16 許願海報，可儲存或使用手機分享。',top:'全球安可場許願榜',myWish:'我的安可場許願',cityLabel:'我的許願城市',personalHint:'送出許願後，這裡就會顯示你選擇的城市。',total:'全球許願總數',ranking:'全球許願城市 TOP 5',footer:'LET’S MEET AGAIN.',sub:'V.I.Ps AROUND THE WORLD ARE WAITING.',share:'分享圖片 ↗',download:'下載 PNG ↓',unsupported:'此裝置無法直接分享圖片，請先下載 PNG 再上傳 Instagram Story。',empty:'目前尚無許願統計資料。'},
+ en:{button:'SHARE TO INSTAGRAM STORY ↗',note:'Create a 9:16 wish poster to save or share from your phone.',top:'GLOBAL ENCORE WISH',myWish:'MY ENCORE WISH',cityLabel:'MY WISH CITIES',personalHint:'YOUR CITIES WILL APPEAR HERE AFTER YOU SUBMIT A WISH.',total:'TOTAL GLOBAL WISHES',ranking:'TOP 5 WISH CITIES',footer:'LET’S MEET AGAIN.',sub:'V.I.Ps AROUND THE WORLD ARE WAITING.',share:'SHARE IMAGE ↗',download:'DOWNLOAD PNG ↓',unsupported:'Direct image sharing is unavailable on this device. Download the PNG and upload it to Instagram Story.',empty:'No wish statistics are available yet.'},
+ ko:{button:'인스타그램 스토리에 공유 ↗',note:'저장하거나 휴대폰에서 공유할 수 있는 9:16 포스터를 만듭니다.',top:'글로벌 앙코르 희망',myWish:'나의 앙코르 희망',cityLabel:'내가 희망하는 도시',personalHint:'희망을 제출하면 선택한 도시가 여기에 표시됩니다.',total:'전 세계 희망 수',ranking:'앙코르 희망 도시 TOP 5',footer:'다시 만나요.',sub:'전 세계 V.I.P가 기다리고 있어요.',share:'이미지 공유 ↗',download:'PNG 다운로드 ↓',unsupported:'이 기기에서는 바로 공유할 수 없습니다. PNG를 다운로드해 인스타그램 스토리에 올려 주세요.',empty:'아직 희망 통계가 없습니다.'},
+ ja:{button:'Instagramストーリーズでシェア ↗',note:'保存・共有できる9:16のウィッシュポスターを作成します。',top:'世界アンコール希望ランキング',myWish:'私のアンコール希望',cityLabel:'私が希望する都市',personalHint:'希望を送信すると、選んだ都市がここに表示されます。',total:'世界の希望総数',ranking:'希望都市 TOP 5',footer:'また会いましょう。',sub:'世界中のV.I.Pが待っています。',share:'画像をシェア ↗',download:'PNGをダウンロード ↓',unsupported:'この端末では直接共有できません。PNGを保存してInstagramストーリーズに投稿してください。',empty:'現在、希望の統計データはありません。'}
 };
 let encoreStoryBlob=null,encoreStoryUrl=null;
 function encoreStoryText(){return ENCORE_STORY_COPY[currentLang]||ENCORE_STORY_COPY.en;}
@@ -4632,54 +4614,54 @@ async function createEncoreStoryPoster(){
  const logo=await loadStoryImage(IMG.lockupWhite);const logoW=Math.min(690,logo.width),logoH=logo.height*logoW/logo.width;ctx.drawImage(logo,(1080-logoW)/2,140,logoW,logoH);
  // Personal-wish label sits above the visitor's submitted cities.
  ctx.fillStyle='#c9bfae';ctx.font='500 25px Arial,sans-serif';ctx.textAlign='center';ctx.fillText(copy.myWish.toUpperCase(),540,325);
- let myCities=[];let personalWishDate='';try{myCities=JSON.parse(localStorage.getItem('xxcosmos_last_encore_wish')||'[]');personalWishDate=String(localStorage.getItem('xxcosmos_last_encore_date')||'');}catch(e){}
- if(personalWishDate!==encoreLocalDate())myCities=[];
+ let myCities=[];try{myCities=JSON.parse(localStorage.getItem('xxcosmos_last_encore_wish')||'[]');}catch(e){}
  myCities=Array.isArray(myCities)?myCities.map(v=>String(v||'').trim()).filter(Boolean):[];
  if(myCities.length){
-   // Put each selected city on its own centered line in the Story image.
-   const cityLines=myCities.map(v=>v.toUpperCase());const maxWidth=900;let fontSize=56;
-   while(fontSize>30){ctx.font=`600 ${fontSize}px Arial,sans-serif`;if(cityLines.every(city=>ctx.measureText(city).width<=maxWidth))break;fontSize-=2;}
+   const cityWords=myCities.map(v=>v.toUpperCase());let fontSize=62,lines=[];const maxWidth=900;
+   while(fontSize>=30){ctx.font=`600 ${fontSize}px Arial,sans-serif`;lines=[];let line='';
+     cityWords.forEach(city=>{const candidate=line?line+', '+city:city;if(ctx.measureText(candidate).width<=maxWidth){line=candidate;}else{if(line)lines.push(line);line=city;}});if(line)lines.push(line);
+     if(lines.length<=2&&lines.every(v=>ctx.measureText(v).width<=maxWidth))break;fontSize-=2;
+   }
    ctx.fillStyle='#f3eadc';ctx.font=`600 ${fontSize}px Arial,sans-serif`;ctx.textAlign='center';
-   const lineHeight=fontSize*1.14;const cityCenterY=465;const firstY=cityCenterY-((cityLines.length-1)*lineHeight/2);
-   cityLines.forEach((city,i)=>ctx.fillText(city,540,firstY+i*lineHeight,maxWidth));
- }else{ctx.fillStyle='#d8d0c4';ctx.font='500 24px Arial,sans-serif';ctx.textAlign='center';ctx.fillText(copy.personalHint.toUpperCase(),540,455,900);}
- // Use the complete, unzoomed SVG map so the image is independent of the visitor's map view.
+   const lineHeight=fontSize*1.18,firstY=425-((lines.length-1)*lineHeight/2);lines.slice(0,2).forEach((line,i)=>ctx.fillText(line,540,firstY+i*lineHeight,maxWidth));
+ }else{ctx.fillStyle='#d8d0c4';ctx.font='500 24px Arial,sans-serif';ctx.textAlign='center';ctx.fillText(copy.personalHint.toUpperCase(),540,425,900);}
+ // Use the complete, unzoomed SVG map so the poster is independent of the visitor's map view.
  const svg=document.getElementById('encoreMap').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width','900');svg.setAttribute('height','403');svg.setAttribute('viewBox','0 0 900 403');
  const vp=svg.querySelector('#encoreMapViewport');if(vp)vp.removeAttribute('transform');
  const land=svg.querySelector('#encoreLand');if(land){land.setAttribute('fill','#33323a');land.setAttribute('stroke','#5b5961');}
  svg.querySelectorAll('.encore-pin').forEach(pin=>{pin.setAttribute('fill','#e8ddca');pin.setAttribute('stroke','#101014');});
  const svgText=new XMLSerializer().serializeToString(svg),svgUrl=URL.createObjectURL(new Blob([svgText],{type:'image/svg+xml;charset=utf-8'}));
- try{const mapImg=await loadStoryImage(svgUrl);ctx.drawImage(mapImg,100,565,880,340);}finally{URL.revokeObjectURL(svgUrl);}
- ctx.fillStyle='#dfc9a9';ctx.font='500 25px Arial,sans-serif';ctx.textAlign='center';ctx.fillText(`${total.toLocaleString()} ${copy.total.toUpperCase()}`,540,950);
- ctx.strokeStyle='#514e55';ctx.beginPath();ctx.moveTo(130,990);ctx.lineTo(950,990);ctx.stroke();
- ctx.fillStyle='#c9bfae';ctx.textAlign='left';ctx.font='500 23px Arial,sans-serif';ctx.fillText(copy.ranking.toUpperCase(),130,1045);
- sorted.slice(0,5).forEach((r,i)=>{const y=1150+i*105;ctx.fillStyle=i===0?'#e3d1b7':'#c9c4bc';ctx.font='600 27px Arial,sans-serif';ctx.fillText(String(i+1).padStart(2,'0'),135,y);ctx.fillStyle='#f3eee6';ctx.font='600 30px Arial, \"Noto Sans CJK TC\", \"Microsoft JhengHei\", sans-serif';ctx.fillText(r.city.toUpperCase(),220,y,570);ctx.textAlign='right';ctx.fillStyle='#d9cbb7';ctx.font='500 27px Arial,sans-serif';ctx.fillText(r.wishes.toLocaleString(),940,y);ctx.textAlign='left';ctx.strokeStyle='#34333a';ctx.beginPath();ctx.moveTo(130,y+32);ctx.lineTo(950,y+32);ctx.stroke();});
- let mySongs=[];try{mySongs=JSON.parse(localStorage.getItem('xxcosmos_last_encore_songs')||'[]');}catch(e){}
- if(personalWishDate!==encoreLocalDate())mySongs=[];
- if(personalWishDate===encoreLocalDate()&&(!Array.isArray(mySongs)||!mySongs.length)){let legacySong='';try{legacySong=String(localStorage.getItem('xxcosmos_last_encore_song')||'').trim();}catch(e){}if(legacySong)mySongs=[legacySong];}
- mySongs=[...new Map(mySongs.map(v=>[String(v||'').trim().toLocaleUpperCase(),String(v||'').trim()])).values()].filter(Boolean);
- if(mySongs.length){
-   ctx.textAlign='center';ctx.fillStyle='#f3eee6';ctx.font='600 38px Arial,sans-serif';ctx.fillText(copy.footer.toUpperCase(),540,1670);
-   const maxWidth=850;const totalLetters=mySongs.join('').replace(/[^A-Za-z]/g,'').length;let fontSize=totalLetters<16?36:29;let songRows=[];
-   const buildSongRows=()=>{ctx.font=`600 ${fontSize}px Arial,sans-serif`;const rows=[];let row=[],used=0;for(const raw of mySongs){const song=String(raw).toUpperCase();const w=ctx.measureText(song).width;const gap=row.length?30:0;if(row.length&&used+gap+w>maxWidth){rows.push(row);row=[];used=0;}row.push({song,width:w});used+=(row.length>1?30:0)+w;}if(row.length)rows.push(row);return rows;};
-   songRows=buildSongRows();while(songRows.length>2&&fontSize>20){fontSize-=2;songRows=buildSongRows();}
-   ctx.fillStyle='#dfc9a9';ctx.font=`600 ${fontSize}px Arial,sans-serif`;const lineHeight=fontSize*1.5;const totalHeight=songRows.length*lineHeight;let y=1720+(Math.max(0,2-songRows.length)*lineHeight/2);
-   songRows.forEach(row=>{const rowWidth=row.reduce((n,item)=>n+item.width,0)+Math.max(0,row.length-1)*30;let x=(1080-rowWidth)/2;row.forEach(item=>{ctx.textAlign='left';ctx.fillText(item.song,x,y,maxWidth);x+=item.width+30;});y+=lineHeight;});
- }
- ctx.textAlign='center';ctx.fillStyle='#aaa39a';ctx.font='20px Arial,sans-serif';ctx.fillText(copy.sub.toUpperCase(),540,1808);
- ctx.textAlign='center';ctx.fillStyle='#77727a';ctx.font='16px Arial,sans-serif';ctx.fillText('XX : COSMOS  ·  GLOBAL ENCORE WISH PROJECT',540,1845);
+ try{const mapImg=await loadStoryImage(svgUrl);ctx.drawImage(mapImg,100,520,880,394);}finally{URL.revokeObjectURL(svgUrl);}
+ ctx.fillStyle='#dfc9a9';ctx.font='500 25px Arial,sans-serif';ctx.textAlign='center';ctx.fillText(`${total.toLocaleString()} ${copy.total.toUpperCase()}`,540,980);
+ ctx.strokeStyle='#514e55';ctx.beginPath();ctx.moveTo(130,1030);ctx.lineTo(950,1030);ctx.stroke();
+ ctx.fillStyle='#c9bfae';ctx.textAlign='left';ctx.font='500 23px Arial,sans-serif';ctx.fillText(copy.ranking.toUpperCase(),130,1085);
+ sorted.slice(0,5).forEach((r,i)=>{const y=1150+i*105;ctx.fillStyle=i===0?'#e3d1b7':'#c9c4bc';ctx.font='600 27px Arial,sans-serif';ctx.fillText(String(i+1).padStart(2,'0'),135,y);ctx.fillStyle='#f3eee6';ctx.font='600 30px Arial,sans-serif';ctx.fillText(r.city.toUpperCase(),220,y,{maxWidth:570});ctx.textAlign='right';ctx.fillStyle='#d9cbb7';ctx.font='500 27px Arial,sans-serif';ctx.fillText(r.wishes.toLocaleString(),940,y);ctx.textAlign='left';ctx.strokeStyle='#34333a';ctx.beginPath();ctx.moveTo(130,y+32);ctx.lineTo(950,y+32);ctx.stroke();});
+ ctx.textAlign='center';ctx.fillStyle='#f3eee6';ctx.font='600 46px Arial,sans-serif';ctx.fillText(copy.footer.toUpperCase(),540,1770);
+ ctx.fillStyle='#aaa39a';ctx.font='20px Arial,sans-serif';ctx.fillText(copy.sub.toUpperCase(),540,1815);
+ ctx.fillStyle='#77727a';ctx.font='16px Arial,sans-serif';ctx.fillText('XX : COSMOS  ·  GLOBAL ENCORE WISH PROJECT',540,1850);
  return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG export failed')),'image/png'));
 }
 function initEncoreStoryShare(){
  const generate=document.getElementById('encoreStoryGenerate');if(!generate||generate.dataset.ready)return;generate.dataset.ready='1';
- const preview=document.getElementById('encoreStoryPreview'),img=document.getElementById('encoreStoryImage'),share=document.getElementById('encoreStoryShare'),note=document.getElementById('encoreStoryNote');
- const refresh=()=>{const c=encoreStoryText();generate.textContent=c.button;note.textContent=c.note;share.textContent=c.share;};window.refreshEncoreStoryLabels=refresh;refresh();
+ const preview=document.getElementById('encoreStoryPreview'),img=document.getElementById('encoreStoryImage'),share=document.getElementById('encoreStoryShare'),download=document.getElementById('encoreStoryDownload'),note=document.getElementById('encoreStoryNote');
+ const refresh=()=>{const c=encoreStoryText();generate.textContent=c.button;note.textContent=c.note;share.textContent=c.share;download.textContent=c.download;};window.refreshEncoreStoryLabels=refresh;refresh();
  generate.addEventListener('click',async()=>{generate.disabled=true;try{encoreStoryBlob=await createEncoreStoryPoster();if(encoreStoryUrl)URL.revokeObjectURL(encoreStoryUrl);encoreStoryUrl=URL.createObjectURL(encoreStoryBlob);img.src=encoreStoryUrl;preview.hidden=false;preview.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){alert(e.message||encoreStoryText().empty);}finally{generate.disabled=false;}});
+ download.addEventListener('click',()=>{if(!encoreStoryBlob)return;const a=document.createElement('a');a.href=encoreStoryUrl;a.download='BIGBANG-XX-COSMOS-Global-Encore-Wish.png';a.click();});
  share.addEventListener('click',async()=>{if(!encoreStoryBlob)return;const file=new File([encoreStoryBlob],'BIGBANG-XX-COSMOS-Global-Encore-Wish.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){try{await navigator.share({files:[file],title:'BIGBANG XX : COSMOS — Global Encore Wish'});}catch(e){if(e.name!=='AbortError')alert(encoreStoryText().unsupported);}}else{const a=document.createElement('a');a.href=encoreStoryUrl;a.download=file.name;a.click();alert(encoreStoryText().unsupported);}});
 }
 
+function loadEncoreSongStats(){
+ const status=document.getElementById('encoreSongStatus');
+ if(!ENCORE_SUBMIT_URL||ENCORE_SUBMIT_URL.includes('PASTE_APPS_SCRIPT')){status.textContent=encoreUiCopy().loading;return;}
+ const params=new URLSearchParams({action:'songStats',callback:'__encoreSongStatsCallback_'+Date.now()+'_'+Math.random().toString(36).slice(2),ts:String(Date.now())});
+ const callback=params.get('callback'),script=document.createElement('script');let finished=false,timer;
+ const cleanup=()=>{if(finished)return;finished=true;delete window[callback];script.remove();clearTimeout(timer);};
+ window[callback]=result=>{cleanup();if(result&&result.ok&&Array.isArray(result.rows)){encoreSongStats=result.rows.map(r=>({song:String(r.song||'').trim(),wishes:Number(r.wishes)||0})).filter(r=>r.song&&r.wishes>0);encoreSongStats.sort((a,b)=>b.wishes-a.wishes||a.song.localeCompare(b.song));status.textContent='';renderEncoreSongStats();}else{status.textContent=String(result?.message||'Song wish statistics are unavailable.');renderEncoreSongStats();}};
+ script.onerror=()=>{cleanup();status.textContent='Song wish statistics are temporarily unavailable.';renderEncoreSongStats();};script.src=ENCORE_SUBMIT_URL+'?'+params.toString();document.head.appendChild(script);
+ timer=setTimeout(()=>{if(!finished){cleanup();status.textContent='Song wish statistics request timed out.';renderEncoreSongStats();}},15000);
+}
 function loadEncoreStats(){
- initEncoreMapControls();
+ initEncoreMapControls();initEncoreWishControls();
  const status=document.getElementById('encoreDataStatus');
  if(!ENCORE_SUBMIT_URL||ENCORE_SUBMIT_URL.includes('PASTE_APPS_SCRIPT')){status.textContent=wishText('encoreError');return;}
  const callback='__encoreStatsCallback_'+Date.now()+'_'+Math.random().toString(36).slice(2);
@@ -4688,12 +4670,12 @@ function loadEncoreStats(){
  const cleanup=()=>{if(finished)return;finished=true;delete window[callback];script.remove();clearTimeout(timer);};
  window[callback]=(result)=>{cleanup();if(result&&result.ok&&Array.isArray(result.rows)){
    encoreStats=result.rows.map(r=>({region:String(r.region||'').trim(),country:String(r.country||'').trim(),city:String(r.city||'').trim(),wishes:Number(r.wishes)||0})).filter(r=>r.city&&r.wishes>0);
-   encoreSongStats=Array.isArray(result.songRows)?result.songRows.map(r=>({song:String(r.song||'').trim(),wishes:Number(r.wishes)||0})).filter(r=>r.song&&r.wishes>0):[];
    status.textContent='';renderEncoreStats();
   }else{console.warn('Encore wish stats response was invalid:',result);status.textContent=wishText('encoreError');renderEncoreStats();}};
  script.onerror=()=>{cleanup();console.warn('Encore wish stats JSONP request failed.');status.textContent=wishText('encoreError');renderEncoreStats();};
  script.src=ENCORE_SUBMIT_URL+'?'+params.toString();document.head.appendChild(script);
  const timer=setTimeout(()=>{if(!finished){cleanup();console.warn('Encore wish stats request timed out.');status.textContent=wishText('encoreError');renderEncoreStats();}},15000);
+ loadEncoreSongStats();
 }
 function encoreJsonp(params, prefix, done){
  const callback=prefix+Date.now()+'_'+Math.random().toString(36).slice(2);params.set('callback',callback);
@@ -4706,79 +4688,55 @@ function encoreJsonp(params, prefix, done){
 }
 function loadEncoreQuota(onDone){
  if(!ENCORE_SUBMIT_URL||ENCORE_SUBMIT_URL.includes('PASTE_APPS_SCRIPT')){if(onDone)onDone(false);return;}
- encoreQuotaRefreshPending=true;
  const params=new URLSearchParams({action:'quota',deviceId:encoreDeviceId(),timezone:encoreTimezone(),ts:String(Date.now())});
  encoreJsonp(params,'__encoreQuotaCallback_',result=>{
-   encoreQuotaRefreshPending=false;
-   if(result&&result.ok){
-     const cities=Array.isArray(result.cities)?result.cities:[];
-     const uniqueCities=[...new Map(cities.map(city=>[String(city).trim().toLocaleLowerCase(),String(city).trim()])).values()].filter(Boolean);
-     encoreQuota={cities:uniqueCities,remaining:Math.max(0,3-uniqueCities.length),localDate:result.localDate||encoreLocalDate()};
-     encorePersonalSongs=Array.isArray(result.songs)?[...new Map(result.songs.map(v=>[String(v||'').trim().toLocaleUpperCase(),String(v||'').trim()])).values()].filter(Boolean):[];
-     refreshEncorePersonalCities();renderEncoreRows();updateEncoreMidnightCountdown();if(onDone)onDone(true);
-   }
+   if(result&&result.ok){encoreQuota={cities:Array.isArray(result.cities)?result.cities:[],remaining:Math.max(0,3-(result.count||0)),localDate:result.localDate||''};refreshEncorePersonalCities();renderEncoreRows();if(onDone)onDone(true);}
    else{const status=document.getElementById('encoreSubmitStatus');if(status)status.textContent=(result&&result.message)||wishText('encoreError');if(onDone)onDone(false);}
  });
 }
 function submitEncoreWish(){
- const selected=encoreRows[0]||{};
- const song=String(document.getElementById('encoreSongSelect')?.value||'').trim();
- const city=String(selected.city||'').trim();
- if(!selected.region||!selected.country||!city){showToast(wishText('encoreCityRequired'));return;}
- if(!song){showToast(wishText('encoreSongRequired'));return;}
- if(encoreQuota.remaining<=0){showToast(wishText('encoreCityLimit'));return;}
- if(encoreQuota.cities.some(v=>String(v).toLocaleLowerCase()===city.toLocaleLowerCase())){showToast(wishText('encoreDuplicateCity'));loadEncoreQuota();return;}
- const validation=validateEncoreCustomCity(selected.region,selected.country,city);
- if(!validation.ok){const feedback=document.querySelector('[data-wish-city-feedback="0"]');if(feedback)feedback.textContent=wishText('encoreCityInvalid');showToast(wishText('encoreCityInvalid'));return;}
- if(!ENCORE_SUBMIT_URL||ENCORE_SUBMIT_URL.includes('PASTE_APPS_SCRIPT')){showToast(wishText('encoreError'));return;}
- const btn=document.getElementById('encoreWishSubmitBtn');
- const status=document.getElementById('encoreSubmitStatus');
- btn.disabled=true;status.textContent=wishText('encoreSubmitting');status.classList.remove('encore-success');
- const params=new URLSearchParams({action:'submit',wishType:'combined',deviceId:encoreDeviceId(),timezone:encoreTimezone(),song,region1:selected.region,country1:selected.country,city1:validation.city});
+ const selected=encoreRows.filter(r=>r.region&&r.country&&r.city);
+ if(!selected.length||selected.length!==encoreRows.length){showToast(currentLang==='zh'?'請完成每個城市的選擇。':'Please complete each city selection.');return;}
+ const allKeys=[...encoreQuota.cities,...selected.map(r=>r.city)].map(v=>String(v).toLowerCase());
+ if(new Set(allKeys).size!==allKeys.length){showToast(currentLang==='zh'?'這個城市今天已經許願過囉！':'You have already wished for this city today.');return;}
+ if(selected.length>encoreQuota.remaining){showToast(currentLang==='zh'?`今天只剩 ${encoreQuota.remaining} 個名額。`:`Only ${encoreQuota.remaining} wish slots remain today.`);return;}
+ if(!ENCORE_SUBMIT_URL||ENCORE_SUBMIT_URL.includes('PASTE_APPS_SCRIPT')){showToast(currentLang==='zh'?'提交功能尚未完成設定，請稍後再試。':'Submission is not configured yet.');return;}
+ const btn=document.getElementById('encoreSubmitBtn'),status=document.getElementById('encoreSubmitStatus');btn.disabled=true;
+ status.textContent=currentLang==='zh'?'正在送出許願…':'Submitting your wish…';
+ const params=new URLSearchParams({deviceId:encoreDeviceId(),timezone:encoreTimezone()});
+ selected.forEach((r,i)=>{const n=i+1;params.set('region'+n,r.region);params.set('country'+n,r.country);params.set('city'+n,r.city);});
  encoreJsonp(params,'__encoreWishCallback_',result=>{
-  btn.disabled=false;
-  if(result&&result.ok){
-   const addedCity=String(result.addedCity||validation.city);
-   const returnedCities=Array.isArray(result.cities)?result.cities:encoreQuota.cities.concat([addedCity]);
-   const uniqueCities=[...new Map(returnedCities.map(v=>[String(v).trim().toLocaleLowerCase(),String(v).trim()])).values()].filter(Boolean);
-   encoreQuota={cities:uniqueCities,remaining:Math.max(0,3-uniqueCities.length),localDate:result.localDate||encoreQuota.localDate||encoreLocalDate()};
-   const currentSongs=Array.isArray(result.songs)?result.songs:encorePersonalSongs.concat([song]);
-   encorePersonalSongs=[...new Map(currentSongs.map(v=>[String(v||'').trim().toLocaleUpperCase(),String(v||'').trim()])).values()].filter(Boolean);
-   refreshEncorePersonalCities();
-   encoreLastSuccess={added:[addedCity],remaining:encoreQuota.remaining};
-   try{localStorage.setItem('xxcosmos_last_encore_song',song);}catch(e){}
-   encoreRows=[{region:'',country:'',city:''}];renderEncoreRows();
-   encoreSelectedSong='';const songSelect=document.getElementById('encoreSongSelect');if(songSelect)songSelect.value='';renderEncoreSongOptions();
-   loadEncoreQuota();updateEncoreMidnightCountdown();
-   status.textContent=wishText('encoreCitySuccess',{city:encoreLabel('cities',addedCity)})+' · '+encoreSongDisplay(song);
-   encoreSubmitted=true;status.classList.add('encore-success');
-   const actions=document.getElementById('encoreSuccessActions');if(actions)actions.hidden=false;
-   showToast(wishText('encoreWishSuccess'));
-   setTimeout(loadEncoreStats,700);
-  }else{
-   status.textContent=(result&&result.message)||wishText('encoreError');
-   if(result&&(result.code==='DAILY_LIMIT'||result.code==='DUPLICATE_CITY'))loadEncoreQuota();
-  }
-  renderEncoreQuota();
+   btn.disabled=false;
+   if(result&&result.ok){
+     encoreQuota={cities:Array.isArray(result.cities)?result.cities:encoreQuota.cities.concat(selected.map(r=>r.city)),remaining:Math.max(0,3-(result.count||0)),localDate:result.localDate||encoreQuota.localDate};
+     refreshEncorePersonalCities();encoreLastSuccess={added:selected.map(r=>r.city),remaining:encoreQuota.remaining};encoreSubmitted=true;
+     status.textContent=encoreSuccessText(encoreLastSuccess.added,encoreLastSuccess.remaining);status.classList.add('encore-success');
+     encoreRows=[{region:'',country:'',city:''}];renderEncoreRows();
+     const actions=document.getElementById('encoreSuccessActions');if(actions)actions.hidden=false;
+     showToast(currentLang==='zh'?'許願成功！💛':'Wish submitted! 💛');setTimeout(loadEncoreStats,1000);
+   }else{
+     status.textContent=(result&&result.message)||wishText('encoreError');
+     if(result&&(result.code==='DAILY_LIMIT'||result.code==='DUPLICATE_CITY')){loadEncoreQuota();}
+   }
  });
 }
 function initEncoreWish(){
- renderEncoreRows();renderEncoreSongOptions();loadEncoreQuota();loadEncoreStats();startEncoreMidnightCountdown();
- document.getElementById('encoreSongSelect')?.addEventListener('change',e=>{encoreSelectedSong=e.target.value;renderEncoreQuota();});
+ renderEncoreRows();loadEncoreQuota();loadEncoreStats();
  document.getElementById('encoreRows').addEventListener('change',e=>{
   const region=e.target.dataset.wishRegion,country=e.target.dataset.wishCountry,city=e.target.dataset.wishCity;
-  if(region!==undefined){const r=encoreRows[0];r.region=e.target.value;r.country='';r.city='';}
-  if(country!==undefined){const r=encoreRows[0];r.country=e.target.value;r.city='';}
-  if(city!==undefined){encoreRows[0].city=e.target.value;}
+  if(region!==undefined){const r=encoreRows[Number(region)];r.region=e.target.value;r.country='';r.city='';}
+  if(country!==undefined){const r=encoreRows[Number(country)];r.country=e.target.value;r.city='';}
+  if(city!==undefined)encoreRows[Number(city)].city=e.target.value;
   renderEncoreRows();
  });
- document.getElementById('encoreWishSubmitBtn').addEventListener('click',()=>submitEncoreWish());
- document.getElementById('encoreHistoryBtn').addEventListener('click',()=>{const list=document.getElementById('encoreHistoryList'),btn=document.getElementById('encoreHistoryBtn');list.hidden=!list.hidden;btn.setAttribute('aria-expanded',String(!list.hidden));});
+ document.getElementById('encoreRows').addEventListener('click',e=>{const b=e.target.closest('[data-wish-remove]');if(b){encoreRows.splice(Number(b.dataset.wishRemove),1);renderEncoreRows();}});
+ document.getElementById('encoreAddBtn').addEventListener('click',()=>{if(encoreRows.length<encoreQuota.remaining){encoreRows.push({region:'',country:'',city:''});renderEncoreRows();}});
+ document.getElementById('encoreSubmitBtn').addEventListener('click',submitEncoreWish);
+ document.getElementById('encoreAnotherWishBtn').addEventListener('click',()=>{encoreSubmitted=false;encoreRows=[{region:'',country:'',city:''}];const status=document.getElementById('encoreSubmitStatus');status.textContent='';status.classList.remove('encore-success');renderEncoreRows();});
  document.getElementById('encoreSuccessShareBtn').addEventListener('click',()=>document.getElementById('encoreStoryGenerate').click());
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadEncoreQuota();});
  window.addEventListener('focus',()=>loadEncoreQuota());
 }
-
 
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -5348,9 +5306,5 @@ void main(){
   })();
 })();
 </script>
-<style>
-.encore-song-wish-list{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;min-width:0}.encore-song-wish-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:12px;min-width:0}.encore-song-wish-rank{flex:0 0 auto;color:var(--muted);font:10px var(--mono);margin-right:3px}.encore-song-wish-name{flex:1;min-width:0;overflow-wrap:anywhere;font-family:Arial,"Noto Sans CJK TC","Microsoft JhengHei",sans-serif}.encore-song-wish-count{flex:0 0 auto;color:var(--muted);font:11px var(--mono)}@media(max-width:600px){.encore-song-wish-list{grid-template-columns:1fr}.encore-song-wish-item{gap:8px}}
-</style>
 </body>
 </html>
-
