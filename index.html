@@ -1323,7 +1323,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
             <div class="kicker" data-i18n="wishSongsKicker">09 / SONG WISHES</div>
             <h2 data-i18n="wishSongsTitle">歌迷許願歌曲</h2>
           </div>
-          <div class="wish-song-tools"><div class="wish-song-count" id="wishSongCount"></div><button class="btn primary" type="button" id="wishPlayAllBtn">▶ 依序試聽</button></div>
+          <div class="wish-song-tools"><div class="wish-song-count" id="wishSongCount"></div><button class="btn primary" type="button" id="wishPlayAllBtn" data-i18n="wishPlayAll">▶ 依序試聽</button></div>
         </div>
         <div class="wish-song-grid" id="wishSongGrid" aria-live="polite"></div>
       </div>
@@ -1378,7 +1378,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
 <div class="tabbar-more-menu" id="tabbarMoreMenu" hidden>
   <a href="#ticket" data-more-link="ticket">票券</a>
   <a href="#vip-identity" data-more-link="vip-identity">V.I.P 身份測驗</a>
-  <a href="#setlist" data-more-link="setlist">世巡歌單</a>
+  <a href="#setlist" data-more-link="setlist" data-i18n="navSetlistShort">世巡歌單</a>
   <a href="#wishSongSection" data-more-link="song-wish" data-i18n="navWishSongs">許願歌單</a>
 </div>
 
@@ -1394,7 +1394,7 @@ const IMG = {"lockupWhite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABwgAA
 const i18n = {
   zh: {
     navCountdown: "演唱會倒數", navEncore: "安可場許願", navIdentity: "身份測驗", tabEncore: "許願", tabPassport: "護照", tabTicket: "票券", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "希望下一站在哪裡？", encoreIntro: "選擇你希望 BIGBANG 加開演出的城市，可許願最多 3 個城市。", encoreGroup: "你的許願城市", encoreAdd: "＋ 新增城市", encoreRemove: "移除", encoreSubmit: "送出許願 ↗", encoreCitySubmit: "送出許願 ↗", encoreSongSubmit: "送出歌曲許願 ↗", encoreCityOther: "其他城市", encoreCityCustomPlaceholder: "選擇其他城市", encoreCityRequired: "請選擇想許願的城市。", encoreCityInvalid: "無法確認這個城市，請檢查拼字或選擇其他城市。", encoreCityLimit: "今天的城市許願名額已用完。", encoreDuplicateCity: "這個城市今天已經許願過囉！", encoreSongRequired: "請先選擇想許願的歌曲。", encoreSubmitting: "正在送出…", encoreCitySuccess: "城市許願成功！💛 {city}", encoreSongSuccess: "歌曲許願成功！💛 {song}", encoreWishSuccess: "許願成功！💛",  encoreFormNote: "每筆許願需同時選擇一個城市和一首歌曲；每天最多許願 3 個不同城市。", encoreMapTitle: "全球安可場許願地圖", encoreMapLegend: "許願城市", encoreMapHint: "星星代表許願 TOP 5 城市；圓點代表其他城市", encoreTopTitle: "許願城市 TOP 5", encoreSongLabel: "歌曲許願", encoreSongOne: "選一首", encoreSongPrompt: "想聽到哪一首歌？", encoreSongPlaceholder: "選擇一首 BIGBANG 歌曲", encoreSongNote: "每筆城市許願選一首歌；不同城市可以許願同一首歌。", encoreSongTopTitle: '許願歌曲 TOP 5', encoreViewAll: '查看全部', encoreBackTop: '返回 TOP 5', encoreLoading: "載入統計資料中…", encoreEmpty: "目前還沒有許願紀錄。", encoreError: "目前無法載入統計資料，請稍後再試。", encoreRegion: "選擇洲別", encoreCountry: "選擇國家／地區", encoreCity: "選擇城市", encoreFormGroup: "第 {n} 個城市", tabCountdown: "倒數", countdownHeading: "我的演唱會倒數", countdownDaysBefore: "距離演唱會還有", countdownDaysAfter: "天", secCountdownKicker: "01 / 演唱會倒數", secCountdownTitle: "倒數 BIGBANG 的重逢時刻", secCountdownHint: "選擇你即將參加的演唱會場次，收藏多場並切換倒數。", countdownDesc: "選擇演唱會場次", countdownChoose: "＋ 新增場次", countdownAdd: "尚未加入場次，先選擇一場你即將參加的演唱會吧！", countdownEmpty: "天", countdownDays: "時", countdownHours: "分", countdownMinutes: "秒", countdownSeconds: "演出日", countdownToday: "移除",
-    navTour: "巡演地圖與場次", navTicket: "紀念票券", navPassport: "V.I.P 護照", navSetlist: "世巡歌單", navWishSongs: "許願歌單",
+    navTour: "巡演地圖與場次", navTicket: "紀念票券", navPassport: "V.I.P 護照", navSetlist: "世巡歌單", navSetlistShort: "世巡歌單", navWishSongs: "許願歌單",
     heroIntro: "從 2006 到 2026。以純粹的黑與白映照二十週年宇宙軌跡，把每一座城市與舞台印記收進專屬護照。",
     heroBtnMap: "探索巡演場次 ↘", heroBtnPass: "開啟 V.I.P 護照", heroBtnSetlist: "世巡歌單", heroBtnTicket: "紀念票券", heroBtnPolaroid: "拍立得",
     bNext: "下一站", bNow: "今日演出", bDate: "日期", bShows: "已完成場次", bCities: "已巡迴城市", bPct: "完成度",
@@ -1414,7 +1414,7 @@ const i18n = {
     secTicketKicker: "06 / 專屬入場紀念", secTicketTitle: "V.I.P 紀念票券",
     secPassKicker: "05 / 你的演唱會紀錄", secPassTitle: "巡演護照",
     secPolyKicker: "04 / 拍立得製作區", secPolyTitle: "巡演拍立得",
-    wishSongsKicker: "09 / SONG WISHES", wishSongsTitle: "歌迷許願歌曲", wishSongEmpty: "目前還沒有歌曲許願紀錄。", wishSongVotes: "份許願", wishSongPreview: "試聽 30 秒", wishSongNoPreview: "暫無試聽", secSetlistKicker: "08 / XX : COSMOS 歌曲清單", secSetlistTitle: "2026 世界巡演歌單",
+    wishSongsKicker: "09 / SONG WISHES", wishSongsTitle: "歌迷許願歌曲", wishPlayAll: "▶ 依序試聽", wishSongEmpty: "目前還沒有歌曲許願紀錄。", wishSongVotes: "份許願", wishSongPreview: "試聽 30 秒", wishSongNoPreview: "暫無試聽", secSetlistKicker: "08 / XX : COSMOS 歌曲清單", secSetlistTitle: "2026 世界巡演歌單",
     secTicketHint: "選擇城市與對應場次日期 · 匯出 PNG 或 PDF",
     ticketFormTitle: "設計你的專屬票券", ticketFormDesc: "選擇演唱會城市與對應場次日期，生成黑白紀念票並匯出圖片或 PDF。",
     lblGuestName: "V.I.P 名稱", phGuestName: "你的 V.I.P 名稱", lblGuestCity: "演唱會城市", lblGuestDate: "演唱會日期", lblGuestSeat: "座位 / 紀念編號",
@@ -1474,7 +1474,7 @@ const i18n = {
   },
   en: {
     navCountdown: "COUNTDOWN", navEncore: "ENCORE WISH", navIdentity: "VIP QUIZ", tabEncore: "WISH", tabPassport: "PASSPORT", tabTicket: "TICKET", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "WHERE SHOULD WE MEET AGAIN?", encoreIntro: "Choose up to three cities where you hope BIGBANG will add encore shows.", encoreGroup: "YOUR WISH CITIES", encoreAdd: "＋ ADD CITY", encoreRemove: "REMOVE", encoreSubmit: "SUBMIT WISH ↗", encoreCitySubmit: "SUBMIT WISH ↗", encoreSongSubmit: "SUBMIT SONG WISH ↗", encoreCityOther: "OTHER CITIES", encoreCityCustomPlaceholder: "Select another city", encoreCityRequired: "Please select a city.", encoreCityInvalid: "We could not verify this city. Check the spelling or choose another city.", encoreCityLimit: "You have used all city wishes for today.", encoreDuplicateCity: "You have already wished for this city today.", encoreSongRequired: "Please choose a song first.", encoreSubmitting: "Submitting…", encoreCitySuccess: "City wish submitted! 💛 {city}", encoreSongSuccess: "Song wish submitted! 💛 {song}", encoreWishSuccess: "Wish submitted! 💛",  encoreFormNote: "Submit one city and one song together. You can wish for up to three different cities each day.", encoreMapTitle: "WORLDWIDE ENCORE WISH MAP", encoreMapLegend: "Wish cities", encoreMapHint: "Stars mark the TOP 5 wish cities; dots mark other cities", encoreTopTitle: "TOP 5 WISH CITIES", encoreSongLabel: "SONG WISH", encoreSongOne: "CHOOSE ONE", encoreSongPrompt: "Which song would you like to hear?", encoreSongPlaceholder: "SELECT A BIGBANG SONG", encoreSongNote: "Choose one song with each city wish. The same song can be wished for in different cities.", encoreSongTopTitle: 'TOP 5 SONG WISHES', encoreViewAll: 'VIEW ALL', encoreBackTop: 'BACK TO TOP 5', encoreLoading: "Loading wish statistics…", encoreEmpty: "No wishes yet.", encoreError: "Wish statistics are temporarily unavailable.", encoreRegion: "SELECT REGION", encoreCountry: "SELECT COUNTRY", encoreCity: "SELECT CITY", encoreFormGroup: "CITY {n}", tabCountdown: "COUNTDOWN", countdownHeading: "MY CONCERT COUNTDOWN", countdownDaysBefore: "ONLY", countdownDaysAfter: "DAYS TO GO", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "COUNTING DOWN TO BIGBANG", secCountdownHint: "Choose your upcoming show, add multiple dates and switch between countdowns.", countdownDesc: "Select a concert show", countdownChoose: "＋ ADD A SHOW", countdownAdd: "No shows added yet. Choose a concert you are going to!", countdownEmpty: "DAYS", countdownDays: "HRS", countdownHours: "MINS", countdownMinutes: "SECS", countdownSeconds: "SHOW DAY", countdownToday: "REMOVE",
-    navTour: "TOUR & DATES", navTicket: "TICKET", navPassport: "PASSPORT", navSetlist: "WORLD TOUR SETLIST", navWishSongs: "SONG WISH",
+    navTour: "TOUR & DATES", navTicket: "TICKET", navPassport: "PASSPORT", navSetlist: "WORLD TOUR SETLIST", navSetlistShort: "WORLD TOUR SETLIST", navWishSongs: "SONG WISH",
     heroIntro: "From 2006 to 2026. Monochrome cosmos celebrating 20 years—collect every city stamp in your V.I.P passport.",
     heroBtnMap: "EXPLORE TOUR DATES ↘", heroBtnPass: "OPEN V.I.P PASSPORT", heroBtnSetlist: "WORLD TOUR SETLIST", heroBtnTicket: "COMMEMORATIVE TICKET", heroBtnPolaroid: "POLAROID",
     bNext: "NEXT STOP", bNow: "TODAY", bDate: "DATE", bShows: "SHOWS DONE", bCities: "CITIES", bPct: "COMPLETE",
@@ -1494,7 +1494,7 @@ const i18n = {
     secTicketKicker: "06 / YOUR EXCLUSIVE ENTRY", secTicketTitle: "V.I.P COMMEMORATIVE TICKET",
     secPassKicker: "05 / YOUR CONCERT JOURNAL", secPassTitle: "TOUR PASSPORT",
     secPolyKicker: "04 / POLAROID MAKER", secPolyTitle: "TOUR POLAROID",
-    wishSongsKicker: "09 / SONG WISHES", wishSongsTitle: "SONG WISHES", wishSongEmpty: "No song wishes yet.", wishSongVotes: "WISHES", wishSongPreview: "30-SEC PREVIEW", wishSongNoPreview: "NO PREVIEW", secSetlistKicker: "08 / XX : COSMOS SETLIST", secSetlistTitle: "2026 WORLD TOUR PLAYLIST",
+    wishSongsKicker: "09 / SONG WISHES", wishSongsTitle: "SONG WISHES", wishPlayAll: "▶ PLAY ALL", wishSongEmpty: "No song wishes yet.", wishSongVotes: "WISHES", wishSongPreview: "30-SEC PREVIEW", wishSongNoPreview: "NO PREVIEW", secSetlistKicker: "08 / XX : COSMOS SETLIST", secSetlistTitle: "2026 WORLD TOUR PLAYLIST",
     secTicketHint: "Select city & show date · Export PNG or PDF",
     ticketFormTitle: "DESIGN YOUR TICKET", ticketFormDesc: "Choose a tour city and show date to generate and export your monochrome keepsake ticket.",
     lblGuestName: "V.I.P NAME", phGuestName: "Your V.I.P name", lblGuestCity: "CONCERT CITY", lblGuestDate: "SHOW DATE", lblGuestSeat: "SEAT / NO.",
@@ -1554,7 +1554,7 @@ const i18n = {
   },
   ko: {
     navCountdown: "콘서트 카운트다운", navEncore: "앙코르 희망", navIdentity: "팬 퀴즈", tabEncore: "희망", tabPassport: "여권", tabTicket: "티켓", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "다시 만나고 싶은 도시는?", encoreIntro: "BIGBANG의 앙코르 공연을 바라는 도시를 최대 3곳 선택하세요.", encoreGroup: "희망 도시", encoreAdd: "＋ 도시 추가", encoreRemove: "삭제", encoreSubmit: "희망 보내기 ↗", encoreCitySubmit: "희망 보내기 ↗", encoreSongSubmit: "노래 희망 보내기 ↗", encoreCityOther: "기타 도시", encoreCityCustomPlaceholder: "다른 도시 선택", encoreCityRequired: "희망하는 도시를 선택해 주세요.", encoreCityInvalid: "도시를 확인할 수 없습니다. 철자를 확인하거나 다른 도시를 선택해 주세요.", encoreCityLimit: "오늘의 도시 희망 횟수를 모두 사용했습니다.", encoreDuplicateCity: "오늘 이미 희망한 도시입니다.", encoreSongRequired: "먼저 희망하는 노래를 선택해 주세요.", encoreSubmitting: "전송 중…", encoreCitySuccess: "도시 희망이 접수되었습니다! 💛 {city}", encoreSongSuccess: "노래 희망이 접수되었습니다! 💛 {song}", encoreWishSuccess: "희망이 접수되었습니다! 💛",  encoreFormNote: "도시 하나와 노래 한 곡을 함께 제출하세요. 하루 최대 3개의 서로 다른 도시를 희망할 수 있습니다.", encoreMapTitle: "전 세계 앙코르 희망 지도", encoreMapLegend: "희망 도시", encoreMapHint: "별은 희망 TOP 5 도시, 점은 다른 도시를 나타냅니다", encoreViewAll: "전체 보기", encoreBackTop: "TOP 5로 돌아가기", encoreTopTitle: "희망 도시 TOP 5", encoreSongLabel: "듣고 싶은 노래", encoreSongOne: "한 곡 선택", encoreSongPrompt: "어떤 노래를 듣고 싶나요?", encoreSongPlaceholder: "BIGBANG 노래 선택", encoreSongNote: "도시 희망마다 한 곡을 선택하세요. 여러 도시에서 같은 곡을 희망할 수 있습니다.", encoreSongTopTitle: '희망곡 TOP 5', encoreLoading: "통계를 불러오는 중…", encoreEmpty: "아직 희망이 없습니다.", encoreError: "통계를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.", encoreRegion: "지역 선택", encoreCountry: "국가/지역 선택", encoreCity: "도시 선택", encoreFormGroup: "도시 {n}", tabCountdown: "카운트다운", countdownHeading: "나의 콘서트 카운트다운", countdownDaysBefore: "공연까지", countdownDaysAfter: "일 남음", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "BIGBANG과 만날 날까지", secCountdownHint: "참석할 공연을 선택하고 여러 날짜를 추가해 카운트다운을 전환하세요.", countdownDesc: "공연 날짜 선택", countdownChoose: "＋ 공연 추가", countdownAdd: "아직 추가한 공연이 없습니다. 참석할 공연을 선택하세요!", countdownEmpty: "일", countdownDays: "시간", countdownHours: "분", countdownMinutes: "초", countdownSeconds: "공연 당일", countdownToday: "삭제",
-    navTour: "투어 지도·일정", navTicket: "기념 티켓", navPassport: "V.I.P 여권", navSetlist: "월드투어 세트리스트", navWishSongs: "희망곡",
+    navTour: "투어 지도·일정", navTicket: "기념 티켓", navPassport: "V.I.P 여권", navSetlist: "월드투어 세트리스트", navSetlistShort: "투어 셋리스트", navWishSongs: "희망곡",
     heroBtnMap: "투어 일정 보기 ↘", heroBtnPass: "V.I.P 여권 열기", heroBtnSetlist: "월드투어 세트리스트", heroBtnTicket: "기념 티켓", heroBtnPolaroid: "폴라로이드",
     bNext: "다음 공연", bNow: "오늘 공연", bDate: "날짜", bShows: "완료 공연", bCities: "방문 도시", bPct: "달성률",
     lampsMid: "{a} / {b} 공연",
@@ -1574,6 +1574,7 @@ const i18n = {
     secPassKicker: "05 / 나의 콘서트 기록", secPassTitle: "투어 여권",
     secPolyKicker: "04 / 폴라로이드 만들기", secPolyTitle: "투어 폴라로이드",
     secSetlistKicker: "08 / XX : COSMOS 세트리스트", secSetlistTitle: "2026 월드 투어 플레이리스트",
+    wishSongsKicker: "09 / 신청곡", wishSongsTitle: "신청곡", wishPlayAll: "▶ 전체 재생", navSetlistShort: "투어 셋리스트",
     secTicketHint: "도시와 공연 날짜 선택 · PNG 또는 PDF로 저장",
     ticketFormTitle: "나만의 티켓 만들기", ticketFormDesc: "공연 도시와 날짜를 고르면 흑백 기념 티켓이 만들어지고, 이미지나 PDF로 저장할 수 있어요.",
     lblGuestName: "V.I.P 이름", phGuestName: "V.I.P 이름을 입력하세요", lblGuestCity: "공연 도시", lblGuestDate: "공연 날짜", lblGuestSeat: "좌석 / 기념 번호",
@@ -1631,7 +1632,7 @@ const i18n = {
   },
   ja: {
     navCountdown: "コンサートカウントダウン", navEncore: "アンコール希望", navIdentity: "ファンクイズ", tabEncore: "希望", tabPassport: "パスポート", tabTicket: "チケット", tabIdentity: "V.I.P", secEncoreKicker: "03 / ENCORE CITY WISH", secEncoreTitle: "次はどの街で会いたい？", encoreIntro: "BIGBANGのアンコール公演を希望する都市を最大3つ選択してください。", encoreGroup: "希望する都市", encoreAdd: "＋ 都市を追加", encoreRemove: "削除", encoreSubmit: "希望を送信 ↗", encoreCitySubmit: "希望を送信 ↗", encoreSongSubmit: "曲の希望を送信 ↗", encoreCityOther: "その他の都市", encoreCityCustomPlaceholder: "他の都市を選択", encoreCityRequired: "希望する都市を選択してください。", encoreCityInvalid: "この都市を確認できません。スペルを確認するか、別の都市を選択してください。", encoreCityLimit: "本日の都市希望枠を使い切りました。", encoreDuplicateCity: "この都市は本日すでに希望済みです。", encoreSongRequired: "先に希望する曲を選択してください。", encoreSubmitting: "送信中…", encoreCitySuccess: "都市の希望を送信しました！💛 {city}", encoreSongSuccess: "曲の希望を送信しました！💛 {song}", encoreWishSuccess: "希望を送信しました！💛",  encoreFormNote: "都市1つと曲1つを一緒に送信してください。1日最大3つの異なる都市を希望できます。", encoreMapTitle: "世界のアンコール希望マップ", encoreMapLegend: "希望都市", encoreMapHint: "星は希望 TOP 5 都市、点はその他の都市を示します", encoreViewAll: "すべて表示", encoreBackTop: "TOP 5に戻る", encoreTopTitle: "希望都市 TOP 5", encoreSongLabel: "聴きたい曲", encoreSongOne: "1曲選択", encoreSongPrompt: "どの曲を聴きたいですか？", encoreSongPlaceholder: "BIGBANGの曲を選択", encoreSongNote: "都市の希望ごとに1曲を選択してください。同じ曲を複数の都市で希望できます。", encoreSongTopTitle: '希望曲 TOP 5', encoreLoading: "集計データを読み込み中…", encoreEmpty: "まだ希望はありません。", encoreError: "集計データを読み込めません。しばらくしてから再度お試しください。", encoreRegion: "地域を選択", encoreCountry: "国・地域を選択", encoreCity: "都市を選択", encoreFormGroup: "都市 {n}", tabCountdown: "カウントダウン", countdownHeading: "マイ・コンサートカウントダウン", countdownDaysBefore: "公演まであと", countdownDaysAfter: "日", secCountdownKicker: "01 / MY CONCERT COUNTDOWN", secCountdownTitle: "BIGBANGに会える日まで", secCountdownHint: "参加予定の公演を選択し、複数の日程を追加して切り替えられます。", countdownDesc: "公演を選択", countdownChoose: "＋ 公演を追加", countdownAdd: "まだ公演が追加されていません。参加予定の公演を選択してください。", countdownEmpty: "日", countdownDays: "時間", countdownHours: "分", countdownMinutes: "秒", countdownSeconds: "公演当日", countdownToday: "削除",
-    navTour: "ツアーマップ・日程", navTicket: "記念チケット", navPassport: "V.I.P パスポート", navSetlist: "ワールドツアー セットリスト", navWishSongs: "リクエスト曲",
+    navTour: "ツアーマップ・日程", navTicket: "記念チケット", navPassport: "V.I.P パスポート", navSetlist: "ワールドツアー セットリスト", navSetlistShort: "ツアーセットリスト", navWishSongs: "リクエスト曲",
     heroBtnMap: "ツアー日程を見る ↘", heroBtnPass: "V.I.P パスポートを開く", heroBtnSetlist: "ワールドツアー セットリスト", heroBtnTicket: "記念チケット", heroBtnPolaroid: "ポラロイド",
     bNext: "次の公演", bNow: "本日公演", bDate: "日付", bShows: "終了公演", bCities: "訪問都市", bPct: "達成率",
     lampsMid: "{a} / {b} 公演",
@@ -1651,6 +1652,7 @@ const i18n = {
     secPassKicker: "05 / コンサートの記録", secPassTitle: "ツアーパスポート",
     secPolyKicker: "04 / ポラロイドメーカー", secPolyTitle: "ツアーポラロイド",
     secSetlistKicker: "08 / XX : COSMOS セットリスト", secSetlistTitle: "2026 ワールドツアープレイリスト",
+    wishSongsKicker: "09 / リクエスト曲", wishSongsTitle: "リクエスト曲", wishPlayAll: "▶ まとめて再生", navSetlistShort: "ツアーセットリスト",
     secTicketHint: "都市と公演日を選択 · PNG または PDF で保存",
     ticketFormTitle: "あなただけのチケットを作る", ticketFormDesc: "公演都市と日程を選ぶとモノクロの記念チケットができ、画像または PDF で保存できます。",
     lblGuestName: "V.I.P ネーム", phGuestName: "V.I.P ネームを入力", lblGuestCity: "公演都市", lblGuestDate: "公演日", lblGuestSeat: "座席 / 記念番号",
