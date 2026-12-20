@@ -4597,7 +4597,7 @@ function initEncoreMapControls(){
  svg.addEventListener('pointerdown',e=>{
    if(e.pointerType==='mouse'&&e.button!==0)return;
    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-   pointerTargets.set(e.pointerId,{target:e.target,startX:e.clientX,startY:e.clientY});
+   pointerTargets.set(e.pointerId,{star:e.target.closest?.('.encore-top-star')||null,startX:e.clientX,startY:e.clientY});
    try{svg.setPointerCapture(e.pointerId);}catch(_){}
    beginGesture();
  });
@@ -4618,7 +4618,7 @@ function initEncoreMapControls(){
      clamp();apply();
    }else if(pts.length>=2&&gesture?.type!=='pinch'){beginGesture();}
  });
- const stop=e=>{if(e&&pointers.has(e.pointerId)){const info=pointerTargets.get(e.pointerId);const star=info?.target?.closest?.('.encore-top-star');const moved=info?Math.hypot(e.clientX-info.startX,e.clientY-info.startY):999;if(star&&moved<9)activateStar(star);pointers.delete(e.pointerId);pointerTargets.delete(e.pointerId);}beginGesture();};
+ const stop=e=>{if(e&&pointers.has(e.pointerId)){const info=pointerTargets.get(e.pointerId);const moved=info?Math.hypot(e.clientX-info.startX,e.clientY-info.startY):999;const hit=e.type==='pointerup'?(document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.encore-top-star')||info?.star):null;if(hit&&moved<12)activateStar(hit);pointers.delete(e.pointerId);pointerTargets.delete(e.pointerId);}beginGesture();};
  svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);svg.addEventListener('lostpointercapture',stop);
 }
 const ENCORE_STORY_COPY={
