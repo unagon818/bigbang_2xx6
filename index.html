@@ -433,9 +433,9 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .sheet-actions .btn{flex:1}
   section{scroll-margin-top:64px}
   .tabbar{display:none}
-  footer{padding:34px 0;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.12em}
+  footer{padding:20px 0;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.12em}
   .footerrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .privacy-notice{margin-top:4px;margin-bottom:24px;padding-top:4px;padding-bottom:18px;border-bottom:1px solid var(--line);max-width:900px}
+  .privacy-notice{margin-top:0;margin-bottom:24px;padding-top:0;padding-bottom:18px;border-bottom:1px solid var(--line);max-width:900px}
   .privacy-notice h2{margin:0 0 8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink);text-align:center}
   .privacy-notice p{margin:0;color:var(--muted);font-family:var(--cjk),sans-serif;font-size:11px;line-height:1.9;letter-spacing:.02em;text-align:center}
   .toast{position:fixed;right:20px;bottom:20px;z-index:60;background:#fff;color:#050507;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;padding:11px 16px;border:1px solid #050507;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none}
@@ -3491,34 +3491,6 @@ function bindAudio() {
     if (btn.classList.contains("na")) { showToast(t("toastNoPreview"), 3600); return; }
     togglePlay(Number(btn.closest(".track-row").dataset.no));
   });
-  $("#wishSongGrid").addEventListener("click", (e) => {
-    const title = e.target.closest("[data-jump-setlist]");
-    if (title) {
-      const no = Number(title.dataset.jumpSetlist);
-      const search = $("#setlistSearch");
-      if (search) search.value = "";
-      currentSetFilter = "ALL";
-      renderSetlist();
-      const target = document.querySelector(`#setlistGrid .track-row[data-no="${no}"]`);
-      if (target) {
-        target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
-        target.classList.remove("setlist-jump-highlight");
-        void target.offsetWidth;
-        target.classList.add("setlist-jump-highlight");
-        window.setTimeout(() => target.classList.remove("setlist-jump-highlight"), 2200);
-      }
-      return;
-    }
-    const btn = e.target.closest(".track-play");
-    if (!btn) return;
-    if (btn.classList.contains("na")) { showToast(t("toastNoPreview"), 3600); return; }
-    const no = Number(btn.closest(".track-row").dataset.no);
-    if (no) togglePlay(no);
-  });
-  $("#wishSongGrid").addEventListener("keydown", (e) => {
-    const title = e.target.closest("[data-jump-setlist]");
-    if (title && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); title.click(); }
-  });
 }
 
 function filteredSetlist() {
@@ -3989,7 +3961,7 @@ function bindTabbar() {
   }
   const updateTabLabels=()=>{
     const labels={
-      zh:{countdown:'倒數',tour:'巡演',ticket:'票券',setlist:'歌單',more:'更多',encore:'安可許願',polaroid:'拍立得',passport:'巡演護照',identity:'V.I.P 身份測驗'},
+      zh:{countdown:'倒數',tour:'巡演',ticket:'票券',setlist:'世巡歌單',more:'更多',encore:'安可許願',polaroid:'拍立得',passport:'巡演護照',identity:'V.I.P 身份測驗'},
       en:{countdown:'COUNTDOWN',tour:'TOUR',ticket:'TICKETS',setlist:'SONGS',more:'MORE',encore:'ENCORE WISH',polaroid:'POLAROID',passport:'PASSPORT',identity:'V.I.P QUIZ'},
       ko:{countdown:'카운트다운',tour:'투어',ticket:'티켓',setlist:'세트리스트',more:'더보기',encore:'앙코르 위시',polaroid:'폴라로이드',passport:'패스포트',identity:'V.I.P 퀴즈'},
       ja:{countdown:'カウントダウン',tour:'ツアー',ticket:'チケット',setlist:'曲目',more:'その他',encore:'アンコール希望',polaroid:'ポラロイド',passport:'パスポート',identity:'V.I.P クイズ'}
@@ -4614,8 +4586,8 @@ function csvRows(text){
  row.push(cell);if(row.some(v=>v.trim()))rows.push(row);return rows;
 }
 let encoreRankingPages={city:1,song:1};
-function encoreBarMarkup(rows,labelFn,startIndex=0){const max=Math.max(10,...rows.map(r=>Number(r.wishes)||0));return rows.length?rows.map((r,i)=>`<div class="encore-bar-row"><span class="encore-bar-label">${String(startIndex+i+1).padStart(2,'0')} · ${escapeHtml(labelFn(r))}</span><span class="encore-bar-count">${Number(r.wishes||0).toLocaleString()}</span><div class="encore-bar-track"><div class="encore-bar-fill" style="width:${Math.min(100,Math.max(0,Number(r.wishes||0)/max*100)).toFixed(2)}%"></div></div></div>`).join(''):`<span class="encore-note">${escapeHtml(wishText('encoreEmpty'))}</span>`;}
-function renderEncoreAllPage(type,rows){const page=encoreRankingPages[type]||1,total=Math.max(1,Math.ceil(rows.length/10)),start=(page-1)*10,part=rows.slice(start,start+10);const host=document.getElementById(type==='city'?'encoreCityAllList':'encoreSongAllList');if(host)host.innerHTML=encoreBarMarkup(part,type==='city'?r=>`${encoreLabel('cities',r.city)}, ${encoreLabel('countries',r.country)}`:r=>encoreSongDisplay(r.song),start);const pager=document.getElementById(type==='city'?'encoreCityPages':'encoreSongPages');if(pager)pager.innerHTML=total>1?`<button type="button" data-rank-page="${type}" data-page="${page-1}" ${page<=1?'disabled':''}>←</button><span>${page} / ${total}</span><button type="button" data-rank-page="${type}" data-page="${page+1}" ${page>=total?'disabled':''}>→</button>`:`<span>${rows.length} / ${rows.length}</span>`;}
+function encoreBarMarkup(rows,labelFn,startIndex=0,clickableSongs=false){const max=Math.max(10,...rows.map(r=>Number(r.wishes)||0));return rows.length?rows.map((r,i)=>{const label=escapeHtml(labelFn(r));const title=clickableSongs?`<button type="button" class="encore-bar-label encore-top-song-jump" data-top-song-title="${escapeHtml(r.song)}" title="${escapeHtml(currentLang==='zh'?'點擊跳轉至世巡歌單':'Jump to matching setlist song')}">${String(startIndex+i+1).padStart(2,'0')} · ${label}</button>`:`<span class="encore-bar-label">${String(startIndex+i+1).padStart(2,'0')} · ${label}</span>`;return `<div class="encore-bar-row">${title}<span class="encore-bar-count">${Number(r.wishes||0).toLocaleString()}</span><div class="encore-bar-track"><div class="encore-bar-fill" style="width:${Math.min(100,Math.max(0,Number(r.wishes||0)/max*100)).toFixed(2)}%"></div></div></div>`;}).join(''):`<span class="encore-note">${escapeHtml(wishText('encoreEmpty'))}</span>`;}
+function renderEncoreAllPage(type,rows){const page=encoreRankingPages[type]||1,total=Math.max(1,Math.ceil(rows.length/10)),start=(page-1)*10,part=rows.slice(start,start+10);const host=document.getElementById(type==='city'?'encoreCityAllList':'encoreSongAllList');if(host)host.innerHTML=encoreBarMarkup(part,type==='city'?r=>`${encoreLabel('cities',r.city)}, ${encoreLabel('countries',r.country)}`:r=>encoreSongDisplay(r.song),start,type==='song');const pager=document.getElementById(type==='city'?'encoreCityPages':'encoreSongPages');if(pager)pager.innerHTML=total>1?`<button type="button" data-rank-page="${type}" data-page="${page-1}" ${page<=1?'disabled':''}>←</button><span>${page} / ${total}</span><button type="button" data-rank-page="${type}" data-page="${page+1}" ${page>=total?'disabled':''}>→</button>`:`<span>${rows.length} / ${rows.length}</span>`;}
 function initEncoreRankingControls(){if(document.documentElement.dataset.encoreRankingReady)return;document.documentElement.dataset.encoreRankingReady='1';[['City','city'],['Song','song']].forEach(([cap,type])=>{document.getElementById(`encore${cap}ViewAll`)?.addEventListener('click',()=>{encoreRankingPages[type]=1;document.getElementById(`encore${cap}AllView`).hidden=false;document.getElementById(type==='city'?'encoreTopList':'encoreSongTopList').hidden=true;document.getElementById(`encore${cap}ViewAll`).hidden=true;renderEncoreStats();});document.getElementById(`encore${cap}BackTop`)?.addEventListener('click',()=>{document.getElementById(`encore${cap}AllView`).hidden=true;document.getElementById(type==='city'?'encoreTopList':'encoreSongTopList').hidden=false;document.getElementById(`encore${cap}ViewAll`).hidden=false;});});document.addEventListener('click',e=>{const b=e.target.closest('[data-rank-page]');if(!b)return;const type=b.dataset.rankPage;encoreRankingPages[type]=Math.max(1,Number(b.dataset.page)||1);renderEncoreStats();});}
 function renderEncoreWishSongs(songs){
  const host=document.getElementById('wishSongGrid');if(!host)return;
@@ -4627,12 +4599,45 @@ function renderEncoreWishSongs(songs){
    const q=`${artist.replace(/\s*\(.*\)/,'')} ${r.song}`;
    const yt=`https://www.youtube.com/results?search_query=${encodeURIComponent(q+' official audio')}`;
    const sp=`https://open.spotify.com/search/${encodeURIComponent(q)}`;
-   return `<div class="track-row wish-track" ${no?`data-no="${no}"`:''}>
+   return `<div class="track-row wish-track" data-wish-song-title="${escapeHtml(r.song)}" ${no?`data-no="${no}"`:''}>
      <div class="track-left"><button type="button" class="track-play ${no?'':'na'}" ${no?'':'disabled'} aria-label="${escapeHtml(wishText(no?'wishSongPreview':'wishSongNoPreview'))} ${escapeHtml(title)}">${no?'▶':'–'}</button>
-       <span class="track-num">${pad2(i+1)}</span><div class="track-meta"><div class="track-title" ${no?`data-jump-setlist="${no}" role="link" tabindex="0" title="${escapeHtml(currentLang==='zh'?'跳轉至下方對應歌曲':'Jump to matching setlist song')}"`:''}>${escapeHtml(title)}</div><div class="track-sub">${escapeHtml(artist)} · ${Number(r.wishes||0).toLocaleString()} ${escapeHtml(wishText('wishSongVotes'))}</div></div></div>
+       <span class="track-num">${pad2(i+1)}</span><div class="track-meta"><div class="track-title">${escapeHtml(title)}</div><div class="track-sub">${escapeHtml(artist)} · ${Number(r.wishes||0).toLocaleString()} ${escapeHtml(wishText('wishSongVotes'))}</div></div></div>
      <div class="track-actions"><div class="track-links"><a class="ext-btn yt" href="${yt}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(t('ytLabel'))}" title="${escapeHtml(t('ytLabel'))}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1 L9 5 L2.5 9 Z"/></svg></a><a class="ext-btn sp" href="${sp}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(t('spLabel'))}" title="${escapeHtml(t('spLabel'))}"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="0.5" y="4" width="1.8" height="4" rx=".6"/><rect x="3" y="1.5" width="1.8" height="6.5" rx=".6"/><rect x="5.5" y="3" width="1.8" height="5" rx=".6"/><rect x="8" y="5" width="1.5" height="3" rx=".6"/></svg></a></div></div><div class="track-progress"></div></div>`;
  }).join('');
 }
+
+function initWishSongJumpControls(){
+  if(document.documentElement.dataset.wishSongJumpReady === "1") return;
+  document.documentElement.dataset.wishSongJumpReady = "1";
+  const normalize = value => String(value || "").trim().normalize("NFKC").toLocaleUpperCase();
+  const activate = raw => {
+    const wanted = normalize(raw);
+    const target = Array.from(document.querySelectorAll("#wishSongGrid .wish-track[data-wish-song-title]"))
+      .find(row => normalize(row.dataset.wishSongTitle) === wanted);
+    if(!target){
+      showToast(currentLang === "zh" ? "找不到這首歌在歌迷許願歌曲中的位置。" : "Matching fan-wished song not found.",3000);
+      return;
+    }
+    target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+    target.classList.remove("wish-song-jump-highlight");
+    void target.offsetWidth;
+    target.classList.add("wish-song-jump-highlight");
+    window.setTimeout(()=>target.classList.remove("wish-song-jump-highlight"),2400);
+  };
+  document.addEventListener("click",event=>{
+    const title=event.target.closest?.(".encore-top-song-jump[data-top-song-title]");
+    if(!title)return;
+    event.preventDefault();
+    activate(title.dataset.topSongTitle||"");
+  },true);
+  document.addEventListener("keydown",event=>{
+    const title=event.target.closest?.(".encore-top-song-jump[data-top-song-title]");
+    if(!title||(event.key!=="Enter"&&event.key!==" "))return;
+    event.preventDefault();
+    activate(title.dataset.topSongTitle||"");
+  });
+}
+
 function renderEncoreStats(){
  initEncoreStoryShare();initEncoreRankingControls();
  const total=encoreStats.reduce((n,r)=>n+r.wishes,0);document.getElementById('encoreTotal').textContent=`${total.toLocaleString()} ${currentLang==='zh'?'份許願':'WISHES'}`;
@@ -4641,7 +4646,7 @@ function renderEncoreStats(){
  const allCity=document.getElementById('encoreCityAllView');if(allCity&&!allCity.hidden)renderEncoreAllPage('city',sorted);
  const songs=[...new Map((encoreSongStats||[]).map(r=>[String(r.song||'').trim().toLocaleUpperCase(),{song:String(r.song||'').trim(),wishes:Number(r.wishes)||0}])).values()].filter(r=>r.song).sort((a,b)=>b.wishes-a.wishes||a.song.localeCompare(b.song));
  renderEncoreWishSongs(songs);
- const songList=document.getElementById('encoreSongTopList');if(songList)songList.innerHTML=encoreBarMarkup(songs.slice(0,5),r=>encoreSongDisplay(r.song));const allSong=document.getElementById('encoreSongAllView');if(allSong&&!allSong.hidden)renderEncoreAllPage('song',songs);
+ const songList=document.getElementById('encoreSongTopList');if(songList)songList.innerHTML=encoreBarMarkup(songs.slice(0,5),r=>encoreSongDisplay(r.song),0,true);const allSong=document.getElementById('encoreSongAllView');if(allSong&&!allSong.hidden)renderEncoreAllPage('song',songs);
  const land=document.getElementById('encoreLand');if(land)land.setAttribute('d',MAP.land);const pins=document.getElementById('encoreMapPins');if(!pins)return;const max=Math.max(1,...encoreStats.map(r=>r.wishes));
  const topKeys=new Set(sorted.slice(0,5).map(r=>`${normalizeEncoreCityName(r.city)}|${String(r.country).toLowerCase()}`));
  pins.innerHTML=encoreStats.map(r=>{const c=ENCORE_ALL_CITIES.find(x=>normalizeEncoreCityName(x.city)===normalizeEncoreCityName(r.city)&&x.country.toLowerCase()===r.country.toLowerCase())||ENCORE_ALL_CITIES.find(x=>normalizeEncoreCityName(x.city)===normalizeEncoreCityName(r.city));if(!c)return '';const [x,y]=encoreProject(c.lon,c.lat),rad=3+Math.sqrt(r.wishes/max)*9,key=`${normalizeEncoreCityName(r.city)}|${String(r.country).toLowerCase()}`,top=topKeys.has(key);if(top){const sr=5+Math.sqrt(r.wishes/max)*4.5,short=sr*.27;const sparkle=`M ${x.toFixed(1)} ${(y-sr*1.75).toFixed(1)} L ${(x+short).toFixed(1)} ${(y-short).toFixed(1)} L ${(x+sr*1.75).toFixed(1)} ${y.toFixed(1)} L ${(x+short).toFixed(1)} ${(y+short).toFixed(1)} L ${x.toFixed(1)} ${(y+sr*1.75).toFixed(1)} L ${(x-short).toFixed(1)} ${(y+short).toFixed(1)} L ${(x-sr*1.75).toFixed(1)} ${y.toFixed(1)} L ${(x-short).toFixed(1)} ${(y-short).toFixed(1)} Z`;return `<g class="encore-top-star" style="pointer-events:all;cursor:pointer" data-star-city="${escapeHtml(r.city)}" data-star-country="${escapeHtml(r.country)}" data-star-wishes="${r.wishes}" role="button" tabindex="0" aria-label="${escapeHtml(encoreLabel('cities',r.city))}, ${escapeHtml(encoreLabel('countries',r.country))}: ${r.wishes}"><circle class="star-halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rad+8).toFixed(1)}"/><path class="star-glyph" d="${sparkle}"/></g>`;}return `<circle class="encore-pin" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" data-pin-city="${escapeHtml(r.city)}" data-pin-country="${escapeHtml(r.country)}" data-pin-wishes="${r.wishes}" role="button" tabindex="0" aria-label="${escapeHtml(encoreLabel('cities',r.city))}, ${escapeHtml(encoreLabel('countries',r.country))}: ${r.wishes}"><title>${escapeHtml(encoreLabel('cities',r.city))}, ${escapeHtml(encoreLabel('countries',r.country))} · ${r.wishes}</title></circle>`;}).join('');
@@ -4888,6 +4893,7 @@ document.addEventListener("DOMContentLoaded", () => {
   bindMap();
   bindMenus();
   bindAudio();
+  initWishSongJumpControls();
   setupBoard();
   initCountdown();
   if (TOUR.some((s) => stopStatus(s) !== "done")) statusFocus = "upcoming";   // default list: upcoming shows
@@ -5446,6 +5452,7 @@ void main(){
 })();
 </script>
 <style>
+.encore-top-song-jump{display:block;min-width:0;flex:1;text-align:left;border:0;padding:0;margin:0;background:transparent;color:inherit;font:inherit;cursor:pointer;text-decoration:none}.encore-top-song-jump:hover,.encore-top-song-jump:focus-visible{color:#fff;text-decoration:none;outline:none}.wish-track.wish-song-jump-highlight{border-color:#e8d3a8!important;background:rgba(232,211,168,.12)!important;box-shadow:0 0 0 1px rgba(232,211,168,.35),0 0 22px rgba(232,211,168,.12)}
 .encore-song-wish-list{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;min-width:0}.encore-song-wish-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:12px;min-width:0}.encore-song-wish-rank{flex:0 0 auto;color:var(--muted);font:10px var(--mono);margin-right:3px}.encore-song-wish-name{flex:1;min-width:0;overflow-wrap:anywhere;font-family:Arial,"Noto Sans CJK TC","Microsoft JhengHei",sans-serif}.encore-song-wish-count{flex:0 0 auto;color:var(--muted);font:11px var(--mono)}@media(max-width:600px){.encore-song-wish-list{grid-template-columns:1fr}.encore-song-wish-item{gap:8px}}
 </style>
 </body>
