@@ -657,8 +657,8 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .encore-map-controls button:hover{background:#252530}
   .encore-map-controls small{margin-left:auto;color:var(--muted);font:9px var(--mono);letter-spacing:.06em}
   .encore-land{fill:#292932;stroke:#44444d;stroke-width:.55;opacity:.82}
-  .encore-pin{fill:#f2e8d8;stroke:#111;stroke-width:1.5;opacity:.88;cursor:pointer;transition:opacity .18s,stroke-width .18s}
-  .encore-pin:focus{outline:none;stroke:#fff;stroke-width:2.6}
+  .encore-pin{fill:#f2e8d8;stroke:none;stroke-width:0;opacity:.88;cursor:pointer;transition:opacity .18s}
+  .encore-pin:focus{outline:none;stroke:none;filter:drop-shadow(0 0 4px rgba(255,255,255,.95))}
   .encore-pin.top-wish{fill:#fff;stroke:#fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 8px rgba(255,255,255,.72));animation:encoreWhiteGlow 2.2s ease-in-out infinite}
   .encore-pin-star{fill:#fff;stroke:none;font-size:22px;text-anchor:middle;dominant-baseline:middle;cursor:pointer;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px rgba(255,255,255,.8));animation:encoreStarTwinkle 1.8s ease-in-out infinite}
   .encore-pin-star:focus{outline:none;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 13px rgba(255,255,255,1))}
@@ -951,7 +951,7 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
           <ol id="encoreCityAllList" class="encore-top-list encore-all-list" hidden></ol>
           <button class="encore-view-link" id="encoreCityBackTop" type="button" hidden>← BACK TO TOP 5</button>
           <div class="encore-song-panel">
-            <div class="encore-ranking-title-row"><div class="encore-ranking-head">MOST WANTED SONGS TOP 5</div><button class="encore-view-link" id="encoreSongViewAll" type="button">VIEW ALL ↗</button></div>
+            <div class="encore-ranking-title-row"><div class="encore-ranking-head" id="encoreSongHeading">MOST WANTED SONGS TOP 5</div><button class="encore-view-link" id="encoreSongViewAll" type="button">VIEW ALL ↗</button></div>
             <ol id="encoreSongTopList" class="encore-song-top"><li class="encore-note">Loading song wishes…</li></ol>
             <div id="encoreSongAllList" class="encore-song-all" hidden></div>
             <button class="encore-view-link" id="encoreSongBackTop" type="button" hidden>← BACK TO TOP 5</button>
@@ -2031,7 +2031,7 @@ function applyLang() {
   if ($("#polySong").options.length) { populatePolySongs(); renderPolyControls(); }
   if (typeof renderEncoreRows === "function") renderEncoreRows();
   if (typeof renderEncoreStats === "function") renderEncoreStats();
-  if (typeof renderEncoreSongStats === "function" && encoreSongStats.length) renderEncoreSongStats();
+  if (typeof renderEncoreSongStats === "function") renderEncoreSongStats();
   vipApplyLanguage();
 }
 
@@ -4460,7 +4460,7 @@ function csvRows(text){
 }
 function encoreUiCopy(){
  const c={
-  zh:{wishes:'份許願',topCities:'WISH CITIES TOP 5',all:'VIEW ALL ↗',back:'← BACK TO TOP 5',most:'MOST WANTED SONGS TOP 5',fan:'粉絲許願歌單',fanSub:'依 V.I.P. 許願次數排序',loading:'載入歌曲許願中…',empty:'目前尚無歌曲許願。',page:'頁',prev:'← 上一頁',next:'下一頁 →',wish:'次許願'},
+  zh:{wishes:'份許願',topCities:'WISH CITIES TOP 5',all:'VIEW ALL ↗',back:'← BACK TO TOP 5',most:'許願歌曲 TOP 5',fan:'粉絲許願歌單',fanSub:'依 V.I.P. 許願次數排序',loading:'載入歌曲許願中…',empty:'目前尚無歌曲許願。',page:'頁',prev:'← 上一頁',next:'下一頁 →',wish:'次許願'},
   en:{wishes:'WISHES',topCities:'WISH CITIES TOP 5',all:'VIEW ALL ↗',back:'← BACK TO TOP 5',most:'MOST WANTED SONGS TOP 5',fan:'FAN WISH SETLIST',fanSub:'Songs ranked by V.I.P. wishes',loading:'Loading song wishes…',empty:'No song wishes yet.',page:'PAGE',prev:'← PREV',next:'NEXT →',wish:'WISHES'},
   ko:{wishes:'개 희망',topCities:'희망 도시 TOP 5',all:'전체 보기 ↗',back:'← TOP 5로',most:'가장 많이 원하는 곡 TOP 5',fan:'팬 희망 세트리스트',fanSub:'V.I.P 희망 횟수 순',loading:'곡 희망을 불러오는 중…',empty:'아직 곡 희망이 없습니다.',page:'페이지',prev:'← 이전',next:'다음 →',wish:'회 희망'},
   ja:{wishes:'件の希望',topCities:'希望都市 TOP 5',all:'すべて見る ↗',back:'← TOP 5に戻る',most:'人気希望曲 TOP 5',fan:'ファン希望セットリスト',fanSub:'V.I.Pの希望数順',loading:'希望曲を読み込み中…',empty:'まだ希望曲はありません。',page:'ページ',prev:'← 前へ',next:'次へ →',wish:'件の希望'}
@@ -4511,6 +4511,7 @@ function bindEncorePinTooltips(){
 }
 function renderEncoreSongStats(){
  const copy=encoreUiCopy(),top=encoreSongStats.slice(0,5),topEl=document.getElementById('encoreSongTopList'),allEl=document.getElementById('encoreSongAllList');
+ const heading=document.getElementById('encoreSongHeading');if(heading)heading.textContent=copy.most;
  const songButton=(r,i)=>`<li><button class="encore-song-link" type="button" data-wish-song="${i}">${escapeHtml(r.song)}</button><span class="encore-song-count">${Number(r.wishes).toLocaleString()}</span></li>`;
  topEl.innerHTML=top.length?top.map(songButton).join(''):`<li>${escapeHtml(copy.empty)}</li>`;
  allEl.innerHTML=encoreSongStats.map((r,i)=>`<div class="encore-song-all-row"><span>${i+1}. ${escapeHtml(r.song)}</span><span class="encore-song-count">${Number(r.wishes).toLocaleString()}</span></div>`).join('');
@@ -4634,7 +4635,7 @@ async function createEncoreStoryPoster(){
  const svg=document.getElementById('encoreMap').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width','900');svg.setAttribute('height','403');svg.setAttribute('viewBox','0 0 900 403');
  const vp=svg.querySelector('#encoreMapViewport');if(vp)vp.removeAttribute('transform');
  const land=svg.querySelector('#encoreLand');if(land){land.setAttribute('fill','#33323a');land.setAttribute('stroke','#5b5961');}
- svg.querySelectorAll('.encore-pin').forEach(pin=>{pin.setAttribute('fill','#e8ddca');pin.setAttribute('stroke','#101014');});
+ svg.querySelectorAll('.encore-pin').forEach(pin=>{pin.setAttribute('fill','#e8ddca');pin.setAttribute('stroke','none');pin.setAttribute('stroke-width','0');});
  const svgText=new XMLSerializer().serializeToString(svg),svgUrl=URL.createObjectURL(new Blob([svgText],{type:'image/svg+xml;charset=utf-8'}));
  try{const mapImg=await loadStoryImage(svgUrl);ctx.drawImage(mapImg,100,520,880,394);}finally{URL.revokeObjectURL(svgUrl);}
  ctx.fillStyle='#dfc9a9';ctx.font='500 25px Arial,sans-serif';ctx.textAlign='center';ctx.fillText(`${total.toLocaleString()} ${copy.total.toUpperCase()}`,540,980);
@@ -4657,16 +4658,35 @@ function initEncoreStoryShare(){
 
 function loadEncoreSongStats(){
  const status=document.getElementById('encoreSongStatus');
+ if(!status)return;
  if(!ENCORE_SUBMIT_URL||ENCORE_SUBMIT_URL.includes('PASTE_APPS_SCRIPT')){status.textContent=encoreUiCopy().loading;return;}
+ status.textContent=encoreUiCopy().loading;
  const params=new URLSearchParams({action:'songStats',callback:'__encoreSongStatsCallback_'+Date.now()+'_'+Math.random().toString(36).slice(2),ts:String(Date.now())});
  const callback=params.get('callback'),script=document.createElement('script');let finished=false,timer;
- const cleanup=()=>{if(finished)return;finished=true;delete window[callback];script.remove();clearTimeout(timer);};
- window[callback]=result=>{cleanup();if(result&&result.ok&&Array.isArray(result.rows)){encoreSongStats=result.rows.map(r=>({song:String(r.song||'').trim(),wishes:Number(r.wishes)||0})).filter(r=>r.song&&r.wishes>0);encoreSongStats.sort((a,b)=>b.wishes-a.wishes||a.song.localeCompare(b.song));status.textContent='';renderEncoreSongStats();}else{status.textContent=String(result?.message||'Song wish statistics are unavailable.');renderEncoreSongStats();}};
- script.onerror=()=>{cleanup();status.textContent='Song wish statistics are temporarily unavailable.';renderEncoreSongStats();};script.src=ENCORE_SUBMIT_URL+'?'+params.toString();document.head.appendChild(script);
- timer=setTimeout(()=>{if(!finished){cleanup();status.textContent='Song wish statistics request timed out.';renderEncoreSongStats();}},15000);
+ script.async=true;
+ const cleanup=()=>{if(finished)return;finished=true;delete window[callback];script.remove();if(timer)clearTimeout(timer);};
+ window[callback]=result=>{
+  cleanup();
+  if(result&&result.ok&&Array.isArray(result.rows)){
+   encoreSongStats=result.rows.map(r=>({song:String(r.song||'').trim(),wishes:Number(r.wishes)||0})).filter(r=>r.song&&r.wishes>0);
+   encoreSongStats.sort((a,b)=>b.wishes-a.wishes||a.song.localeCompare(b.song));
+   status.textContent='';
+  }else{
+   encoreSongStats=[];
+   status.textContent=String(result?.message||'Song wish statistics are unavailable.');
+   console.warn('Encore song wish stats response was invalid:',result);
+  }
+  renderEncoreSongStats();
+ };
+ script.onerror=()=>{cleanup();status.textContent='Song wish statistics are temporarily unavailable.';console.warn('Encore song wish stats JSONP request failed.');renderEncoreSongStats();};
+ timer=setTimeout(()=>{if(!finished){cleanup();status.textContent='Song wish statistics request timed out.';console.warn('Encore song wish stats request timed out.');renderEncoreSongStats();}},15000);
+ script.src=ENCORE_SUBMIT_URL+'?'+params.toString();
+ document.head.appendChild(script);
 }
 function loadEncoreStats(){
  initEncoreMapControls();initEncoreWishControls();
+ // Load song wishes independently so a city-map stats error cannot block them.
+ loadEncoreSongStats();
  const status=document.getElementById('encoreDataStatus');
  if(!ENCORE_SUBMIT_URL||ENCORE_SUBMIT_URL.includes('PASTE_APPS_SCRIPT')){status.textContent=wishText('encoreError');return;}
  const callback='__encoreStatsCallback_'+Date.now()+'_'+Math.random().toString(36).slice(2);
@@ -4680,7 +4700,6 @@ function loadEncoreStats(){
  script.onerror=()=>{cleanup();console.warn('Encore wish stats JSONP request failed.');status.textContent=wishText('encoreError');renderEncoreStats();};
  script.src=ENCORE_SUBMIT_URL+'?'+params.toString();document.head.appendChild(script);
  const timer=setTimeout(()=>{if(!finished){cleanup();console.warn('Encore wish stats request timed out.');status.textContent=wishText('encoreError');renderEncoreStats();}},15000);
- loadEncoreSongStats();
 }
 function encoreJsonp(params, prefix, done){
  const callback=prefix+Date.now()+'_'+Math.random().toString(36).slice(2);params.set('callback',callback);
