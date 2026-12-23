@@ -3173,10 +3173,20 @@ function bindStampGestures(layer, api) {
     if (!del) return;
     e.preventDefault(); e.stopPropagation();
     const id = Number(del.dataset.delId);
-    if (typeof api.remove === "function") api.remove(id);
+    if (typeof api.remove === "function" && api.find(id)) api.remove(id);
   }, true);
   layer.addEventListener("pointerdown", (e) => {
-    if (e.target.closest(".stamp-node-delete")) { e.stopPropagation(); return; }
+    const deleteButton = e.target.closest(".stamp-node-delete");
+    if (deleteButton) {
+      // Handle the × on pointer-down. On mobile, allowing the synthesized
+      // click after a touch can hit a newly-rendered stamp underneath and
+      // make the delete appear to run twice.
+      e.preventDefault();
+      e.stopPropagation();
+      const id = Number(deleteButton.dataset.delId);
+      if (typeof api.remove === "function" && api.find(id)) api.remove(id);
+      return;
+    }
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     try { layer.setPointerCapture(e.pointerId); } catch (_) {}
     if (ptrs.size === 2 && api.getSelected() != null) { e.preventDefault(); startPinch(); return; }
