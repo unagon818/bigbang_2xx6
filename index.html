@@ -291,6 +291,10 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .visa-stamp-box.ink-blue{border-color:rgba(29,64,160,.85);color:rgba(29,64,160,.92);background:radial-gradient(circle,rgba(29,64,160,.06) 0%,transparent 72%)}
   .visa-stamp-box.ink-gold{border-color:rgba(168,120,8,.88);color:rgba(160,112,4,.95);background:radial-gradient(circle,rgba(168,120,8,.07) 0%,transparent 72%)}
   .visa-stamp-box.ink-yellow{border-color:#dfb915;color:#dfb915;background:radial-gradient(circle,rgba(223,185,21,.1) 0%,transparent 72%)}
+  .visa-stamp-box.ink-orange{border-color:#ed7d19;color:#ed7d19;background:radial-gradient(circle,rgba(237,125,25,.08) 0%,transparent 72%)}
+  .visa-stamp-box.ink-green{border-color:#239b56;color:#239b56;background:radial-gradient(circle,rgba(35,155,86,.08) 0%,transparent 72%)}
+  .visa-stamp-box.ink-indigo{border-color:#4540a8;color:#4540a8;background:radial-gradient(circle,rgba(69,64,168,.08) 0%,transparent 72%)}
+  .visa-stamp-box.ink-violet{border-color:#873bb5;color:#873bb5;background:radial-gradient(circle,rgba(135,59,181,.08) 0%,transparent 72%)}
   .visa-stamp-box.circle{width:150px;aspect-ratio:1;border-radius:50%;padding:9px;display:flex}
   .visa-stamp-box.circle .visa-stamp-inner{flex:1;border:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px}
   .visa-stamp-box.crown{border:0;border-radius:0;background:none;padding:0;aspect-ratio:200/160;overflow:visible}
@@ -304,7 +308,10 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
   .visa-city{font-family:var(--display);font-size:15px;font-weight:800;letter-spacing:.1em;line-height:1.15;margin:2px 0}.visa-city.singapore-label{font-size:11.5px!important;font-weight:900;letter-spacing:.015em!important;line-height:1.05!important;display:block;width:100%;max-width:100%;white-space:nowrap;transform:scaleX(.9);transform-origin:center;overflow:visible}.visa-country.singapore-country{font-size:6.5px;letter-spacing:.08em;line-height:1;opacity:.8}
   .visa-tour{font-family:var(--mono);font-size:8px;letter-spacing:.16em;opacity:.82}
   .visa-dotted{border-top:1px dotted currentColor;margin:4px auto;width:72%;opacity:.65}
-  .visa-date{margin-top:5px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#2b2925;font-weight:600}
+  .visa-date{display:block;margin:3px 0 2px;font-family:var(--mono);font-size:8px;letter-spacing:.08em;line-height:1.15;color:inherit;font-weight:700;white-space:nowrap}
+  .visa-stamp-box.circle .visa-date{font-size:7px;letter-spacing:.045em;margin:2px 0 1px}
+  .visa-stamp-box.crown .visa-date{font-size:6px;letter-spacing:.035em;margin:1px 0;line-height:1}
+  .visa-stamp-box.crown .visa-tour{margin-top:1px}
   .stamp-resize-handle,.stamp-rotate-handle{position:absolute;width:16px;height:16px;border-radius:50%;background:#141416;border:2px solid #f4f2ec;display:none;touch-action:none;box-shadow:0 2px 6px rgba(0,0,0,.4)}
   .stamp-resize-handle{right:-8px;bottom:-8px;cursor:nwse-resize}
   .stamp-rotate-handle{left:50%;top:-34px;margin-left:-8px;cursor:grab;background:#f4f2ec;border-color:#141416}
@@ -1030,10 +1037,13 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
               <label for="polyInk" data-i18n="lblStampInk">印章墨色</label>
               <select id="polyInk">
                 <option value="red" data-i18n="inkRed">紅</option>
-                <option value="black" data-i18n="inkBlack">黑</option>
-                <option value="blue" data-i18n="inkBlue">藍</option>
-                <option value="gold" data-i18n="inkGold">金</option>
+                <option value="orange" data-i18n="inkOrange">橙</option>
                 <option value="yellow" data-i18n="inkYellow">黃</option>
+                <option value="green" data-i18n="inkGreen">綠</option>
+                <option value="blue" data-i18n="inkBlue">藍</option>
+                <option value="indigo" data-i18n="inkIndigo">靛</option>
+                <option value="violet" data-i18n="inkViolet">紫</option>
+                <option value="black" data-i18n="inkBlack">黑</option>
               </select>
             </div>
           </div>
@@ -1132,10 +1142,13 @@ var m=document.getElementById("themeColor");if(m)m.setAttribute("content","#ffff
               <label for="stampInk" data-i18n="lblStampInk">印章墨色</label>
               <select id="stampInk">
                 <option value="red" data-i18n="inkRed">紅</option>
-                <option value="black" data-i18n="inkBlack">黑</option>
-                <option value="blue" data-i18n="inkBlue">藍</option>
-                <option value="gold" data-i18n="inkGold">金</option>
+                <option value="orange" data-i18n="inkOrange">橙</option>
                 <option value="yellow" data-i18n="inkYellow">黃</option>
+                <option value="green" data-i18n="inkGreen">綠</option>
+                <option value="blue" data-i18n="inkBlue">藍</option>
+                <option value="indigo" data-i18n="inkIndigo">靛</option>
+                <option value="violet" data-i18n="inkViolet">紫</option>
+                <option value="black" data-i18n="inkBlack">黑</option>
               </select>
             </div>
           </div>
@@ -1449,7 +1462,7 @@ const i18n = {
     toastAudioFail: "試聽載入失敗，請稍後再試。",
     tabTour: "巡演", tabTicket: "票券", tabPassport: "護照", tabSetlist: "歌單",
     lblStampInk: "印章墨色", lblStampShape: "印章造型",
-    inkRed: "紅", inkBlack: "黑", inkBlue: "藍", inkGold: "金",
+    inkRed: "紅", inkOrange: "橙", inkYellow: "黃", inkGreen: "綠", inkBlue: "藍", inkIndigo: "靛", inkViolet: "紫", inkBlack: "黑", inkGold: "金",
     shapeOval: "橢圓", shapeOct: "八角", shapeCircle: "圓形", shapeCrown: "皇冠",
     exAllJpg: "全部頁面 · 多張 JPG",
     shareTitle: "已準備好 {n} 個檔案", shareHint: "在分享選單選「儲存影像」即可存進相簿；PDF / ZIP 選「儲存到檔案」。",
@@ -1529,7 +1542,7 @@ const i18n = {
     toastAudioFail: "Preview failed to load. Please try again.",
     tabTour: "TOUR", tabTicket: "TICKET", tabPassport: "PASSPORT", tabSetlist: "SETLIST",
     lblStampInk: "STAMP INK", lblStampShape: "STAMP SHAPE",
-    inkRed: "Red", inkBlack: "Black", inkBlue: "Blue", inkGold: "Gold",
+    inkRed: "Red", inkOrange: "Orange", inkYellow: "Yellow", inkGreen: "Green", inkBlue: "Blue", inkIndigo: "Indigo", inkViolet: "Violet", inkBlack: "Black", inkGold: "Gold",
     shapeOval: "Oval", shapeOct: "Octagon", shapeCircle: "Circle", shapeCrown: "Crown",
     exAllJpg: "All pages · JPG images",
     shareTitle: "{n} files ready", shareHint: "Choose “Save Images” in the share sheet to save to Photos; use “Save to Files” for PDF / ZIP.",
@@ -1607,7 +1620,7 @@ const i18n = {
     toastAudioFail: "미리듣기를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.",
     tabTour: "투어", tabTicket: "티켓", tabPassport: "여권", tabSetlist: "세트리스트",
     lblStampInk: "스탬프 색상", lblStampShape: "스탬프 모양",
-    inkRed: "빨강", inkBlack: "검정", inkBlue: "파랑", inkGold: "금색",
+    inkRed: "빨강", inkOrange: "주황", inkYellow: "노랑", inkGreen: "초록", inkBlue: "파랑", inkIndigo: "남색", inkViolet: "보라", inkBlack: "검정", inkGold: "금색",
     shapeOval: "타원", shapeOct: "팔각", shapeCircle: "원형", shapeCrown: "왕관",
     exAllJpg: "전체 페이지 · JPG 여러 장",
     shareTitle: "파일 {n}개가 준비됐어요", shareHint: "공유 메뉴에서 '이미지 저장'을 누르면 사진 앱에 저장돼요. PDF / ZIP은 '파일에 저장'을 선택하세요.",
@@ -1685,7 +1698,7 @@ const i18n = {
     toastAudioFail: "試聴を読み込めませんでした。しばらくしてからもう一度お試しください。",
     tabTour: "ツアー", tabTicket: "チケット", tabPassport: "パスポート", tabSetlist: "セトリ",
     lblStampInk: "スタンプの色", lblStampShape: "スタンプの形",
-    inkRed: "赤", inkBlack: "黒", inkBlue: "青", inkGold: "金",
+    inkRed: "赤", inkOrange: "オレンジ", inkYellow: "黄", inkGreen: "緑", inkBlue: "青", inkIndigo: "藍", inkViolet: "紫", inkBlack: "黒", inkGold: "金",
     shapeOval: "楕円", shapeOct: "八角", shapeCircle: "円形", shapeCrown: "王冠",
     exAllJpg: "全ページ · JPG 画像（複数）",
     shareTitle: "{n}個のファイルを用意しました", shareHint: "共有メニューで「画像を保存」を選ぶと写真アプリに保存されます。PDF / ZIP は「“ファイル”に保存」を選んでください。",
@@ -1844,7 +1857,7 @@ const LIBS = {
   jspdf: "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
   jszip: "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
 };
-const INKS = { red: "rgba(185,28,28,.88)", black: "rgba(20,20,22,.88)", blue: "rgba(29,64,160,.88)", gold: "rgba(168,120,8,.9)", yellow: "#dfb915" };
+const INKS = { red: "rgba(220,35,45,.9)", orange: "rgba(239,125,35,.9)", yellow: "rgba(223,185,21,.92)", green: "rgba(35,155,86,.9)", blue: "rgba(35,105,205,.9)", indigo: "rgba(69,64,168,.9)", violet: "rgba(135,59,181,.9)", black: "rgba(20,20,22,.9)", gold: "rgba(168,120,8,.9)" };
 const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const LANGS = ["zh", "en", "ko", "ja"];
@@ -1910,7 +1923,14 @@ function fmtShowDate(iso, time) {
   const p = parseISO(iso);
   return `${p.y}.${pad2(p.m)}.${pad2(p.d)} (${WEEKDAYS[p.wd]})${time ? " " + time : ""}`;
 }
-function fmtStampDate(iso) { return (iso || "").replace(/-/g, "."); }
+function fmtStampDate(iso) {
+  const match = String(iso || "").match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
+  if (!match) return String(iso || "");
+  const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  const month = Number(match[2]);
+  if (month < 1 || month > 12) return String(iso || "");
+  return `${match[3].padStart(2, "0")} ${months[month - 1]} ${match[1]}`;
+}
 function fmtRange(dates) {
   const ps = dates.map(parseISO);
   const first = ps[0], last = ps[ps.length - 1];
@@ -2842,7 +2862,12 @@ async function exportTicket(kind) {
   if (kind === "ticket-print") { triggerPrintMode("print-ticket"); return; }
   try {
     showToast(t("toastRendering"), 60000);
-    const canvas = await snap($("#ticketPreview"));
+    const ticketEl = $("#ticketPreview");
+    const previousBackground = ticketEl.style.background;
+    ticketEl.style.background = "transparent";
+    let canvas;
+    try { canvas = await snap(ticketEl); }
+    finally { ticketEl.style.background = previousBackground; }
     if (kind === "ticket-png") {
       await deliverFiles([asFile(await canvasToBlob(canvas), "BIGBANG_XX_COSMOS_TICKET.png")]);
     } else {
@@ -3081,11 +3106,11 @@ function stampNodeHtml(item, selId = selectedStampId) {
           <div class="visa-stamp-inner">
             ${crown ? "" : `<div class="visa-country ${String(label).toUpperCase() === "SINGAPORE" ? "singapore-country" : ""}">${escapeHtml(country)}</div><div class="visa-dotted"></div>`}
             <div class="visa-city ${String(label).toUpperCase() === "SINGAPORE" ? "singapore-label" : ""}" ${crown ? `style="font-size:${crownCitySize}px"` : shape === "circle" ? `style="font-size:${Array.from(String(label)).length >= 9 ? 10 : Array.from(String(label)).length >= 7 ? 13 : 15}px"` : (shape === "oval" || shape === "oct") && Array.from(String(label)).length >= 9 ? `style="font-size:11px"` : ""}>${crown ? crownCityHtml : escapeHtml(label)}</div>
+            <div class="visa-date">${escapeHtml(fmtStampDate(item.date))}</div>
             ${crown ? "" : `<div class="visa-dotted"></div>`}
             <div class="visa-tour">${crown ? "XX : COSMOS" : "✦ XX : COSMOS TOUR ✦"}</div>
           </div>
         </div>
-        <div class="visa-date">${escapeHtml(fmtStampDate(item.date))}</div>
       </div>
       <button class="stamp-node-delete" type="button" data-del-id="${Number(item.id)}" aria-label="Delete stamp">×</button>
       <div class="stamp-rotate-handle" title="Drag to rotate"></div>
@@ -3787,7 +3812,8 @@ function withPolaroidShadow(src, k) {
   const out = document.createElement("canvas");
   out.width = src.width + pad * 2; out.height = src.height + pad * 2;
   const ctx = out.getContext("2d");
-  ctx.fillStyle = "#e5e5e3"; ctx.fillRect(0, 0, out.width, out.height);
+  // Leave pixels outside the polaroid and its soft shadow transparent.
+  ctx.clearRect(0, 0, out.width, out.height);
   ctx.save();
   [[12, 18, 34, "rgba(0,0,0,.13)"], [5, 8, 14, "rgba(0,0,0,.16)"], [1, 1, 1, "rgba(0,0,0,.05)"]].forEach(([x, y, blur, color]) => {
     ctx.shadowOffsetX = x * k; ctx.shadowOffsetY = y * k; ctx.shadowBlur = blur * k; ctx.shadowColor = color;
@@ -3908,7 +3934,6 @@ async function initPolaroid() {
     }
   });
   $("#polyCity").addEventListener("change", syncPolyDates);
-  $("#polyShape").addEventListener("change", () => { if ($("#polyShape").value === "crown") $("#polyInk").value = "yellow"; });
   $("#polyAddStamp").addEventListener("click", () => {
     const n = poly.stamps.length;
     const slot = nextStampPosition(poly.stamps, $("#polyStamps"), { ySlots: [14, 40, 66] }, { x: 72, y: 66 });
@@ -4941,7 +4966,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* passport */
   $("#city").addEventListener("change", syncPassportDates);
-  $("#stampShape").addEventListener("change", () => { if ($("#stampShape").value === "crown") $("#stampInk").value = "yellow"; });
   $("#passHolder").addEventListener("input", () => { saveState(); renderPassportUI(); });
   $("#addStampBtn").addEventListener("click", () => {
     const dateVal = $("#showDate").value;
